@@ -1,0 +1,6 @@
+TREE {"name": "루미 × 무이 통합 OS", "version": "3.4.7", "basis": "2026-12-14"}
+
+DONE collect_diag exit 0 sec 1507 ['SUMMARY sites 100 made 100 errors 0 same 1961/3492 blocked 86 seconds 1505.4']
+DONE cert_diag exit 0 sec 1507 ['SUMMARY found 55 sites 55 made 48 errors 7 same 1010/1437 blocked 19 notRun 0 seconds 998.8']
+DONE cert_rest exit 0 sec 1515 ['SUMMARY found 253 sites 88 made 83 errors 5 same 1878/2490 blocked 31 notRun 85 seconds 1514.1']
+REVIEW348-END

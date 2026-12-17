@@ -1,0 +1,1485 @@
+{
+ "sources": {
+  "collect-forest": {
+   "file": "미이용산림바이오매스 수집신고 - 김제시 생활권 방제사업지 일원.xlsx",
+   "path": "13.미이용 수집신청서/포레스트/미이용 산림바이오매스 수집신고 - 김제시 포레스트/미이용산림바이오매스 수집신고 - 김제시 생활권 방제사업지 일원.xlsx",
+   "sha256": "db0fe7b2569a0694f213b7f5a735f923f32db30fc4cc5c3b6806952170f6b1bc"
+  },
+  "collect-sample2": {
+   "file": "미이용산림바이오매스 수집신고 - AI 샘플2.xlsx",
+   "path": "12.미이용 수집 샘플/미이용산림바이오매스 수집신고 - AI 샘플2.xlsx",
+   "sha256": "d8630dbae605c2b1f06c2f6445575705b9b4a9789c0711307545d43b9ed1e1ea"
+  },
+  "cert-10": {
+   "file": "미이용산림바이오매스 증명 발급신청서 - (주)대현개발 샘플.xls",
+   "path": "14.미이용 증명서 샘플/미이용산림바이오매스 증명 발급신청서 - (주)대현개발 샘플.xls",
+   "sha256": "87eabc52b63fe5b59e2521c40eec6ea8ef0f43b6ef0015382e01ab41b3bb461a"
+  },
+  "cert-11": {
+   "file": "미이용산림바이오매스 증명 발급신청서 - 강현우드(샘플).xls",
+   "path": "14.미이용 증명서 샘플/미이용산림바이오매스 증명 발급신청서 - 강현우드(샘플).xls",
+   "sha256": "d60b30e2b4e51d0d86c84757a883d265040a97c591c7f9539bc70d96c0462611"
+  },
+  "cert-13": {
+   "file": "미이용산림바이오매스 증명 발급신청서 - 대한이앤이 샘플.xls",
+   "path": "14.미이용 증명서 샘플/미이용산림바이오매스 증명 발급신청서 - 대한이앤이 샘플.xls",
+   "sha256": "3dc7b4fd1e3351aa9b61c7f72f4e3b4c55fd34d01f63e2fd7256219e4c97f133"
+  },
+  "cert-9": {
+   "file": "미이용산림바이오매스 증명 발급신청서 - 디에스 샘플.xls",
+   "path": "14.미이용 증명서 샘플/미이용산림바이오매스 증명 발급신청서 - 디에스 샘플.xls",
+   "sha256": "d8175d5b29d8d9b21c12fed7210a2536d6a1ac081022fc5b0eae659d026edde2"
+  },
+  "cert-12": {
+   "file": "미이용산림바이오매스 증명 발급신청서 - 삼정임산 샘플.xls",
+   "path": "14.미이용 증명서 샘플/미이용산림바이오매스 증명 발급신청서 - 삼정임산 샘플.xls",
+   "sha256": "ba4700cc14938159a5943a697b7dcc5bc54eb60099a8bf2498063380b4b021a5"
+  },
+  "cert-8": {
+   "file": "미이용산림바이오매스 증명 발급신청서 - 송촌원목 샘플.xls",
+   "path": "14.미이용 증명서 샘플/미이용산림바이오매스 증명 발급신청서 - 송촌원목 샘플.xls",
+   "sha256": "39493ffa23c9fe0c851bd35ad620d686bd3938075734c90a0217a2eb90904dd5"
+  },
+  "cert-7": {
+   "file": "미이용산림바이오매스 증명 발급신청서 - 에스제이임업 샘플.xls",
+   "path": "14.미이용 증명서 샘플/미이용산림바이오매스 증명 발급신청서 - 에스제이임업 샘플.xls",
+   "sha256": "fdd51c75995f64c691a4f678f94185f2eae8ae0bf186a9b59f679e9985b98559"
+  },
+  "cert-6": {
+   "file": "미이용산림바이오매스 증명 발급신청서 - 유로특장(주) 샘플.xls",
+   "path": "14.미이용 증명서 샘플/미이용산림바이오매스 증명 발급신청서 - 유로특장(주) 샘플.xls",
+   "sha256": "d4e1a82bf54ddb6833b718e158b8833bedb020826260ef2327b5da4628dd8362"
+  },
+  "cert-5": {
+   "file": "미이용산림바이오매스 증명 발급신청서 - 으뜸산업 샘플.xls",
+   "path": "14.미이용 증명서 샘플/미이용산림바이오매스 증명 발급신청서 - 으뜸산업 샘플.xls",
+   "sha256": "83283afa44c8b8551a1aba9197adb78ee65c85b4f2ba588854ad21f5fab0ce6f"
+  },
+  "cert-4": {
+   "file": "미이용산림바이오매스 증명 발급신청서 - 장원목재 샘플.xls",
+   "path": "14.미이용 증명서 샘플/미이용산림바이오매스 증명 발급신청서 - 장원목재 샘플.xls",
+   "sha256": "2a14034c489fc3dd9e3be6a5147b28a043392036c9df417a879d80be476aa40d"
+  },
+  "cert-3": {
+   "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+   "path": "14.미이용 증명서 샘플/미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+   "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+  },
+  "cert-2": {
+   "file": "미이용산림바이오매스 증명 발급신청서 - 지멧 샘플.xls",
+   "path": "14.미이용 증명서 샘플/미이용산림바이오매스 증명 발급신청서 - 지멧 샘플.xls",
+   "sha256": "77f94cb84eec633e8c502d7cb502d32fc78bf6c1a32321dbb4d84b82815b6a5a"
+  },
+  "cert-1": {
+   "file": "미이용산림바이오매스 증명 발급신청서 - 코시플러스 샘플.xls",
+   "path": "14.미이용 증명서 샘플/미이용산림바이오매스 증명 발급신청서 - 코시플러스 샘플.xls",
+   "sha256": "d8c5fb9fb7fdcca8e4fc9541f32bbd86cefc0a41d72bab411682b47629b52e82"
+  },
+  "collect-udeum": {
+   "file": "미이용산림바이오매스 수집신고 - [강진군] 신전면 수양리 산65-5.pdf",
+   "path": "13.미이용 수집신청서/으뜸산업/미이용산림바이오매스 수집신고 - [강진군] 신전면 수양리 산65-5.pdf",
+   "sha256": "b6542b43c7ee82391c27cf72b29b4bcb9c966aa32fc5bfd626606d8fc0cb6f3a"
+  },
+  "collect-gmet": {
+   "file": "미이용 수집신청 및 수량산출(동송리 산61-1외 28필지).pdf",
+   "path": "15.미이용 인증서/지멧/전남 순천시 별량면 동송리 산61-1번지외 28필지_1차/미이용 수집신청 및 수량산출(동송리 산61-1외 28필지).pdf",
+   "sha256": "87e3e2dd7c30b2b3bc0bf362e6275f987929bb00b53d356d1718c985250f8ce8"
+  },
+  "collect-ds": {
+   "file": "수집신청서 - 전남 순천시 낙안면 평사리 산101-1 (전달).pdf",
+   "path": "13.미이용 수집신청서/디에스/디에스 - 전남 순천시 낙안면 평사리 산101-1 (전달)/수집신청서 - 전남 순천시 낙안면 평사리 산101-1 (전달).pdf",
+   "sha256": "779649cf871d87eb43a7bdb8e0722069606ce7d91e294d3451b65f7823e69e0d"
+  },
+  "collect-ganghyeon": {
+   "file": "115268_1_미이용신청(영광)-수정본.xlsx",
+   "path": "13.미이용 수집신청서/강현우드/미이용 수집운반신청(영광)/115268_1_미이용신청(영광)-수정본.xlsx",
+   "sha256": "d801175e6cf2d15f670be1121cce9a2c10aa40107a45422f9429219f1046c158"
+  }
+ },
+ "collection": {
+  "applicant": [
+   "collect-forest",
+   "허가신청서",
+   "D8",
+   "포레스트 주식회사"
+  ],
+  "address": [
+   "collect-forest",
+   "허가신청서",
+   "D9",
+   "전북특별자치도 남원시 쑥고개로 138-81, 1층"
+  ],
+  "delegateCompany": [
+   "collect-forest",
+   "위임장 ",
+   "J19",
+   "포레스트 주식회사"
+  ],
+  "delegateRep": [
+   "collect-forest",
+   "위임장 ",
+   "J22",
+   "김보미"
+  ],
+  "representative": [
+   "collect-forest",
+   "위임장 ",
+   "J22",
+   "김보미"
+  ],
+  "delegateReg": [
+   "collect-forest",
+   "위임장 ",
+   "J25",
+   "185-81-03796"
+  ],
+  "delegateAddress": [
+   "collect-forest",
+   "위임장 ",
+   "J28",
+   "전북특별자치도 남원시 쑥고개로 138-81, 1층"
+  ],
+  "phone": [
+   "cert-3",
+   "1.발급신청서",
+   "I6",
+   "010-8634-2019 (adolph13@daehanen.com)"
+  ]
+ },
+ "certificates": {
+  "cert-10": {
+   "certApplicant": [
+    "cert-10",
+    "1.발급신청서",
+    "D6",
+    "김보미 ( 포레스트㈜ )"
+   ],
+   "certPhone": [
+    "cert-10",
+    "1.발급신청서",
+    "I6",
+    "010-8634-2019 (adolph13@daehanen.com)"
+   ],
+   "certAddress": [
+    "cert-10",
+    "1.발급신청서",
+    "D7",
+    "전북특별자치도 남원시 쑥고개로 138-81, 1층 (어현동)"
+   ],
+   "certRepresentative": [
+    "cert-10",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyCompany": [
+    "cert-10",
+    "1.발급신청서",
+    "D25",
+    "포레스트㈜"
+   ],
+   "supplyRepresentative": [
+    "cert-10",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyPhone": [
+    "cert-10",
+    "1.발급신청서",
+    "J25",
+    "010-8634-2019"
+   ],
+   "supplyContractCompany": [
+    "cert-10",
+    "2.공급계약서",
+    "F39",
+    "포레스트㈜"
+   ],
+   "supplyReg": [
+    "cert-10",
+    "2.공급계약서",
+    "F40",
+    "185-81-03796"
+   ],
+   "supplyAddress": [
+    "cert-10",
+    "2.공급계약서",
+    "F41",
+    "전북 남원시 쑥고개로 138-81,1층 (어현동)"
+   ],
+   "supplyContractRepresentative": [
+    "cert-10",
+    "2.공급계약서",
+    "F42",
+    "김 보 미"
+   ]
+  },
+  "cert-11": {
+   "certApplicant": [
+    "cert-11",
+    "1.발급신청서",
+    "D6",
+    "김보미 ( 포레스트㈜ )"
+   ],
+   "certPhone": [
+    "cert-11",
+    "1.발급신청서",
+    "I6",
+    "010-8634-2019 (adolph13@daehanen.com)"
+   ],
+   "certAddress": [
+    "cert-11",
+    "1.발급신청서",
+    "D7",
+    "전북특별자치도 남원시 쑥고개로 138-81, 1층 (어현동)"
+   ],
+   "certRepresentative": [
+    "cert-11",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyCompany": [
+    "cert-11",
+    "1.발급신청서",
+    "D25",
+    "포레스트㈜"
+   ],
+   "supplyRepresentative": [
+    "cert-11",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyPhone": [
+    "cert-11",
+    "1.발급신청서",
+    "J25",
+    "010-8634-2019"
+   ],
+   "supplyContractCompany": [
+    "cert-11",
+    "2.공급계약서",
+    "F39",
+    "포레스트㈜"
+   ],
+   "supplyReg": [
+    "cert-11",
+    "2.공급계약서",
+    "F40",
+    "185-81-03796"
+   ],
+   "supplyAddress": [
+    "cert-11",
+    "2.공급계약서",
+    "F41",
+    "전북 남원시 쑥고개로 138-81,1층 (어현동)"
+   ],
+   "supplyContractRepresentative": [
+    "cert-11",
+    "2.공급계약서",
+    "F42",
+    "김 보 미"
+   ]
+  },
+  "cert-13": {
+   "certApplicant": [
+    "cert-13",
+    "1.발급신청서",
+    "D6",
+    "김보미 ( 포레스트㈜ )"
+   ],
+   "certPhone": [
+    "cert-13",
+    "1.발급신청서",
+    "I6",
+    "010-8634-2019 (adolph13@daehanen.com)"
+   ],
+   "certAddress": [
+    "cert-13",
+    "1.발급신청서",
+    "D7",
+    "전북특별자치도 남원시 쑥고개로 138-81, 1층 (어현동)"
+   ],
+   "certRepresentative": [
+    "cert-13",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyCompany": [
+    "cert-13",
+    "1.발급신청서",
+    "D25",
+    "포레스트㈜"
+   ],
+   "supplyRepresentative": [
+    "cert-13",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyPhone": [
+    "cert-13",
+    "1.발급신청서",
+    "J25",
+    "010-8634-2019"
+   ],
+   "supplyContractCompany": [
+    "cert-13",
+    "2.공급계약서",
+    "F39",
+    "포레스트㈜"
+   ],
+   "supplyReg": [
+    "cert-13",
+    "2.공급계약서",
+    "F40",
+    "185-81-03796"
+   ],
+   "supplyAddress": [
+    "cert-13",
+    "2.공급계약서",
+    "F41",
+    "전북 남원시 쑥고개로 138-81,1층 (어현동)"
+   ],
+   "supplyContractRepresentative": [
+    "cert-13",
+    "2.공급계약서",
+    "F42",
+    "김 보 미"
+   ]
+  },
+  "cert-9": {
+   "certApplicant": [
+    "cert-9",
+    "1.발급신청서",
+    "D6",
+    "김보미 ( 포레스트㈜ )"
+   ],
+   "certPhone": [
+    "cert-9",
+    "1.발급신청서",
+    "I6",
+    "010-8634-2019 (adolph13@daehanen.com)"
+   ],
+   "certAddress": [
+    "cert-9",
+    "1.발급신청서",
+    "D7",
+    "전북특별자치도 남원시 쑥고개로 138-81, 1층 (어현동)"
+   ],
+   "certRepresentative": [
+    "cert-9",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyCompany": [
+    "cert-9",
+    "1.발급신청서",
+    "D25",
+    "포레스트㈜"
+   ],
+   "supplyRepresentative": [
+    "cert-9",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyPhone": [
+    "cert-9",
+    "1.발급신청서",
+    "J25",
+    "010-8634-2019"
+   ],
+   "supplyContractCompany": [
+    "cert-9",
+    "2.공급계약서",
+    "F39",
+    "포레스트㈜"
+   ],
+   "supplyReg": [
+    "cert-9",
+    "2.공급계약서",
+    "F40",
+    "185-81-03796"
+   ],
+   "supplyAddress": [
+    "cert-9",
+    "2.공급계약서",
+    "F41",
+    "전북 남원시 쑥고개로 138-81,1층 (어현동)"
+   ],
+   "supplyContractRepresentative": [
+    "cert-9",
+    "2.공급계약서",
+    "F42",
+    "김 보 미"
+   ]
+  },
+  "cert-12": {
+   "certApplicant": [
+    "cert-12",
+    "1.발급신청서",
+    "D6",
+    "김보미 ( 포레스트㈜ )"
+   ],
+   "certPhone": [
+    "cert-12",
+    "1.발급신청서",
+    "I6",
+    "010-8634-2019 (adolph13@daehanen.com)"
+   ],
+   "certAddress": [
+    "cert-12",
+    "1.발급신청서",
+    "D7",
+    "전북특별자치도 남원시 쑥고개로 138-81, 1층 (어현동)"
+   ],
+   "certRepresentative": [
+    "cert-12",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyCompany": [
+    "cert-12",
+    "1.발급신청서",
+    "D25",
+    "포레스트㈜"
+   ],
+   "supplyRepresentative": [
+    "cert-12",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyPhone": [
+    "cert-12",
+    "1.발급신청서",
+    "J25",
+    "010-8634-2019"
+   ],
+   "supplyContractCompany": [
+    "cert-12",
+    "2.공급계약서",
+    "F39",
+    "포레스트㈜"
+   ],
+   "supplyReg": [
+    "cert-12",
+    "2.공급계약서",
+    "F40",
+    "185-81-03796"
+   ],
+   "supplyAddress": [
+    "cert-12",
+    "2.공급계약서",
+    "F41",
+    "전북 남원시 쑥고개로 138-81,1층 (어현동)"
+   ],
+   "supplyContractRepresentative": [
+    "cert-12",
+    "2.공급계약서",
+    "F42",
+    "김 보 미"
+   ]
+  },
+  "cert-8": {
+   "certApplicant": [
+    "cert-8",
+    "1.발급신청서",
+    "D6",
+    "김보미 ( 포레스트㈜ )"
+   ],
+   "certPhone": [
+    "cert-8",
+    "1.발급신청서",
+    "I6",
+    "010-8634-2019 (adolph13@daehanen.com)"
+   ],
+   "certAddress": [
+    "cert-8",
+    "1.발급신청서",
+    "D7",
+    "전북특별자치도 남원시 쑥고개로 138-81, 1층 (어현동)"
+   ],
+   "certRepresentative": [
+    "cert-8",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyCompany": [
+    "cert-8",
+    "1.발급신청서",
+    "D25",
+    "포레스트㈜"
+   ],
+   "supplyRepresentative": [
+    "cert-8",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyPhone": [
+    "cert-8",
+    "1.발급신청서",
+    "J25",
+    "010-8634-2019"
+   ],
+   "supplyContractCompany": [
+    "cert-8",
+    "2.공급계약서",
+    "F39",
+    "포레스트㈜"
+   ],
+   "supplyReg": [
+    "cert-8",
+    "2.공급계약서",
+    "F40",
+    "185-81-03796"
+   ],
+   "supplyAddress": [
+    "cert-8",
+    "2.공급계약서",
+    "F41",
+    "전북 남원시 쑥고개로 138-81,1층 (어현동)"
+   ],
+   "supplyContractRepresentative": [
+    "cert-8",
+    "2.공급계약서",
+    "F42",
+    "김 보 미"
+   ]
+  },
+  "cert-7": {
+   "certApplicant": [
+    "cert-7",
+    "1.발급신청서",
+    "D6",
+    "김보미 ( 포레스트㈜ )"
+   ],
+   "certPhone": [
+    "cert-7",
+    "1.발급신청서",
+    "I6",
+    "010-8634-2019 (adolph13@daehanen.com)"
+   ],
+   "certAddress": [
+    "cert-7",
+    "1.발급신청서",
+    "D7",
+    "전북특별자치도 남원시 쑥고개로 138-81, 1층 (어현동)"
+   ],
+   "certRepresentative": [
+    "cert-7",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyCompany": [
+    "cert-7",
+    "1.발급신청서",
+    "D25",
+    "포레스트㈜"
+   ],
+   "supplyRepresentative": [
+    "cert-7",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyPhone": [
+    "cert-7",
+    "1.발급신청서",
+    "J25",
+    "010-8634-2019"
+   ],
+   "supplyContractCompany": [
+    "cert-7",
+    "2.공급계약서",
+    "F39",
+    "포레스트㈜"
+   ],
+   "supplyReg": [
+    "cert-7",
+    "2.공급계약서",
+    "F40",
+    "185-81-03796"
+   ],
+   "supplyAddress": [
+    "cert-7",
+    "2.공급계약서",
+    "F41",
+    "전북 남원시 쑥고개로 138-81,1층 (어현동)"
+   ],
+   "supplyContractRepresentative": [
+    "cert-7",
+    "2.공급계약서",
+    "F42",
+    "김 보 미"
+   ]
+  },
+  "cert-6": {
+   "certApplicant": [
+    "cert-6",
+    "1.발급신청서",
+    "D6",
+    "김보미 ( 포레스트㈜ )"
+   ],
+   "certPhone": [
+    "cert-6",
+    "1.발급신청서",
+    "I6",
+    "010-8634-2019 (adolph13@daehanen.com)"
+   ],
+   "certAddress": [
+    "cert-6",
+    "1.발급신청서",
+    "D7",
+    "전북특별자치도 남원시 쑥고개로 138-81, 1층 (어현동)"
+   ],
+   "certRepresentative": [
+    "cert-6",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyCompany": [
+    "cert-6",
+    "1.발급신청서",
+    "D25",
+    "포레스트㈜"
+   ],
+   "supplyRepresentative": [
+    "cert-6",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyPhone": [
+    "cert-6",
+    "1.발급신청서",
+    "J25",
+    "010-8634-2019"
+   ],
+   "supplyContractCompany": [
+    "cert-6",
+    "2.공급계약서",
+    "F39",
+    "포레스트㈜"
+   ],
+   "supplyReg": [
+    "cert-6",
+    "2.공급계약서",
+    "F40",
+    "185-81-03796"
+   ],
+   "supplyAddress": [
+    "cert-6",
+    "2.공급계약서",
+    "F41",
+    "전북 남원시 쑥고개로 138-81,1층 (어현동)"
+   ],
+   "supplyContractRepresentative": [
+    "cert-6",
+    "2.공급계약서",
+    "F42",
+    "김 보 미"
+   ]
+  },
+  "cert-5": {
+   "certApplicant": [
+    "cert-5",
+    "1.발급신청서",
+    "D6",
+    "김보미 ( 포레스트㈜ )"
+   ],
+   "certPhone": [
+    "cert-5",
+    "1.발급신청서",
+    "I6",
+    "010-8634-2019 (adolph13@daehanen.com)"
+   ],
+   "certAddress": [
+    "cert-5",
+    "1.발급신청서",
+    "D7",
+    "전북특별자치도 남원시 쑥고개로 138-81, 1층 (어현동)"
+   ],
+   "certRepresentative": [
+    "cert-5",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyCompany": [
+    "cert-5",
+    "1.발급신청서",
+    "D25",
+    "포레스트㈜"
+   ],
+   "supplyRepresentative": [
+    "cert-5",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyPhone": [
+    "cert-5",
+    "1.발급신청서",
+    "J25",
+    "010-8634-2019"
+   ],
+   "supplyContractCompany": [
+    "cert-5",
+    "2.공급계약서",
+    "F39",
+    "포레스트㈜"
+   ],
+   "supplyReg": [
+    "cert-5",
+    "2.공급계약서",
+    "F40",
+    "185-81-03796"
+   ],
+   "supplyAddress": [
+    "cert-5",
+    "2.공급계약서",
+    "F41",
+    "전북 남원시 쑥고개로 138-81,1층 (어현동)"
+   ],
+   "supplyContractRepresentative": [
+    "cert-5",
+    "2.공급계약서",
+    "F42",
+    "김 보 미"
+   ]
+  },
+  "cert-4": {
+   "certApplicant": [
+    "cert-4",
+    "1.발급신청서",
+    "D6",
+    "김보미 ( 포레스트㈜ )"
+   ],
+   "certPhone": [
+    "cert-4",
+    "1.발급신청서",
+    "I6",
+    "010-8634-2019 (adolph13@daehanen.com)"
+   ],
+   "certAddress": [
+    "cert-4",
+    "1.발급신청서",
+    "D7",
+    "전북특별자치도 남원시 쑥고개로 138-81, 1층 (어현동)"
+   ],
+   "certRepresentative": [
+    "cert-4",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyCompany": [
+    "cert-4",
+    "1.발급신청서",
+    "D25",
+    "포레스트㈜"
+   ],
+   "supplyRepresentative": [
+    "cert-4",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyPhone": [
+    "cert-4",
+    "1.발급신청서",
+    "J25",
+    "010-8634-2019"
+   ],
+   "supplyContractCompany": [
+    "cert-4",
+    "2.공급계약서",
+    "F39",
+    "포레스트㈜"
+   ],
+   "supplyReg": [
+    "cert-4",
+    "2.공급계약서",
+    "F40",
+    "185-81-03796"
+   ],
+   "supplyAddress": [
+    "cert-4",
+    "2.공급계약서",
+    "F41",
+    "전북 남원시 쑥고개로 138-81,1층 (어현동)"
+   ],
+   "supplyContractRepresentative": [
+    "cert-4",
+    "2.공급계약서",
+    "F42",
+    "김 보 미"
+   ]
+  },
+  "cert-3": {
+   "certApplicant": [
+    "cert-3",
+    "1.발급신청서",
+    "D6",
+    "김보미 ( 포레스트㈜ )"
+   ],
+   "certPhone": [
+    "cert-3",
+    "1.발급신청서",
+    "I6",
+    "010-8634-2019 (adolph13@daehanen.com)"
+   ],
+   "certAddress": [
+    "cert-3",
+    "1.발급신청서",
+    "D7",
+    "전북특별자치도 남원시 쑥고개로 138-81, 1층 (어현동)"
+   ],
+   "certRepresentative": [
+    "cert-3",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyCompany": [
+    "cert-3",
+    "1.발급신청서",
+    "D25",
+    "포레스트㈜"
+   ],
+   "supplyRepresentative": [
+    "cert-3",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyPhone": [
+    "cert-3",
+    "1.발급신청서",
+    "J25",
+    "010-8634-2019"
+   ],
+   "supplyContractCompany": [
+    "cert-3",
+    "2.공급계약서",
+    "F39",
+    "포레스트㈜"
+   ],
+   "supplyReg": [
+    "cert-3",
+    "2.공급계약서",
+    "F40",
+    "185-81-03796"
+   ],
+   "supplyAddress": [
+    "cert-3",
+    "2.공급계약서",
+    "F41",
+    "전북 남원시 쑥고개로 138-81,1층 (어현동)"
+   ],
+   "supplyContractRepresentative": [
+    "cert-3",
+    "2.공급계약서",
+    "F42",
+    "김 보 미"
+   ]
+  },
+  "cert-2": {
+   "certApplicant": [
+    "cert-2",
+    "1.발급신청서",
+    "D6",
+    "김보미 ( 포레스트㈜ )"
+   ],
+   "certPhone": [
+    "cert-2",
+    "1.발급신청서",
+    "I6",
+    "010-8634-2019 (adolph13@daehanen.com)"
+   ],
+   "certAddress": [
+    "cert-2",
+    "1.발급신청서",
+    "D7",
+    "전북특별자치도 남원시 쑥고개로 138-81, 1층 (어현동)"
+   ],
+   "certRepresentative": [
+    "cert-2",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyCompany": [
+    "cert-2",
+    "1.발급신청서",
+    "D25",
+    "포레스트㈜"
+   ],
+   "supplyRepresentative": [
+    "cert-2",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyPhone": [
+    "cert-2",
+    "1.발급신청서",
+    "J25",
+    "010-8634-2019"
+   ],
+   "supplyContractCompany": [
+    "cert-2",
+    "2.공급계약서",
+    "F39",
+    "포레스트㈜"
+   ],
+   "supplyReg": [
+    "cert-2",
+    "2.공급계약서",
+    "F40",
+    "185-81-03796"
+   ],
+   "supplyAddress": [
+    "cert-2",
+    "2.공급계약서",
+    "F41",
+    "전북 남원시 쑥고개로 138-81,1층 (어현동)"
+   ],
+   "supplyContractRepresentative": [
+    "cert-2",
+    "2.공급계약서",
+    "F42",
+    "김 보 미"
+   ]
+  },
+  "cert-1": {
+   "certApplicant": [
+    "cert-1",
+    "1.발급신청서",
+    "D6",
+    "김보미 ( 포레스트㈜ )"
+   ],
+   "certPhone": [
+    "cert-1",
+    "1.발급신청서",
+    "I6",
+    "010-8634-2019 (adolph13@daehanen.com)"
+   ],
+   "certAddress": [
+    "cert-1",
+    "1.발급신청서",
+    "D7",
+    "전북특별자치도 남원시 쑥고개로 138-81, 1층 (어현동)"
+   ],
+   "certRepresentative": [
+    "cert-1",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyCompany": [
+    "cert-1",
+    "1.발급신청서",
+    "D25",
+    "포레스트㈜"
+   ],
+   "supplyRepresentative": [
+    "cert-1",
+    "1.발급신청서",
+    "H25",
+    "김 보 미"
+   ],
+   "supplyPhone": [
+    "cert-1",
+    "1.발급신청서",
+    "J25",
+    "010-8634-2019"
+   ],
+   "supplyContractCompany": [
+    "cert-1",
+    "2.공급계약서",
+    "F39",
+    "포레스트㈜"
+   ],
+   "supplyReg": [
+    "cert-1",
+    "2.공급계약서",
+    "F40",
+    "185-81-03796"
+   ],
+   "supplyAddress": [
+    "cert-1",
+    "2.공급계약서",
+    "F41",
+    "전북 남원시 쑥고개로 138-81,1층 (어현동)"
+   ],
+   "supplyContractRepresentative": [
+    "cert-1",
+    "2.공급계약서",
+    "F42",
+    "김 보 미"
+   ]
+  }
+ },
+ "companies": {
+  "강현우드": {
+   "collectorCompany": [
+    "cert-11",
+    "2.공급계약서",
+    "F35",
+    "강현우드"
+   ],
+   "collectorRep": [
+    "cert-11",
+    "2.공급계약서",
+    "F38",
+    "나 명 균"
+   ],
+   "collectorReg": [
+    "cert-11",
+    "2.공급계약서",
+    "F36",
+    "402-81-78663"
+   ],
+   "collectorAddress": [
+    "cert-11",
+    "2.공급계약서",
+    "F37",
+    "전북 전주시 덕진구 상리로3(팔복동2가)"
+   ]
+  },
+  "대한이앤이": {
+   "collectorCompany": [
+    "cert-13",
+    "2.공급계약서",
+    "F35",
+    "대한이앤이"
+   ],
+   "collectorRep": [
+    "cert-13",
+    "2.공급계약서",
+    "F38",
+    "유 희 권"
+   ],
+   "collectorReg": [
+    "cert-13",
+    "2.공급계약서",
+    "F36",
+    "401-81-15568"
+   ],
+   "collectorAddress": [
+    "cert-13",
+    "2.공급계약서",
+    "F37",
+    "전북 군산시 옥서북길 276-24"
+   ]
+  },
+  "디에스": {
+   "collectorCompany": [
+    "cert-9",
+    "2.공급계약서",
+    "F35",
+    "㈜디에스"
+   ],
+   "collectorRep": [
+    "cert-9",
+    "2.공급계약서",
+    "F38",
+    "이 동 수"
+   ],
+   "collectorReg": [
+    "cert-9",
+    "2.공급계약서",
+    "F36",
+    "407-81-29605"
+   ],
+   "collectorAddress": [
+    "cert-9",
+    "2.공급계약서",
+    "F37",
+    "전북 남원시 충정로 316-7 2층2호"
+   ]
+  },
+  "삼정임산": {
+   "collectorCompany": [
+    "cert-12",
+    "2.공급계약서",
+    "F35",
+    "삼정임산 주식회사"
+   ],
+   "collectorRep": [
+    "cert-12",
+    "2.공급계약서",
+    "F38",
+    "이 지 헌"
+   ],
+   "collectorReg": [
+    "cert-12",
+    "2.공급계약서",
+    "F36",
+    "347-81-03905"
+   ],
+   "collectorAddress": [
+    "cert-12",
+    "2.공급계약서",
+    "F37",
+    "경기도 안성시 도기1길 91,2층(도기동)"
+   ]
+  },
+  "송촌원목": {
+   "collectorCompany": [
+    "cert-8",
+    "2.공급계약서",
+    "F35",
+    "송촌원목"
+   ],
+   "collectorRep": [
+    "cert-8",
+    "2.공급계약서",
+    "F38",
+    "이 재 영"
+   ],
+   "collectorReg": [
+    "cert-8",
+    "2.공급계약서",
+    "F36",
+    "178-1902282"
+   ],
+   "collectorAddress": [
+    "cert-8",
+    "2.공급계약서",
+    "F37",
+    "전남 나주시 다시면 송촌동곡길 213-16"
+   ]
+  },
+  "에스제이임업": {
+   "collectorCompany": [
+    "cert-7",
+    "2.공급계약서",
+    "F35",
+    "에스제이임업"
+   ],
+   "collectorRep": [
+    "cert-7",
+    "2.공급계약서",
+    "F38",
+    "김 성 용"
+   ],
+   "collectorReg": [
+    "cert-7",
+    "2.공급계약서",
+    "F36",
+    "477-21-01505"
+   ],
+   "collectorAddress": [
+    "cert-7",
+    "2.공급계약서",
+    "F37",
+    "충북 증평군 증평읍 초중11길 30, 102호"
+   ]
+  },
+  "으뜸산업": {
+   "collectorCompany": [
+    "cert-5",
+    "2.공급계약서",
+    "F35",
+    "으뜸산업"
+   ],
+   "collectorRep": [
+    "cert-5",
+    "2.공급계약서",
+    "F38",
+    "문 민 수"
+   ],
+   "collectorReg": [
+    "cert-5",
+    "2.공급계약서",
+    "F36",
+    "521-99-01437"
+   ],
+   "collectorAddress": [
+    "cert-5",
+    "2.공급계약서",
+    "F37",
+    "전남 장흥군 장흥읍 북부로 80-2"
+   ]
+  },
+  "장원목재": {
+   "collectorCompany": [
+    "cert-4",
+    "2.공급계약서",
+    "F35",
+    "장원목재"
+   ],
+   "collectorRep": [
+    "cert-4",
+    "2.공급계약서",
+    "F38",
+    "장 원 석"
+   ],
+   "collectorReg": [
+    "cert-4",
+    "2.공급계약서",
+    "F36",
+    "611-81-22079"
+   ],
+   "collectorAddress": [
+    "cert-4",
+    "2.공급계약서",
+    "F37",
+    "경남 거창군 거창읍 거창대로 52(동성리젠시 1003호)"
+   ]
+  },
+  "전주원목": {
+   "collectorCompany": [
+    "cert-3",
+    "2.공급계약서",
+    "F35",
+    "전주원목"
+   ],
+   "collectorRep": [
+    "cert-3",
+    "2.공급계약서",
+    "F38",
+    "김 점 석"
+   ],
+   "collectorReg": [
+    "cert-3",
+    "2.공급계약서",
+    "F36",
+    "842-81-01794"
+   ],
+   "collectorAddress": [
+    "cert-3",
+    "2.공급계약서",
+    "F37",
+    "전북 전주시 덕진구 송천로 1 (102동 2003호)"
+   ]
+  },
+  "지멧": {
+   "collectorCompany": [
+    "cert-2",
+    "2.공급계약서",
+    "F35",
+    "유한회사 지멧"
+   ],
+   "collectorRep": [
+    "cert-2",
+    "2.공급계약서",
+    "F38",
+    "여 준 혁"
+   ],
+   "collectorReg": [
+    "cert-2",
+    "2.공급계약서",
+    "F36",
+    "462-88-03464"
+   ],
+   "collectorAddress": [
+    "cert-2",
+    "2.공급계약서",
+    "F37",
+    "전북 군산시 나운안길27, 209호"
+   ]
+  },
+  "코시플러스": {
+   "collectorCompany": [
+    "cert-1",
+    "2.공급계약서",
+    "F35",
+    "㈜코시플러스"
+   ],
+   "collectorRep": [
+    "cert-1",
+    "2.공급계약서",
+    "F38",
+    "반 성 호"
+   ],
+   "collectorReg": [
+    "cert-1",
+    "2.공급계약서",
+    "F36",
+    "312-86-75655"
+   ],
+   "collectorAddress": [
+    "cert-1",
+    "2.공급계약서",
+    "F37",
+    "충북 진천군 문백면 계산3길 162-32"
+   ]
+  }
+ },
+ "vendorCollection": {
+  "전주원목": {
+   "applicant": [
+    "collect-sample2",
+    "허가신청서",
+    "D8",
+    "김점석(전주원목)"
+   ],
+   "phone": [
+    "collect-sample2",
+    "허가신청서",
+    "J8",
+    "010-8634-2019 (adolph13@daehanen.com)"
+   ],
+   "address": [
+    "collect-sample2",
+    "허가신청서",
+    "D9",
+    "전북 전주시 덕진구 송천로1, 102동 2003호"
+   ],
+   "delegateCompany": [
+    "collect-sample2",
+    "위임장 ",
+    "J19",
+    "유한회사 전주원목"
+   ],
+   "delegateRep": [
+    "collect-sample2",
+    "위임장 ",
+    "J22",
+    "김점석"
+   ],
+   "representative": [
+    "collect-sample2",
+    "위임장 ",
+    "J22",
+    "김점석"
+   ],
+   "delegateReg": [
+    "collect-sample2",
+    "위임장 ",
+    "J25",
+    "842-81-01794"
+   ],
+   "delegateAddress": [
+    "collect-sample2",
+    "위임장 ",
+    "J28",
+    "전북 전주시 덕진구 송천로1, 102동 2003호"
+   ]
+  },
+  "으뜸산업": {
+   "applicant": [
+    "collect-udeum",
+    "1쪽 신청인",
+    "성명(업체명)",
+    "문민수(으뜸산업)"
+   ],
+   "phone": [
+    "collect-udeum",
+    "1쪽 신청인",
+    "전화번호",
+    "010-8634-2019 (adolph13@daehanen.com)"
+   ],
+   "address": [
+    "collect-udeum",
+    "1쪽 신청인",
+    "주소",
+    "전라남도 장흥군 장흥읍 북부로 80-2"
+   ]
+  },
+  "지멧": {
+   "applicant": [
+    "collect-gmet",
+    "1쪽 신청인",
+    "성명(업체명)",
+    "여 준 혁(유한회사 지멧)"
+   ],
+   "phone": [
+    "collect-gmet",
+    "1쪽 신청인",
+    "전화번호",
+    "010-8750-0133 benzene@hanmail.net"
+   ],
+   "address": [
+    "collect-gmet",
+    "1쪽 신청인",
+    "주소",
+    "전북특별자치도 군산시 나운안길 27, 209호"
+   ]
+  },
+  "디에스": {
+   "applicant": [
+    "collect-ds",
+    "1쪽 신청인",
+    "성명(업체명)",
+    "이 동 수 (디에스)"
+   ],
+   "phone": [
+    "collect-ds",
+    "1쪽 신청인",
+    "전화번호",
+    "010-7447-8617 hsds8617@gmail.com"
+   ],
+   "address": [
+    "collect-ds",
+    "1쪽 신청인",
+    "주소",
+    "전북 남원시 충정로 316-7, 2층 2호(월락동)"
+   ]
+  },
+  "강현우드": {
+   "applicant": [
+    "collect-ganghyeon",
+    "허가신청서",
+    "D7",
+    "라명균(강현우드)"
+   ],
+   "phone": [
+    "collect-ganghyeon",
+    "허가신청서",
+    "K7",
+    "010-3684-5311"
+   ],
+   "address": [
+    "collect-ganghyeon",
+    "허가신청서",
+    "D8",
+    "전북 전주시 덕진구 상리로 3(팔복동)"
+   ],
+   "delegateCompany": [
+    "collect-ganghyeon",
+    "위임장",
+    "J19",
+    "라명균(강현우드)"
+   ],
+   "delegateRep": [
+    "collect-ganghyeon",
+    "위임장",
+    "J22",
+    "라  명  균"
+   ],
+   "representative": [
+    "collect-ganghyeon",
+    "위임장",
+    "J22",
+    "라  명  균"
+   ],
+   "delegateReg": [
+    "collect-ganghyeon",
+    "위임장",
+    "J25",
+    "402-81-78663"
+   ],
+   "delegateAddress": [
+    "collect-ganghyeon",
+    "위임장",
+    "J28",
+    "전북 전주시 덕진구 상리로 3(팔복동)"
+   ]
+  }
+ }
+}

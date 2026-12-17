@@ -1,0 +1,1289 @@
+--- /dev/null
++++ b/app/mui/permits404.py
+@@ -0,0 +1,254 @@
++"""원본 허가증·등록증 바로 보기 (4.0.4, 밍굴 2026-12-16 07:38 "서식등록증에서 원본허가증 다 넣어줘 바로바로 볼수 있게").
++
++바탕화면 '1.에코에너지원 자료\\허가증' 폴더(하위 폴더 포함)의 파일 전부와, 자료 폴더 색인에서 찾은
++업체별 원목생산업(목재생산업) 등록증을 한 목록으로 돌려준다. 원본은 옮기거나 고치지 않는다.
++파일은 이 목록에서 만든 번호(id)로만 열 수 있다. 화면에서 보낸 경로를 그대로 열지 않는다.
++"""
++import hashlib
++import os
++import re
++import threading
++import time
++from pathlib import Path
++
++from . import companies, library
++
++EXT = {'.pdf', '.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp', '.tif', '.tiff',
++       '.hwp', '.hwpx', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx'}
++VIEW = {'.pdf': 'application/pdf', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
++        '.gif': 'image/gif', '.bmp': 'image/bmp', '.webp': 'image/webp'}
++KEY = '허가증폴더'
++MAX_DEPTH = 3
++MAX_FILES = 600
++_lock = threading.Lock()
++_cache = {}
++
++# 이름으로 나눈 종류와 화면에서 보여 줄 순서
++# (앞에서부터 먼저 맞는 것: '원목생산업 기본교육 이수증'은 등록증이 아니라 확인·증명, '제재업 변경신고'는 변경신고)
++KINDS = (
++    ('변경신고', r'변경\s*신고|신고서'),
++    ('등기', r'등기'),
++    ('확인·증명', r'확인서|필증|증명|이수증|수료증|가입자명부|주주명부|규격'),
++    ('등록증', r'원목생산업|제재업|목재수입유통업|목재생산업|등록증'),
++)
++
++
++def _kind(name, ext):
++    n = re.sub(r'\s+', '', name)
++    if ext in ('.hwp', '.hwpx', '.doc', '.docx') and re.search(r'서식|신청서', n):
++        return '서식'
++    if re.search(r'사업자등록', n):
++        return '사업자등록증'
++    for label, rx in KINDS:
++        if re.search(rx, n):
++            return label
++    if ext in ('.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp', '.tif', '.tiff'):
++        return '사진·이미지'
++    return '기타'
++
++
++_ORDER = {k: i for i, k in enumerate(['등록증', '사업자등록증', '등기', '변경신고', '확인·증명', '서식', '기타', '사진·이미지'])}
++
++
++def _id(path):
++    return hashlib.sha1(os.path.normcase(os.path.abspath(str(path))).encode('utf-8')).hexdigest()[:16]
++
++
++def _natural(s):
++    return [int(t) if t.isdigit() else t for t in re.split(r'(\d+)', s.lower())]
++
++
++def default_folders():
++    """바탕화면의 '…에코에너지원 자료\\허가증'과 자료 폴더 가운데 이름이 '허가증'으로 끝나는 폴더."""
++    out = []
++    home = Path.home()
++    for base in (home / 'OneDrive' / 'Desktop', home / 'Desktop', home / 'OneDrive' / '바탕 화면'):
++        try:
++            children = list(base.iterdir()) if base.is_dir() else []
++        except OSError:
++            children = []
++        for child in children:
++            if child.is_dir() and '에코에너지원 자료' in child.name and (child / '허가증').is_dir():
++                out.append(child / '허가증')
++    try:
++        roots = library.roots()
++    except Exception:
++        roots = []
++    for r in roots:
++        p = Path(r)
++        if p.name.endswith('허가증'):
++            out.append(p)
++        elif '에코에너지원 자료' in p.name and (p / '허가증').is_dir():
++            out.append(p / '허가증')
++    return _unique(out)
++
++
++def _unique(paths):
++    seen, res = set(), []
++    for p in paths:
++        k = os.path.normcase(os.path.abspath(str(p)))
++        if k not in seen:
++            seen.add(k)
++            res.append(Path(p))
++    return res
++
++
++def configured():
++    v = library.load_settings().get(KEY) or []
++    return [str(x).strip() for x in v if str(x).strip()]
++
++
++def folders():
++    cfg = configured()
++    return _unique([Path(x) for x in cfg]) if cfg else default_folders()
++
++
++def save_folders(items):
++    if not isinstance(items, list) or len(items) > 20:
++        raise ValueError('허가증 폴더는 한 줄에 하나씩, 20개까지 넣어 주세요.')
++    clean = []
++    for x in items:
++        x = str(x or '').strip().strip('"')
++        if not x:
++            continue
++        if len(x) > 260 or '\x00' in x:
++            raise ValueError('폴더 경로를 확인하세요.')
++        if not Path(x).is_dir():
++            raise ValueError('없는 폴더입니다: ' + x)
++        clean.append(x)
++    cfg = library.load_settings()
++    if clean:
++        cfg[KEY] = clean
++    else:
++        cfg.pop(KEY, None)
++    library.save_settings(cfg)
++    _cache.clear()
++
++
++def _walk(root):
++    items = []
++    root = Path(root)
++    for dirpath, dirnames, filenames in os.walk(root):
++        rel_dir = os.path.relpath(dirpath, root)
++        depth = 0 if rel_dir == '.' else rel_dir.count(os.sep) + 1
++        if depth >= MAX_DEPTH:
++            dirnames[:] = []
++        dirnames[:] = sorted(d for d in dirnames if not d.startswith(('.', '~$')))
++        for fn in filenames:
++            if fn.startswith(('~$', '.')):
++                continue
++            ext = os.path.splitext(fn)[1].lower()
++            if ext not in EXT:
++                continue
++            p = Path(dirpath) / fn
++            try:
++                st = p.stat()
++            except OSError:
++                continue
++            group = root.name if rel_dir == '.' else rel_dir.split(os.sep)[0]
++            sub = '' if depth <= 1 else os.sep.join(rel_dir.split(os.sep)[1:])
++            items.append(dict(id=_id(p), path=str(p), name=fn, group=group, sub=sub, ext=ext.lstrip('.'),
++                              kind=_kind(fn, ext), size=st.st_size, mtime=st.st_mtime,
++                              date=time.strftime('%Y-%m-%d', time.localtime(st.st_mtime)), view=ext in VIEW))
++            if len(items) >= MAX_FILES:
++                return items
++    return items
++
++
++def _vendor_items(store_root):
++    """업체별 원목생산업 등록증(자료 폴더 색인). 색인을 처음 만드는 중이면 기다리지 않는다."""
++    if library.peek(str(store_root)) is None:
++        return [], [], True
++    try:
++        extra = library.vendors(str(store_root), wait=False)
++    except Exception:
++        extra = []
++    found, missing = [], []
++    for v in companies.all_vendors(extra):
++        key = v['id']
++        if key == companies.FOREST:
++            continue
++        try:
++            e = library.registration(str(store_root), key)
++        except Exception:
++            e = None
++        if not e or not os.path.isfile(e['path']):
++            missing.append(v['label'])
++            continue
++        ext = os.path.splitext(e['name'])[1].lower()
++        found.append(dict(id=_id(e['path']), path=e['path'], name=e['name'], group='업체 원목생산업 등록증',
++                          sub=v['label'], ext=ext.lstrip('.'), kind='등록증', size=e.get('size'), mtime=e.get('mtime'),
++                          date=time.strftime('%Y-%m-%d', time.localtime(e.get('mtime') or 0)), view=ext in VIEW,
++                          vendor=v['label'], registered=v.get('registered', True)))
++    found.sort(key=lambda x: (not x['registered'], _natural(x['vendor'])))
++    return found, missing, False
++
++
++def listing(store_root, refresh=False):
++    """화면용 목록: 폴더별 묶음 + 업체 등록증 묶음. 30초 동안은 같은 결과를 다시 쓴다."""
++    key = str(store_root)
++    with _lock:
++        hit = _cache.get(key)
++        if hit and not refresh and time.time() - hit[0] < 30:
++            return hit[1]
++        dirs = folders()
++        groups, missing_dirs, all_items = {}, [], []
++        for d in dirs:
++            if not d.is_dir():
++                missing_dirs.append(str(d))
++                continue
++            for it in _walk(d):
++                it['folder'] = str(d)
++                groups.setdefault((str(d), it['group']), []).append(it)
++                all_items.append(it)
++        out = []
++        for (d, g), items in groups.items():
++            items.sort(key=lambda x: (_ORDER.get(x['kind'], 9), x['sub'], _natural(x['name'])))
++            label = '공통 자료' if g == Path(d).name else g
++            out.append(dict(name=label, folder=str(Path(d) / g) if label != '공통 자료' else d, items=items))
++        rank = lambda gr: (0 if '에코에너지원' in gr['name'] else 1 if '포레스트' in gr['name'] else 3 if gr['name'] == '공통 자료' else 2,
++                           _natural(gr['name']))
++        out.sort(key=rank)
++        vendors, no_reg, busy = _vendor_items(store_root)
++        if vendors:
++            out.append(dict(name='업체 원목생산업 등록증', folder='', items=vendors))
++        all_items += vendors
++        data = dict(folders=[str(d) for d in dirs], auto=not configured(), missingFolders=missing_dirs,
++                    groups=out, count=len(all_items), vendorMissing=no_reg, libraryBusy=busy,
++                    built=time.strftime('%Y-%m-%d %H:%M:%S'))
++        _cache[key] = (time.time(), data, {it['id']: it for it in all_items})
++        return data
++
++
++def _public(data):
++    """화면에는 전체 경로 대신 이름·묶음만 보낸다(경로는 이 PC 안에서만 쓴다)."""
++    groups = []
++    for g in data['groups']:
++        groups.append(dict(name=g['name'], folder=g['folder'],
++                           items=[{k: v for k, v in it.items() if k not in ('path', 'folder', 'mtime')} for it in g['items']]))
++    return dict(data, groups=groups)
++
++
++def public(store_root, refresh=False):
++    return _public(listing(store_root, refresh))
++
++
++def resolve(store_root, item_id):
++    item_id = str(item_id or '')
++    if not re.fullmatch(r'[0-9a-f]{16}', item_id):
++        raise ValueError('파일을 다시 골라 주세요.')
++    listing(store_root)
++    with _lock:
++        hit = _cache.get(str(store_root))
++        it = hit[2].get(item_id) if hit else None
++    if not it:
++        listing(store_root, refresh=True)
++        with _lock:
++            it = _cache[str(store_root)][2].get(item_id)
++    if not it or not os.path.isfile(it['path']):
++        raise ValueError('파일을 찾지 못했습니다. 목록을 새로 읽어 주세요.')
++    return it
++
++
++def view_mime(item):
++    return VIEW.get('.' + item['ext'].lower())
+--- /dev/null
++++ b/app/mui/progress404.py
+@@ -0,0 +1,205 @@
++"""자동작성 현장별 실제 진행 단계 (4.0.4, 밍굴 2026-12-16 07:39).
++
++"수집신고랑 증명신청 이게 실제로 어디까지 됐는지, 너무 애매하게 만든 건 하지 말고"에 따라
++'확인 필요'·'입력값 확인 필요' 같은 뭉뚱그린 말 대신, 작성 결과에서 다음을 계산한다.
++
++- stage: 지금 단계 한 가지 (제출 준비 완료 / 도장 파일만 남음 / 빈칸 N칸 / 수량표 미완성 / 수량 대조 필요 / PDF만 다시 …)
++- steps: 자료 읽기 → 칸 채움 → 수량표 → 도장 → 엑셀 → PDF 단계별 결과
++- todo: 남은 일. 항목·이유·해결 방법(무엇을 어디에 넣으면 자동으로 다시 작성되는지)을 구체적으로
++- auto: 사람에게 묻지 않고 공문 기준 등으로 정한 것
++
++화면(이 PC)과 현장.json에만 남긴다. 업데이트 묶음·보고서에는 이 내용을 넣지 않는다.
++"""
++import re
++
++SEAL_LABELS = ('위임자 도장', '신청인 직인', '수임인 직인', '신청인 도장', '공급자 도장', '수집자 도장', '유통자 도장')
++FILE_LABELS = ('원목생산업 등록증', '자격증 사본')
++QTY_LABELS = ('수량표 측정행',)
++SEAL_FOLDER = '16.원재료 업체 도장'
++
++STAGES = {
++    'done': '제출 준비 완료',
++    'seal': '도장 파일만 남음',
++    'file': '첨부 파일만 남음',
++    'blank': '빈칸 남음',
++    'qty': '수량표 미완성',
++    'check': '수량 대조 필요',
++    'read': '읽지 못한 파일 있음',
++    'pdf': 'PDF만 다시 만들기',
++}
++ORDER = ('check', 'qty', 'read', 'blank', 'file', 'seal', 'pdf', 'done')
++
++
++def _who(need):
++    """'홍길동 · 업체 도장 폴더에 …' → '홍길동'."""
++    head = str(need or '').split(' · ')[0].strip()
++    return head if head and len(head) <= 40 and '도장' not in head and '이름' not in head else ''
++
++
++def _short(text, n=150):
++    text = re.sub(r'\s+', ' ', str(text or '')).strip()
++    return text if len(text) <= n else text[:n - 1] + '…'
++
++
++def _blocking_item(text):
++    """막힌 이유 한 줄을 '무엇이 왜'로 바꾼다."""
++    t = str(text)
++    if '산출을 보류' in t:
++        return dict(kind='qty', item='수량표 측정행',
++                    why='기초자료의 매목조사표(경급·수고·본수) 또는 표준지면적을 읽지 못해 수량표를 계산하지 못했습니다.',
++                    fix='매목조사 엑셀 파일이나 더 선명한 스캔(PDF)을 이 현장 폴더에 넣으면 자동으로 다시 작성합니다.')
++    m = re.search(r'표준지 원산출 ([\d,.]+)㎥와 공식 벌채 재적 ([\d,.]+)㎥가 (\d+)% 다릅니다', t)
++    if m:
++        return dict(kind='check', item='수량표 재적',
++                    why=f'표준지 조사로 계산한 재적 {m.group(1)}㎥가 공문 벌채 재적 {m.group(2)}㎥와 {m.group(3)}% 다릅니다. '
++                        '수량표 총 재적은 공문 값으로 맞췄지만 표준지 면적(표준지 수)이 원본과 다르게 읽혔을 수 있습니다.',
++                    fix='기초자료의 표준지 수·표준지 면적이 적힌 쪽을 더 선명하게 넣거나 매목조사 엑셀을 넣으면 자동으로 다시 작성합니다.')
++    if '수식' in t and '확인하세요' in t:
++        return dict(kind='check', item='수식 오류', why=_short(t), fix='작성본 엑셀의 해당 칸을 확인합니다.')
++    return dict(kind='check', item=_short(t.split(' · ')[0].split('. ')[0], 40), why=_short(t, 220), fix='')
++
++
++def evaluate(mode, result, extra=None):
++    """작성 결과(pipeline.generate 반환값)에서 현장 진행 단계를 계산한다."""
++    extra = extra or {}
++    needs = list(result.get('needs') or [])
++    blocking = list(result.get('blocking') or [])
++    L = result.get('ledger')
++    notes = list(getattr(L, 'notes', []) or [])
++    todo, seals, files, blanks, qty = [], [], [], [], []
++    for n in needs:
++        label = n.get('label') or ''
++        need = n.get('need') or ''
++        if label in SEAL_LABELS:
++            who = _who(need)
++            if '이름이 없어' in need:
++                blanks.append(label)
++                todo.append(dict(kind='blank', item=label, why='위임인 이름을 자료에서 찾지 못해 도장도 넣지 못했습니다.',
++                                 fix='위임인(신고인) 이름이 적힌 신고수리증을 넣으면 자동으로 다시 작성합니다.'))
++                continue
++            seals.append(who or label)
++            what = f'‘{who}’ 이름의 도장 파일' if who else '같은 이름의 도장 파일'
++            todo.append(dict(kind='seal', item=label,
++                             why=f'{SEAL_FOLDER} 폴더에 {what}이 없습니다.' if '없음' in need or not need else _short(need, 160),
++                             fix=f'{SEAL_FOLDER} 폴더에 {what}(png·jpg, 파일 이름 = 이름)을 넣으면 자동으로 다시 작성합니다. 도장은 새로 만들지 않습니다.'))
++        elif label in FILE_LABELS:
++            files.append(label)
++            todo.append(dict(kind='file', item=label, why=_short(need, 160),
++                             fix='해당 파일을 자료 폴더(업체 폴더)나 이 현장 폴더에 넣으면 자동으로 다시 작성합니다.'))
++        elif label in QTY_LABELS:
++            qty.append(label)
++        else:
++            blanks.append(label)
++            fix = ''
++            if '생년월일' in label:
++                fix = '이번 신고수리증·공문에 생년월일이 없습니다. 생년월일이 적힌 신고수리증(또는 위임장)을 현장 폴더에 넣으면 자동으로 채웁니다.'
++            elif '시행번호' in label or '시행일' in label:
++                fix = '최초 벌채(신고) 공문의 시행번호·시행일 부분이 스캔에서 깨져 읽히지 않았습니다. 그 공문을 더 선명하게 넣으면 자동으로 채웁니다.'
++            elif '주소' in label:
++                fix = '신고인 주소가 적힌 신고수리증(또는 위임장)을 넣으면 자동으로 채웁니다.'
++            else:
++                fix = '이 값이 적힌 공문·신고수리증·허가증을 현장 폴더에 넣으면 자동으로 채웁니다.'
++            todo.append(dict(kind='blank', item=label, why=_short(need, 180), fix=fix))
++    checks = []
++    for b in blocking:
++        it = _blocking_item(b)
++        if it['kind'] == 'qty':
++            if not any(t['kind'] == 'qty' for t in todo):
++                todo.append(it)
++            qty = qty or ['수량표 측정행']
++        else:
++            checks.append(it)
++    if qty and not any(t['kind'] == 'qty' for t in todo):
++        todo.append(_blocking_item('산출을 보류'))
++    st = result.get('stats') or {}
++    vol, tons = st.get('fellingVolume'), st.get('collectTotalT')
++    if mode == 'collect' and isinstance(vol, (int, float)) and isinstance(tons, (int, float)) and vol > 0 and tons > vol * 2:
++        # 18곳·27곳 작성본에서 수집 예정량(t)은 공문 벌채 재적(㎥)의 약 0.4~1.1배였다. 2배를 넘으면 수량표 산출을 의심한다.
++        hit = next((c for c in checks if c['item'] == '수량표 재적'), None)
++        extra_why = f' 그래서 수집 예정량 {tons:,.2f}t이 공문 벌채 재적 {vol:,.2f}㎥의 {tons / vol:.1f}배입니다.'
++        if hit:
++            hit['why'] += extra_why
++        else:
++            checks.append(dict(kind='check', item='수집 예정량', why=f'수집 예정량 {tons:,.2f}t이 공문 벌채 재적 {vol:,.2f}㎥의 {tons / vol:.1f}배입니다. 수량표 표준지 면적·측정행이 원본과 다르게 읽혔을 수 있습니다.',
++                               fix='기초자료의 표준지 수·표준지 면적이 적힌 쪽을 더 선명하게 넣거나 매목조사 엑셀을 넣으면 자동으로 다시 작성합니다.'))
++    conflicts = [tx for lv, tx in notes if lv == '충돌' and tx not in blocking]
++    for tx in conflicts[:5]:
++        checks.append(dict(kind='check', item='자료끼리 다른 값', why=_short(tx, 220), fix=''))
++    todo.extend(checks)
++    for it in extra.get('more') or []:
++        if isinstance(it, dict) and it.get('item') and not any(t['item'] == it['item'] for t in todo):
++            todo.append(dict(kind=it.get('kind') or 'check', item=it['item'], why=it.get('why') or '', fix=it.get('fix') or ''))
++            if it.get('kind') == 'blank':
++                blanks.append(it['item'])
++    read_errors = int(extra.get('readErrors') or result.get('readErrors') or 0)
++    if read_errors:
++        todo.append(dict(kind='read', item=f'읽지 못한 파일 {read_errors}개',
++                         why='내용으로 종류를 알아내지 못했거나 열리지 않는 파일입니다. 아래 파일 목록에서 ‘읽은 종류’가 빈 파일입니다.',
++                         fix='같은 서류를 PDF로 다시 저장해 넣으면 자동으로 다시 작성합니다.'))
++    pdf = bool(result.get('pdfPath')) if 'pdfPath' in result or 'xlsxPath' in result else bool(extra.get('pdf'))
++    if not pdf:
++        todo.append(dict(kind='pdf', item='PDF',
++                         why='엑셀은 만들었지만 PDF 변환이 끝나지 않았습니다.',
++                         fix='다음 확인(30초마다) 때 자동으로 한 번 더 만듭니다. 그래도 안 되면 [PDF 다시 만들기]를 누르거나 Excel에서 인쇄합니다.'))
++    auto = []
++    for lv, tx in notes:
++        if lv in ('공문', '자동') and len(auto) < 10:
++            auto.append(_short(re.sub(r'\s*원본과 한 번 대조하세요\.?', '', tx), 200))
++    scanned = sum(1 for lv, tx in notes if lv == '판독')
++    steps = [
++        dict(name='자료 읽기', ok=not read_errors, text='읽기 완료' if not read_errors else f'읽지 못함 {read_errors}개'),
++        dict(name='칸 채움', ok=not blanks, text='빈칸 없음' if not blanks else f'빈칸 {len(blanks)}칸'),
++    ]
++    if mode == 'collect':
++        steps.append(dict(name='수량표', ok=not qty and not any(t['kind'] == 'check' and '수량표' in t['item'] for t in todo),
++                          text='계산 완료' if not qty else '측정행 못 읽음'))
++    steps += [
++        dict(name='도장', ok=not seals, text='모두 넣음' if not seals else f'파일 없음 {len(seals)}개'),
++        dict(name='엑셀', ok=True, text='작성 완료'),
++        dict(name='PDF', ok=pdf, text='완료' if pdf else '다시 만들기 대기'),
++    ]
++    return restage(dict(steps=steps, todo=todo[:20], auto=auto, scanned=scanned, blanks=len(blanks), seals=len(seals)))
++
++
++def restage(prog):
++    """남은 일(todo)의 종류로 지금 단계와 이름을 정한다."""
++    todo = prog.get('todo') or []
++    kinds = {t['kind'] for t in todo}
++    stage = next((k for k in ORDER if k in kinds), 'done')
++    n = lambda k: sum(1 for t in todo if t['kind'] == k)
++    label = STAGES[stage]
++    if stage == 'blank':
++        label = f'빈칸 {n("blank")}칸'
++    elif stage == 'seal':
++        label = f'도장 파일 {n("seal")}개만 남음'
++    elif stage == 'file':
++        label = f'첨부 파일 {n("file")}개만 남음'
++    elif stage == 'check':
++        label = f'수량 대조 {n("check")}건'
++    prog.update(stage=stage, stageLabel=label)
++    return prog
++
++
++def pdf_done(prog):
++    """PDF를 나중에 만들었을 때 단계를 다시 정한다."""
++    if not prog:
++        return prog
++    prog['todo'] = [t for t in prog.get('todo') or [] if t.get('kind') != 'pdf']
++    for st in prog.get('steps') or []:
++        if st.get('name') == 'PDF':
++            st.update(ok=True, text='완료')
++    return restage(prog)
++
++
++def summary(prog, pdf=True):
++    """현황표 한 줄 안내: '엑셀 · PDF · 도장 파일 1개만 남음 · 위임자 도장'."""
++    head = '엑셀 · PDF' if pdf else '엑셀'
++    if not prog:
++        return head
++    items = [t['item'] for t in prog.get('todo') or [] if t.get('kind') != 'pdf']
++    parts = [head, prog.get('stageLabel') or '']
++    if items:
++        parts.append(', '.join(dict.fromkeys(items[:4])) + (f' 외 {len(items) - 4}건' if len(items) > 4 else ''))
++    if prog.get('auto'):
++        parts.append(f'자동 판단 {len(prog["auto"])}건')
++    return ' · '.join(p for p in parts if p)
+--- a/app/mui/autodraft333.py
++++ b/app/mui/autodraft333.py
+@@ -12,7 +12,7 @@
+ import time
+ import uuid
+ 
+-from . import cert, templates333, uploads, pipeline, settings, companies, classify
++from . import cert, templates333, uploads, pipeline, settings, companies, classify, progress404
+ from .store import Store
+ 
+ KINDS = {'collect': '수집신고', 'cert': '증명신청'}
+@@ -28,8 +28,30 @@
+     return child
+ 
+ 
+-READER = '4.0.2'
++READER = '4.0.4'
+ DEFAULT_FORM = '기본'
++_SEALS = dict(at=0.0, rev='')
++
++
++def seal_revision():
++    """4.0.4: 업체 도장 폴더(16.원재료 업체 도장)의 파일 이름·크기·수정 시각. 도장 파일을 넣으면 해당 현장을 자동으로 다시 작성한다."""
++    now = time.monotonic()
++    if now - _SEALS['at'] < 10:
++        return _SEALS['rev']
++    try:
++        from . import seals341
++        items = []
++        for p in seals341._paths():
++            try:
++                st = p.stat()
++            except OSError:
++                continue
++            items.append((p.name, st.st_size, int(st.st_mtime)))
++        rev = stamp(sorted(items))
++    except Exception:
++        rev = ''
++    _SEALS.update(at=now, rev=rev)
++    return rev
+ 
+ 
+ def form_of(mode, name):
+@@ -275,11 +297,31 @@
+                 row['needs']=list(audit.get('needs') or [])[:12] if shown else []
+                 row['vendor']=audit.get('vendor') or ''
+                 row['label']=labels[row['state']]
++                # 4.0.4: 현장별 실제 진행 단계(남은 일·자동 판단). 자료가 바뀌어 다시 작성할 때는 보이지 않는다.
++                prog=audit.get('progress') if shown and row['state'] in ('ready','check') else None
++                if prog:
++                    prog=json.loads(json.dumps(prog))
++                    if row.get('id') and not row.get('pdf'):
++                        if not any(t.get('kind')=='pdf' for t in prog.get('todo') or []):
++                            prog['todo'].append(dict(kind='pdf',item='PDF',why='PDF 파일이 없습니다.',
++                                                     fix='다음 확인 때 자동으로 한 번 더 만듭니다. 그래도 안 되면 [PDF 다시 만들기]를 누릅니다.'))
++                        progress404.restage(prog)
++                    row['progress']=prog
++                    row['stage']=prog['stage']
++                    row['label']=prog['stageLabel']
++                elif row['state'] in ('ready','check') and last.get('reader')!=READER:
++                    row['stage']='old'
++                    row['label']='새 버전으로 다시 작성 대기'
++                else:
++                    row['stage']=row['state']
+                 rows.append(row)
+         counts={}
++        stages={}
+         for row in rows:
+             counts[row['state']]=counts.get(row['state'],0)+1
+-        return dict(rows=rows,loose=loose[:20],counts=counts,checked=self.checked,
++            stages[row['stage']]=stages.get(row['stage'],0)+1
++        modes={m:sum(1 for r in rows if r['mode']==m) for m in KINDS}
++        return dict(rows=rows,loose=loose[:20],counts=counts,stages=stages,modes=modes,checked=self.checked,
+                     folder=str(self.base),result=str(self.dest))
+ 
+     def download(self, uid, kind):
+@@ -329,16 +371,59 @@
+                         raise ValueError('인쇄 중 엑셀이 바뀌었습니다.')
+                     with out.open('rb') as src, dest.open('xb') as dst:
+                         shutil.copyfileobj(src,dst)
+-                item['pdf']=True
+-                if '엑셀 · PDF' not in item['message']:
+-                    item['message']=item['message'].replace(' · PDF 변환 확인 필요','').replace('엑셀','엑셀 · PDF',1)
+-                if item['message']=='엑셀 · PDF':
+-                    item['state']='ready'
++                self._pdf_made(item)
+                 self._save(data)
+                 return dict(ok=True)
+         finally:
+             self.mutex.release()
+ 
++    def _pdf_made(self, item):
++        item['pdf']=True
++        item.pop('pdfRetry',None)
++        prog=(item.get('audit') or {}).get('progress')
++        if prog:
++            progress404.pdf_done(prog)
++            item['state']='ready' if prog['stage']=='done' else 'check'
++            item['message']=progress404.summary(prog,True)
++            return
++        if '엑셀 · PDF' not in item['message']:
++            item['message']=item['message'].replace(' · PDF 변환 확인 필요','').replace('엑셀','엑셀 · PDF',1)
++        if item['message']=='엑셀 · PDF':
++            item['state']='ready'
++
++    def _auto_pdf(self, states, owner):
++        """4.0.4: 엑셀만 만들어지고 PDF가 빠진 현장은 묻지 않고 한 번 더 자동으로 PDF를 만든다(현장마다 1시간에 한 번, 한 번에 2곳)."""
++        from . import submission_pdf
++        tried=0
++        changed=False
++        for key,item in list(states.items()):
++            if tried>=2 or not owner():
++                break
++            if (not item.get('id') or item.get('pdf') or item.get('state') not in ('ready','check')
++                    or item.get('reader')!=READER or time.time()<item.get('pdfRetry',0)):
++                continue
++            tried+=1
++            item['pdfRetry']=time.time()+3600
++            changed=True
++            try:
++                xlsx=self.download(item['id'],'xlsx')
++                dest=local_child(xlsx.parent,xlsx.with_suffix('.pdf'))
++                if not dest.exists():
++                    if submission_pdf.digest(xlsx)!=item.get('hash'):
++                        continue
++                    with GATE, tempfile.TemporaryDirectory(prefix='eco-reprint-',ignore_cleanup_errors=True) as folder:
++                        out=Path(folder)/'retry.pdf'
++                        submission_pdf.render(xlsx,out)
++                        if submission_pdf.digest(xlsx)!=item.get('hash'):
++                            continue
++                        with out.open('rb') as src, dest.open('xb') as dst:
++                            shutil.copyfileobj(src,dst)
++                self._pdf_made(item)
++            except Exception:
++                continue
++        if changed:
++            self._save(states)
++
+     def _signature(self, mode, inputs, vendor=None):
+         options = settings.load(self.store)['forms']
+         if mode=='cert':
+@@ -351,7 +436,7 @@
+         else:
+             selected=templates333.collect_template()
+             samples=(str(selected),templates333.revision(selected))
+-        return stamp((inputs,mode,samples,sorted(options.items())))
++        return stamp((inputs,mode,samples,sorted(options.items()),seal_revision()))
+ 
+     def retry(self, mode, name):
+         """선택한 폴더만 다시 작성한다. 새 결과가 생길 때까지 기존 기록과 파일을 보존한다."""
+@@ -478,40 +563,53 @@
+         wb=Workbook()
+         ws=wb.active
+         ws.title='자동작성 현황표'
+-        head=['구분','양식','현장 폴더','읽은 현장','상태','파일 수','쓴 파일','제외 파일','벌채 본수','수집 예정량(t)','공문 허가량(t)','계근량(t)',
+-              '허가(승인)번호','확인할 항목','안내','작성 시각']
+-        ws.append(['에코에너지원 자동작성 현황표 · '+datetime.now(KST).strftime('%Y-%m-%d %H:%M')])
++        # 4.0.4: 상태 한 단어 대신 진행 단계·단계별 결과·남은 일(무엇을 어디에 넣으면 되는지)·자동 판단을 적는다.
++        head=['구분','양식','현장 폴더','읽은 현장','진행 단계','자료 읽기','칸 채움','수량표','도장','PDF','남은 일','해결 방법','자동 판단',
++              '파일 수','쓴 파일','제외 파일','벌채 본수','수집 예정량(t)','공문 허가량(t)','계근량(t)','허가(승인)번호','작성 시각']
++        ws.append(['에코에너지원 자동작성 현황표 · '+datetime.now(KST).strftime('%Y-%m-%d %H:%M')
++                   +f" · 수집신고 {board.get('modes',{}).get('collect',0)}곳 · 증명신청 {board.get('modes',{}).get('cert',0)}곳"])
+         ws.append(head)
+         thin=Side(style='thin',color='9AA5B1')
+         for row in board['rows']:
+             st=row.get('stats') or {}
+             files=row.get('files') or []
+-            ws.append([row['kind'],row.get('form',''),row.get('title') or row['name'],row.get('site',''),row['label'],row['count'],
++            prog=row.get('progress') or {}
++            steps={x['name']:('○ ' if x.get('ok') else '✕ ')+x.get('text','') for x in prog.get('steps') or []}
++            todo=prog.get('todo') or []
++            ws.append([row['kind'],row.get('form',''),row.get('title') or row['name'],row.get('site',''),row['label'],
++                       steps.get('자료 읽기',''),steps.get('칸 채움',''),steps.get('수량표','' if row['mode']=='collect' else '해당 없음'),
++                       steps.get('도장',''),steps.get('PDF',''),
++                       '\n'.join(f"{t['item']}: {t['why']}" for t in todo)[:1500] or (row.get('message','') if not prog else '없음'),
++                       '\n'.join(dict.fromkeys(t['fix'] for t in todo if t.get('fix')))[:1200],
++                       '\n'.join(prog.get('auto') or [])[:1500],
++                       row['count'],
+                        sum(1 for f in files if f.get('used') is True) if row.get('read') else None,
+                        ', '.join(f['name'] for f in files if f.get('used') is False)[:300] if row.get('read') else '',
+                        st.get('fellingCount'),st.get('collectTotalT'),st.get('approvedTotalT'),st.get('weighTotalT'),
+-                       st.get('approvalNo') or st.get('permitNo') or '',', '.join(row.get('needs') or []),row.get('message',''),row.get('at','')])
+-        widths=[10,26,46,34,11,8,8,30,11,13,13,11,20,40,60,18]
++                       st.get('approvalNo') or st.get('permitNo') or '',row.get('at','')])
++        widths=[10,20,40,30,18,14,14,14,16,14,60,52,52,8,8,24,11,13,13,11,20,18]
+         for i,w in enumerate(widths,1):
+             ws.column_dimensions[ws.cell(row=2,column=i).column_letter].width=w
+         ws['A1'].font=Font(bold=True,size=13)
+         for c in ws[2]:
+             c.font=Font(bold=True,color='FFFFFF')
+             c.fill=PatternFill('solid',fgColor='334862')
+-            c.alignment=Alignment(horizontal='center',vertical='center')
++            c.alignment=Alignment(horizontal='center',vertical='center',wrap_text=True)
+             c.border=Border(left=thin,right=thin,top=thin,bottom=thin)
+         for r in ws.iter_rows(min_row=3,max_row=ws.max_row):
+             for c in r:
+                 number=isinstance(c.value,(int,float))
+-                c.alignment=Alignment(horizontal='right' if number else 'center' if c.column in (1,5,16) else 'left',vertical='center',
+-                                      shrink_to_fit=number,wrap_text=c.column in (8,14,15))
++                c.alignment=Alignment(horizontal='right' if number else 'center' if c.column in (1,5,6,7,8,9,10,22) else 'left',vertical='center',
++                                      shrink_to_fit=number,wrap_text=c.column in (11,12,13,16))
+                 c.border=Border(left=thin,right=thin,top=thin,bottom=thin)
+-                if number and c.column in (10,11,12):
++                if number and c.column in (18,19,20):
+                     c.number_format='#,##0.00'
+                 elif number:
+                     c.number_format='#,##0'
++            done=r[4].value=='제출 준비 완료'
++            r[4].fill=PatternFill('solid',fgColor='E3F1E6' if done else 'FCEFD9')
+         ws.freeze_panes='A3'
+-        ws.auto_filter.ref=f'A2:P{max(2,ws.max_row)}'
++        ws.auto_filter.ref=f'A2:V{max(2,ws.max_row)}'
+         out=io.BytesIO()
+         wb.save(out)
+         return out.getvalue(),'자동작성 현황표 '+datetime.now(KST).strftime('%Y%m%d-%H%M')+'.xlsx'
+@@ -626,6 +724,7 @@
+                 self.batch['done']=self.batch.get('done',0)+1
+         if force and not queue:
+             self._forced=set()
++        self._auto_pdf(states,owner)
+         self.checked=datetime.now(KST).strftime('%Y-%m-%d %H:%M:%S')
+ 
+     def _generate(self,tmp,folder,mode,inputs):
+@@ -692,45 +791,44 @@
+         finally:
+             if stage.is_dir():
+                 shutil.rmtree(stage)
+-        notes=[]
+-        if result.get('readErrors'):
+-            notes.append('판독 확인 '+str(result['readErrors'])+'건')
++        # 4.0.4 (밍굴 12-16 07:39): '확인 필요'·'입력값 확인 필요'처럼 뭉뚱그리지 않고, 남은 일을 항목·이유·해결 방법으로 남긴다.
++        more=[]
+         stats=result.get('stats') or {}
+         if result.get('mode')=='cert' or 'weighTotalT' in stats:
+-            if not stats.get('approvalNo'):notes.append('수집 승인번호 확인 필요')
+-            if stats.get('weighTotalT') is None:notes.append('계근량 확인 필요')
+-            if stats.get('approvedTotalT') is None:notes.append('공문 허가량 확인 필요')
++            if not stats.get('approvalNo'):
++                more.append(dict(kind='blank',item='수집 승인번호',why='수집허가 공문에서 승인(시행)번호를 읽지 못했습니다.',
++                                 fix='가장 최근 수집허가 공문을 현장 폴더에 넣으면 자동으로 채웁니다.'))
++            if stats.get('weighTotalT') is None:
++                more.append(dict(kind='blank',item='계근량',why='계근(계량) 자료에서 이 현장의 전표를 찾지 못했습니다.',
++                                 fix='계근 엑셀·CSV를 현장 폴더에 넣으면 자동으로 다시 작성합니다.'))
++            if stats.get('approvedTotalT') is None:
++                more.append(dict(kind='blank',item='공문 허가량',why='수집허가 공문(허가증)에서 허가량을 읽지 못했습니다.',
++                                 fix='수집허가 공문과 붙임 허가증을 현장 폴더에 넣으면 자동으로 채웁니다.'))
+         if stats.get('permitSplitDeltaT'):
+-            notes.append(f"허가증·수종 합계 차이 {abs(stats['permitSplitDeltaT']):,.2f} t")
++            more.append(dict(kind='check',item='허가증·수종 합계',why=f"허가증 합계와 수종별 합계가 {abs(stats['permitSplitDeltaT']):,.2f} t 다릅니다.",fix=''))
+         if stats.get('approvedTotalT') is not None and stats.get('weighTotalT') is not None and stats['approvedTotalT'] < stats['weighTotalT']:
+-            notes.append(f"계근량이 허가량보다 {stats['weighTotalT']-stats['approvedTotalT']:,.2f} t 많음")
+-        if result.get('blocking'):
+-            notes.append('입력값 확인 필요')
+-        conflicts=sum(1 for level,_ in getattr(result.get('ledger'),'notes',[]) if level=='충돌')
+-        if conflicts:
+-            notes.append('첨부 근거가 서로 다른 항목 '+str(conflicts)+'건')
++            more.append(dict(kind='check',item='계근량 초과',why=f"계근량이 허가량보다 {stats['weighTotalT']-stats['approvedTotalT']:,.2f} t 많습니다.",fix=''))
+         weight=(result.get('verify') or {}).get('weighSummary') or {}
+         if weight.get('seen') is not None:
+             info_weight=f"계측 {weight['seen']}건 중 반영 {weight.get('included',0)}건 · 중복 {weight.get('duplicate',0)}건 · 보류 {weight.get('held',0)}건"
+-            if weight.get('priorCount'):notes.append(f"기존 발급신청서 {weight['priorCount']}건 포함 · 이전 신청 중복 확인")
+-            elif weight.get('review'):notes.append('계측 확인 필요')
++            if weight.get('priorCount'):
++                more.append(dict(kind='check',item='이전 신청 중복',why=f"기존 발급신청서 {weight['priorCount']}건의 전표가 함께 있습니다.",fix='이전에 신청한 전표를 빼고 현장 폴더에 넣으면 자동으로 다시 작성합니다.'))
++            elif weight.get('review'):
++                more.append(dict(kind='check',item='계측 보류 전표',why=f"계측 전표 가운데 보류 {weight.get('held',0)}건이 있습니다.",fix=''))
+         needs=[x.get('label') for x in result.get('needs',[]) if x.get('label')]
+-        if needs:
+-            notes.append('확인 '+str(len(needs))+'건 · '+', '.join(needs[:3]))
+-        if not result.get('pdfPath'):
+-            notes.append('PDF 변환 확인 필요')
++        prog=progress404.evaluate(mode,result,dict(readErrors=result.get('readErrors'),more=more))
+         info=[]
+         if weight.get('seen') is not None:info.append(info_weight)
+         if result.get('copies'):
+             info.append('동일 사본 '+str(result['copies'])+'건 중복 집계 방지')
+-        return dict(state='check' if notes else 'ready',count=result.get('inputCount',0),reader=READER,
++        return dict(state='ready' if prog['stage']=='done' else 'check',count=result.get('inputCount',0),reader=READER,
+                     id=uuid.uuid4().hex, file=src.name,hash=hashlib.sha256(src.read_bytes()).hexdigest(),
+                     pdf=bool(result.get('pdfPath')),files=result.get('files') or [],
+                     audit=dict(site=result.get('site'), vendor=result.get('vendor'), batch=result.get('batch'),
+                                needs=needs, excluded=len(result.get('excluded') or []),
+-                               attached=len(result.get('attachments') or []),
++                               attached=len(result.get('attachments') or []), progress=prog,
+                                stats={k:stats.get(k) for k in ('approvedTotalT','weighTotalT','weighCount','collectTotalT',
+                                                               'permitSplitDeltaT','plannedSplitTotalT','approvalNo','permitNo','permitDate','fellingCount','fellingAreaM2','collectAreaM2')}),
+-                    message=' · '.join(['엑셀 · PDF' if len(docs)==2 else '엑셀', *notes, *info]),
++                    message=' · '.join([progress404.summary(prog,len(docs)==2), *info]),
+                     output=target.relative_to(self.base).as_posix())
+ 
+--- a/app/mui/collect.py
++++ b/app/mui/collect.py
+@@ -151,6 +151,17 @@
+     return f'{d.year} 년   {d.month} 월   {d.day} 일'
+ 
+ 
++
++def _has_person_seal(name):
++    """4.0.4: 업체 도장 폴더(16.원재료 업체 도장)에 이 이름의 개인 도장 파일이 이미 있는지. 새로 만들지 않는다."""
++    try:
++        from . import seals341
++        hit, _ = seals341._find(name, person=True)
++        return bool(hit)
++    except Exception:
++        return False
++
++
+ class CollectCase:
+     def __init__(self, docs, options, store_root, target_parcel, vendor, applicant_key, ledger=None):
+         # 신규 대행 건은 원문만 입력으로 사용한다. 완성 신청서는 독립 검산에만 쓴다.
+@@ -759,9 +770,14 @@
+             L.note(f'수허가자 성명: 신고수리증 판독 ‘{hk}’과 기초자료 신고조서 ‘{rh}’이 한 글자 달라, 직접 입력된 글자인 신고조서의 ‘{rh}’로 적었습니다. 원본과 한 번 대조하세요.', '판독')
+             L.put('holder', rh, '수허가자 또는 매수자', src, note=f'신고수리증 판독 ‘{hk}’ → 기초자료 신고조서 ‘{rh}’', override=True)
+         else:
+-            text = f'수허가자 성명: 신고수리증 ‘{hk}’과 신고조서 ‘{rh}’이 다릅니다. 원본을 대조해 이름을 선택하세요.'
+-            L.note(text, '충돌')
+-            self.name_doubt = dict(chosen=hk, others=[rh], text=text)
++            # 4.0.4: 묻지 않고 정한다. 도장 폴더에 한쪽 이름의 도장만 있으면 그 이름, 아니면 신고수리증의 신고인(공문 기준).
++            sealed = [k for k in (hk, rh) if _has_person_seal(k)]
++            if sealed == [rh]:
++                L.put('holder', rh, '수허가자 또는 매수자', src, note=f'신고수리증 ‘{hk}’ → 업체 도장 폴더의 도장 이름 ‘{rh}’', override=True)
++                L.note(f'수허가자 성명: 신고수리증 ‘{hk}’과 신고조서 ‘{rh}’이 달라, 업체 도장 폴더에 도장 파일이 있는 ‘{rh}’로 정했습니다(자동 판단).', '자동')
++            else:
++                L.note(f'수허가자 성명: 신고수리증 ‘{hk}’과 신고조서 ‘{rh}’이 달라, 공문 기준(수허가자 = 신고수리증의 신고인)으로 ‘{hk}’로 정했습니다(자동 판단).', '자동')
++            L.facts['holder'].need, self.name_doubt = '', None
+ 
+     def _settle_holder(self, permits):
+         """신고인(=수허가자) 성명 정하기.
+@@ -814,6 +830,16 @@
+             chosen, why, sure = typed[0], '기초자료에 직접 입력된 글자와 같은', True
+         else:
+             chosen, why, sure = order[0], '더 여러 번 나온', False
++        if not sure:
++            # 4.0.4 (밍굴 12-16 07:39 "다시 물어보지 않게"): 사람에게 이름을 고르게 하지 않고 정한다.
++            # ① 업체 도장 폴더에 판독 후보 가운데 한 이름의 도장 파일만 있으면 그 이름(밍굴이 만들어 둔 도장의 글자)
++            # ② 아니면 신고수리증 신고인 칸의 이름(공문 기준: 수허가자 = 신고수리증의 신고인, 12-16 02:00)
++            close = [k for k in reads if k == chosen or near(k, chosen)]
++            sealed = [k for k in close if _has_person_seal(k)]
++            if len(sealed) == 1:
++                chosen, why, sure = sealed[0], '업체 도장 폴더에 같은 이름의 도장 파일이 있는', True
++            elif len(acc) == 1:
++                sure = True
+         others = [k for k in reads if k != chosen]
+         where = lambda k: ('신고수리증' if any(in_accept(s_) for s_ in reads[k]) else '공문 수신') + (f' {len(reads[k])}곳' if len(reads[k]) > 1 else '')
+         f.value, f.sources, f.status = chosen, list(reads[chosen]), '확인'
+@@ -823,6 +849,8 @@
+         if ocr_like:
+             L.note(f'수허가자 성명: 판독이 ‘{chosen}’({where(chosen)})과 ' + ', '.join(f'‘{k}’({where(k)})' for k in ocr_like)
+                    + f'로 갈려 {why} ‘{chosen}’로 적었습니다. 원본과 한 번 대조하세요.', '판독')
++            if sure:
++                L.note(f'수허가자 성명: 스캔 판독이 갈려 {why} ‘{chosen}’로 정했습니다(자동 판단).', '자동')
+             if not sure:
+                 text = (f'신고인(수허가자) 성명이 스캔에서 ‘{chosen}’({where(chosen)})과 ' + ', '.join(f'‘{k}’({where(k)})' for k in ocr_like)
+                         + f'로 다르게 읽혔습니다. 지금은 ‘{chosen}’로 적었습니다. 원본을 보고 아래 ‘수허가자 또는 매수자’ 칸에서 맞는 이름을 누른 뒤 다시 만드세요.')
+@@ -1051,6 +1079,8 @@
+                 if warning not in self.blocking:
+                     self.blocking.append(warning)
+                     L.note(warning, '확인')
++            elif cp.get('plotAuto404') and not any(tx == cp['plotAuto404'] for _, tx in L.notes):
++                L.note(cp['plotAuto404'], '자동')
+             crows = []
+             said = set()
+             shown = 0
+--- a/app/mui/collect_extract.py
++++ b/app/mui/collect_extract.py
+@@ -1957,9 +1957,14 @@
+                 plot = f"{x['plotM2']:g}㎡" if x.get('plotM2') else '면적 미확인'
+                 measured = sum(row['count'] for row in x['rows'])
+                 details.append(f"{x['species']} {plot} {measured:g}본({x['page']}쪽)")
+-            basis = f'수량표는 {common:g}㎡ 기준으로 환산한 검토용입니다.' if all(x.get('plotM2') for x in infos) else '표준지 면적을 확인해야 합니다.'
+-            cp['plotReview344'] = (f"소반 {key} 수종별 표준지 확인 전 제출 보류 · " +
+-                                   ', '.join(details) + f". {basis} 원본 {name}")
++            if all(x.get('plotM2') for x in infos):
++                # 4.0.4 (밍굴 12-16 07:39 "다시 물어보지 않게"): 수종별 표준지 면적을 모두 읽었으면 같은 분모로 환산한 값이
++                # ha당 본수·재적이 같은 계산이므로 제출 보류로 묻지 않고 자동으로 정한다. 면적을 못 읽은 경우만 보류.
++                cp['plotAuto404'] = (f"소반 {key} 수종별 표준지 면적이 달라 수량표 표준지면적을 {common:g}㎡로 두고 본수를 환산했습니다 · "
++                                     + ', '.join(details) + f" (ha당 본수·재적은 같음, 자동 판단). 원본 {name}")
++            else:
++                cp['plotReview344'] = (f"소반 {key} 수종별 표준지 확인 전 제출 보류 · " +
++                                       ', '.join(details) + f". 표준지 면적을 확인해야 합니다. 원본 {name}")
+         tv = 0.0
+         tv_ok = True
+         for x in infos:
+--- a/app/mui/official332.py
++++ b/app/mui/official332.py
+@@ -528,7 +528,12 @@
+                 case.adjusts.append(dict(item=f'{label} {title}',raw=raw,official=target,cell=f'{q.name}!{cell}',note=how,unit=unit))
+                 case.L.note(f'{label} {title} 대조 · {how}', '검산')
+                 if raw>0 and abs(delta)>raw*.20:
+-                    _block(case,f'{label} {title} 표준지 산출과 차이가 큽니다. 면적과 측정행을 확인하세요. · {how}')
++                    if field=='count':
++                        # 4.0.4 (밍굴 12-16 07:39 "다시 물어보지 않게"): 본수는 공문(신고수리증) 값이 기준이고 수량표 칸에도 그 값을 둔다.
++                        # 표준지 추계 본수와 다른 것은 표본 조사의 성격이므로 제출 보류로 묻지 않는다. 재적 차이는 그대로 확인한다.
++                        case.L.note(f'{label} 전체본수: 표준지 추계 {raw:,.0f}본과 {desc} {target:,}본이 달라 {desc} 값을 적었습니다(자동 판단).', '자동')
++                    else:
++                        _block(case,f'{label} {title} 표준지 산출과 차이가 큽니다. 면적과 측정행을 확인하세요. · {how}')
+         if not isinstance(raw,(int,float)) or abs(raw-target)>1e-7:
+             _approved_cell(case,q,cell,target,source)
+         result[field]=True
+--- a/app/server.py
++++ b/app/server.py
+@@ -49,7 +49,7 @@
+ REGISTERED = ROOT / '양식원본' / '증명' / '등록'
+ SESSIONS = {}
+ LOCK = threading.Lock()
+-VERSION = '루미 × 무이 통합 OS 4.0.3'
++VERSION = '루미 × 무이 통합 OS 4.0.4'
+ APP_MODE = bool(os.environ.get('MUI_APP'))   # 실행 파일(.exe)로 켠 경우
+ LAST_PING = [time.time()]
+ STATE_FILE = WORK / 'server.json'
+@@ -602,6 +602,21 @@
+         with open(path, 'rb') as f:
+             shutil.copyfileobj(f, self.wfile)
+ 
++    def send_inline(self, path, name, mime):
++        """4.0.4 원본 허가증을 새 탭에서 바로 보게 한다(PDF·사진만, 받지 않고 보기)."""
++        path = Path(path)
++        size = path.stat().st_size
++        self.send_response(200)
++        self.send_header('Content-Type', mime)
++        self.send_header('Content-Length', str(size))
++        self.send_header('X-Content-Type-Options','nosniff')
++        self.send_header('Cache-Control','no-store')
++        self.send_header('Cross-Origin-Resource-Policy', 'same-origin')
++        self.send_header('Content-Disposition', "inline; filename=\"%s\"; filename*=UTF-8''%s" % (quote(name.encode('ascii', 'replace')), quote(name)))
++        self.end_headers()
++        with open(path, 'rb') as f:
++            shutil.copyfileobj(f, self.wfile)
++
+     def body(self):
+         n = int(self.headers.get('Content-Length') or 0)
+         return self.rfile.read(n) if n else b''
+@@ -971,6 +986,22 @@
+             elif path == '/api/archive':
+                 q = self.q()
+                 self.send_json(dict(items=STORE.list(q.get('vendor') or None, q.get('site') or None, q.get('kind') or None)))
++            elif path == '/api/permits404':
++                self._local_only()
++                from mui import permits404
++                self.send_json(permits404.public(STORE.root, refresh=self.q().get('refresh') == '1'))
++            elif path == '/api/permits404/view':
++                origin = self.headers.get('Origin')
++                if ((self.headers.get('Host') or '').split(':')[0] not in ('127.0.0.1', 'localhost')
++                        or origin and urlparse(origin).hostname not in ('localhost', '127.0.0.1')
++                        or self.headers.get('Sec-Fetch-Site') == 'cross-site'):
++                    raise PermissionError('이 PC의 통합관리에서 열어 주세요.')
++                from mui import permits404
++                item = permits404.resolve(STORE.root, self.q().get('id', ''))
++                mime = permits404.view_mime(item)
++                if not mime:
++                    raise ValueError('이 파일은 “열기”로 PC 프로그램에서 열어 주세요.')
++                self.send_inline(item['path'], item['name'], mime)
+             elif path == '/api/library':
+                 from mui import library
+                 self.send_json(dict(library.summary(str(STORE.root), wait=False), folders=library.load_settings().get('자료폴더') or [],
+@@ -1382,6 +1413,20 @@
+             elif path == '/api/archive/delete':
+                 ids = self.jbody().get('ids') or []
+                 self.send_json(STORE.delete(ids))
++            elif path in ('/api/permits404/open', '/api/permits404/folders'):
++                from mui import permits404
++                if not 0 < int(self.headers.get('Content-Length') or 0) <= 8192:
++                    raise ValueError('요청 내용을 확인하세요.')
++                j = self.jbody()
++                if not isinstance(j, dict):
++                    raise ValueError('요청 내용을 확인하세요.')
++                if path == '/api/permits404/open':
++                    item = permits404.resolve(STORE.root, j.get('id', ''))
++                    open_local(item['path'], select=j.get('folder') is True)
++                    self.send_json(dict(ok=True))
++                else:
++                    permits404.save_folders(j.get('folders') or [])
++                    self.send_json(permits404.public(STORE.root, refresh=True))
+             elif path == '/api/library/refresh':
+                 from mui import library
+                 j = self.jbody()
+--- a/app/web/index.html
++++ b/app/web/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="color-scheme" content="dark light">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+-<title>에코에너지원 전용 ERP + AI 업무관리 시스템 · 루미 × 무이 통합 OS 4.0.3</title>
++<title>에코에너지원 전용 ERP + AI 업무관리 시스템 · 루미 × 무이 통합 OS 4.0.4</title>
+ <link rel="icon" href="data:,">
+ <link rel="stylesheet" href="/web/app.css">
+ <link rel="stylesheet" href="/web/desk.css">
+@@ -42,7 +42,7 @@
+ <aside>
+   <div class="brand">
+     <div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c3-5 6-8 11-10"/></svg></div>
+-    <div title="에코에너지원 전용 ERP + AI 업무관리 시스템"><b>에코에너지원</b><span id="ver">루미 × 무이 통합 OS 4.0.3</span></div>
++    <div title="에코에너지원 전용 ERP + AI 업무관리 시스템"><b>에코에너지원</b><span id="ver">루미 × 무이 통합 OS 4.0.4</span></div>
+   </div>
+   <button type="button" id="menuButton" aria-controls="nav" aria-expanded="false"><span data-icon="menu"></span>메뉴</button>
+   <nav id="nav" aria-label="업무 메뉴"></nav>
+@@ -243,6 +243,21 @@
+ 
+ <!-- ============================================================ 자료 폴더 -->
+ <main id="pageLib" class="one hidden">
++  <section class="card perm404" id="permits404">
++    <div class="perm404-head">
++      <h2>원본 허가증·등록증</h2>
++      <span class="perm404-stat" id="permStat404"></span>
++      <input id="permQ404" type="search" placeholder="이름으로 찾기 (예: 원목생산업, 포레스트)" aria-label="허가증 찾기">
++      <button class="btn sub" id="permRefresh404">새로 읽기</button>
++    </div>
++    <p class="note">PDF와 사진은 “보기”를 누르면 새 탭에서 바로 열립니다. 한글(HWP)·엑셀 파일은 “열기”로 이 PC의 프로그램에서 엽니다. 원본 파일은 옮기거나 고치지 않습니다.</p>
++    <div id="permList404"></div>
++    <details class="perm404-dirs">
++      <summary>허가증 폴더 바꾸기</summary>
++      <label class="f">허가증 폴더 (한 줄에 하나, 비우면 바탕화면 ‘1.에코에너지원 자료\허가증’)<textarea id="permDirs404" placeholder="C:\Users\...\Desktop\1.에코에너지원 자료\허가증"></textarea></label>
++      <div class="bar"><button class="btn" id="permSave404">저장하고 다시 읽기</button></div>
++    </details>
++  </section>
+   <div class="card">
+     <h2>이 PC의 자료 폴더</h2>
+     <div id="libStat"></div>
+--- a/app/web/forms.js
++++ b/app/web/forms.js
+@@ -763,6 +763,64 @@
+   if (j.busy) setTimeout(()=>loadLib(false).catch(()=>{}), 8000);
+ }
+ 
++// ---------------------------------------------------------------- 4.0.4 원본 허가증·등록증 (밍굴 12-16 07:38)
++let PERM404=null;
++function permSize404(b){ if(b==null) return ''; return b>=1048576 ? (b/1048576).toFixed(1)+'MB' : Math.max(1,Math.round(b/1024))+'KB'; }
++function drawPermits404(){
++  const host=$('#permList404'); if(!host) return;
++  const j=PERM404; if(!j){ host.innerHTML=''; return; }
++  const q=($('#permQ404').value||'').replace(/\s+/g,'').toLowerCase();
++  const hit=it=>!q || (it.name+it.kind+(it.sub||'')+(it.vendor||'')).replace(/\s+/g,'').toLowerCase().includes(q);
++  const groups=(j.groups||[]).map(g=>({...g, shown:g.items.filter(hit)})).filter(g=>g.shown.length);
++  const missing=(j.missingFolders||[]).length ? `<div class="alertbox">허가증 폴더를 찾지 못했습니다: ${(j.missingFolders||[]).map(esc).join(', ')}</div>` : '';
++  if(!(j.groups||[]).length){
++    host.innerHTML = missing + `<div class="alertbox">허가증 폴더를 찾지 못했습니다. 아래 ‘허가증 폴더 바꾸기’에서 폴더를 넣어 주세요.</div>`;
++    return;
++  }
++  const row=it=>`<tr><td><span class="perm404-kind" data-k="${esc(it.kind)}">${esc(it.kind)}</span></td>`+
++    `<td class="perm404-name">${it.vendor?`<b>${esc(it.vendor)}</b> · `:''}${esc(it.name)}${it.sub&&!it.vendor?`<small>${esc(it.sub)}</small>`:''}</td>`+
++    `<td class="perm404-date">${esc(it.date||'')}<small>${esc(it.ext.toUpperCase())} · ${permSize404(it.size)}</small></td>`+
++    `<td class="perm404-act">${it.view?`<a class="btn sub" href="/api/permits404/view?id=${encodeURIComponent(it.id)}" target="_blank" rel="noopener">보기</a>`:''}`+
++    `<button class="btn sub" data-perm-open="${esc(it.id)}">열기</button><button class="plain-link" data-perm-dir="${esc(it.id)}">폴더</button></td></tr>`;
++  host.innerHTML = missing + groups.map(g=>`<div class="perm404-group"><div class="perm404-gh"><h3>${esc(g.name)}</h3><span>${nf(g.shown.length)}개${g.shown.length!==g.items.length?` / ${nf(g.items.length)}개`:''}</span>`+
++      `${g.folder?`<button class="plain-link" data-perm-dir="${esc(g.items[0].id)}">폴더 열기</button>`:''}</div>`+
++      `<table class="perm404-table"><tbody>${g.shown.map(row).join('')}</tbody></table></div>`).join('')
++    + (groups.length ? '' : '<div class="note">찾는 이름의 파일이 없습니다.</div>')
++    + ((j.vendorMissing||[]).length ? `<p class="note">원목생산업 등록증 파일을 자료 폴더에서 찾지 못한 업체: ${(j.vendorMissing||[]).map(esc).join(', ')}</p>` : '')
++    + (j.libraryBusy ? '<p class="note">자료 폴더를 처음 읽는 중이라 업체 등록증은 잠시 뒤 “새로 읽기”를 누르면 나옵니다.</p>' : '');
++}
++async function loadPermits404(refresh){
++  const j = await api('/api/permits404'+(refresh?'?refresh=1':''));
++  PERM404=j;
++  $('#permStat404').textContent = `파일 ${nf(j.count)}개 · ${j.auto?'바탕화면 허가증 폴더':'지정한 허가증 폴더'} · ${j.built||''}`;
++  if(document.activeElement!==$('#permDirs404')) $('#permDirs404').value = j.auto ? '' : (j.folders||[]).join('\n');
++  drawPermits404();
++  return j;
++}
++function wirePermits404(){
++  const host=$('#permList404'); if(!host || host.dataset.wired) return;
++  host.dataset.wired='1';
++  $('#permQ404').oninput = drawPermits404;
++  $('#permRefresh404').onclick = async ()=>{ try{ await loadPermits404(true); toast('허가증 폴더를 다시 읽었습니다.'); }catch(x){ showErr(x.message); } };
++  $('#permSave404').onclick = async ()=>{
++    try{
++      const folders=$('#permDirs404').value.split('\n').map(x=>x.trim()).filter(Boolean);
++      PERM404 = await post('/api/permits404/folders',{folders});
++      $('#permDirs404').value = PERM404.auto ? '' : (PERM404.folders||[]).join('\n');
++      $('#permStat404').textContent = `파일 ${nf(PERM404.count)}개 · ${PERM404.auto?'바탕화면 허가증 폴더':'지정한 허가증 폴더'} · ${PERM404.built||''}`;
++      drawPermits404(); toast('허가증 폴더를 저장했습니다.');
++    }catch(x){ showErr(x.message); }
++  };
++  host.addEventListener('click', async e=>{
++    const b=e.target.closest('[data-perm-open],[data-perm-dir]'); if(!b) return;
++    const id=b.dataset.permOpen||b.dataset.permDir;
++    b.disabled=true;
++    try{ await post('/api/permits404/open',{id, folder:!!b.dataset.permDir}); toast(b.dataset.permDir?'탐색기에서 폴더를 열었습니다.':'PC 프로그램으로 열었습니다.'); }
++    catch(x){ showErr(x.message); }
++    finally{ b.disabled=false; }
++  });
++}
++
+ // ---------------------------------------------------------------- 연결
+ let fieldSeq341=0;
+ function clearSearch341(){
+@@ -934,4 +992,4 @@
+ }});
+ page('archive', {el:'pageArc', title:'보관함', sub:'업체 / 소재지 / 업무 / 차수별 작성 기록', icon:'archive', load:loadArchive});
+ page('stats', {el:'pageStat', title:'현장 통계', sub:'현장별 톤수·재적·신청업체·유통자', icon:'bars', load:loadStats});
+-page('library', {el:'pageLib', title:'서식·등록증 찾기', sub:'이 PC에서 과거 작성본·등록증·도장 찾기', icon:'folder', load:()=>loadLib(false)});
++page('library', {el:'pageLib', title:'서식·등록증 찾기', sub:'원본 허가증·등록증 바로 보기 · 과거 작성본·도장 찾기', icon:'folder', load:()=>{ wirePermits404(); loadPermits404(false).catch(x=>showErr(x.message)); return loadLib(false); }});
+--- a/app/web/forms25.css
++++ b/app/web/forms25.css
+@@ -270,3 +270,29 @@
+     #pageNew .contract344-parties{grid-template-columns:minmax(0,1fr)}
+   }
+ }
++
++/* 4.0.4 원본 허가증·등록증 바로 보기 (서식·등록증 화면). 표 칸 정렬은 앱 공통(가운데)을 따른다. */
++.perm404-head{display:flex;gap:.5rem .75rem;align-items:center;flex-wrap:wrap;margin-bottom:.25rem}
++.perm404-head h2{margin:0}
++.perm404-stat{color:var(--mut);font-size:.9rem}
++.perm404-head input[type=search]{margin-inline-start:auto;min-width:15rem;max-width:22rem;flex:1 1 15rem}
++.perm404-group{margin-top:1rem}
++.perm404-gh{display:flex;gap:.6rem;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:.3rem}
++.perm404-gh h3{margin:0;font-size:1rem}
++.perm404-gh span{color:var(--mut);font-size:.88rem}
++.perm404-gh .plain-link{margin-inline-start:auto}
++.perm404-table{width:100%;border-collapse:collapse}
++.perm404-table td{padding:.42rem .5rem;border-bottom:1px solid var(--line);vertical-align:middle}
++.perm404-kind{display:inline-block;white-space:nowrap;border-radius:.45rem;padding:.12rem .5rem;font-size:.82rem;font-weight:700;background:var(--surface2);color:var(--mut)}
++.perm404-kind[data-k="등록증"],.perm404-kind[data-k="사업자등록증"]{background:color-mix(in srgb,var(--c1) 12%,var(--surface));color:var(--c1)}
++.perm404-kind[data-k="등기"],.perm404-kind[data-k="변경신고"]{background:color-mix(in srgb,var(--c2) 12%,var(--surface));color:var(--c2)}
++.perm404-kind[data-k="확인·증명"]{background:color-mix(in srgb,var(--c3) 12%,var(--surface));color:var(--c3)}
++.perm404-table td:first-child{width:7.5rem}
++.perm404-name{overflow-wrap:anywhere;word-break:keep-all}
++.perm404-name small,.perm404-date small{display:block;color:var(--mut);font-size:.8rem}
++.perm404-date{white-space:nowrap;width:8.5rem}
++.perm404-act{white-space:nowrap;width:14rem}
++.perm404-act .btn,.perm404-act .plain-link{margin-left:.3rem}
++.perm404-dirs{margin-top:1rem}
++.perm404-dirs summary{cursor:pointer;color:var(--mut)}
++@media (max-width:760px){.perm404-table td:first-child,.perm404-date{display:none}.perm404-act{width:auto}}
+--- a/app/web/automation34.js
++++ b/app/web/automation34.js
+@@ -16,6 +16,22 @@
+   let forms=null,weigh=null;const opened=new Set();
+   const kinds={collect:'수집신고',cert:'증명신청'};
+   const stateWarn=st=>['check','error','empty','sync'].includes(st);
++  // 4.0.4 (밍굴 12-16 07:39): 현장마다 실제로 어디까지 됐는지 · 남은 일은 무엇을 어디에 넣으면 되는지까지 보여 준다.
++  const stageWarn=st=>!['done','ready','working','queued','old'].includes(st);
++  const stageOrder={error:0,check:1,qty:2,read:3,blank:4,file:5,seal:6,pdf:7,old:8,sync:9,empty:10,queued:11,working:12,done:13,ready:13};
++  function stepChips(r){
++    const p=r.progress;
++    if(!p)return '';
++    return `<span class="ac-steps">${(p.steps||[]).map(x=>`<i data-ok="${!!x.ok}" title="${esc(x.name)} · ${esc(x.text)}">${esc(x.name)}${x.ok?'':' · '+esc(x.text)}</i>`).join('')}</span>`;
++  }
++  function todoBox(r){
++    const p=r.progress;
++    if(!p)return '';
++    const todo=(p.todo||[]).map(t=>`<li data-k="${esc(t.kind)}"><b>${esc(t.item)}</b> ${esc(t.why)}${t.fix?`<small>→ ${esc(t.fix)}</small>`:''}</li>`).join('');
++    const auto=(p.auto||[]).map(x=>`<li>${esc(x)}</li>`).join('');
++    return `<div class="ac-todo">${todo?`<h4>남은 일</h4><ol>${todo}</ol>`:'<h4>남은 일 없음 · 제출 준비 완료</h4>'}
++      ${auto?`<h4>묻지 않고 자동으로 정한 것</h4><ul>${auto}</ul>`:''}</div>`;
++  }
+   const boardRows=()=>forms?.board?.rows||[];
+   function fileRows(r){
+     if(!r.files?.length)return '<p>파일이 없습니다.</p>';
+@@ -34,25 +50,31 @@
+     return `<tr class="ac-srow" data-ac="more" data-id="${esc(r.key)}" aria-expanded="${open}">
+       <td class="c">${esc(kinds[r.mode])}</td><td>${esc(r.form||'')}</td>
+       <td><b>${esc(r.title||r.name)}</b>${r.site&&r.site!==(r.title||r.name)?'<small>'+esc(r.site)+'</small>':''}</td>
+-      <td class="c"><span class="ac-tag" data-warn="${stateWarn(r.state)}">${esc(r.label)}</span></td>
++      <td class="c"><span class="ac-tag" data-warn="${r.progress?stageWarn(r.stage):stateWarn(r.state)}" data-stage="${esc(r.stage||r.state)}">${esc(r.label)}</span>${stepChips(r)}</td>
+       <td class="c">${esc(used)}${out?'<small>제외 '+out+'</small>':''}</td>
+       <td class="n">${r.mode==='collect'?num(st.fellingCount):''}</td><td class="n">${qty}</td>
+-      <td>${esc((r.needs||[]).slice(0,4).join(', '))}${(r.needs||[]).length>4?' 외 '+((r.needs||[]).length-4)+'건':''}</td>
++      <td>${r.progress?esc(((r.progress.todo||[]).map(t=>t.item)).slice(0,4).join(', ')||'없음')+((r.progress.todo||[]).length>4?' 외 '+((r.progress.todo||[]).length-4)+'건':''):esc((r.needs||[]).slice(0,4).join(', '))}</td>
+       <td class="c">${r.at?esc(r.at.slice(5,16)):''}</td></tr>
+       ${open?`<tr class="ac-sdetail"><td colspan="9"><p>${esc(clean(r.message))}${r.retryAt?' · '+esc(r.retryAt)+' 이후 자동으로 다시 시도':''}</p>
+-        ${fileRows(r)}<div class="ac-actions">${r.id?link('xlsx','엑셀 받기')+(r.pdf?link('pdf','PDF 받기'):''):''}${retry}</div></td></tr>`:''}`;
++        ${todoBox(r)}${fileRows(r)}<div class="ac-actions">${r.id?link('xlsx','엑셀 받기')+(r.pdf?link('pdf','PDF 받기'):`<button type="button" class="btn sub" data-ac="repdf" data-id="${esc(r.id)}">PDF 다시 만들기</button>`):''}${retry}</div></td></tr>`:''}`;
+   }
+   function board(){
+     const b=forms?.board;
+     if(!b)return '<p class="ac-hint">자동 폴더 상태를 읽지 못했습니다. 새로고침을 눌러 주세요.</p>';
+     const c=b.counts||{},n=k=>c[k]||0,bt=b.batch||{};
+-    const order={working:0,queued:1,error:2,sync:3,empty:4,check:5,ready:6};
+-    const rows=[...b.rows].sort((x,y)=>x.mode.localeCompare(y.mode)||String(x.form).localeCompare(String(y.form),'ko')||order[x.state]-order[y.state]||x.name.localeCompare(y.name,'ko'));
++    const rank=r=>stageOrder[r.stage||r.state]??9;
++    const rows=[...b.rows].sort((x,y)=>x.mode.localeCompare(y.mode)||String(x.form).localeCompare(String(y.form),'ko')||rank(x)-rank(y)||x.name.localeCompare(y.name,'ko'));
++    const sg=b.stages||{},m=b.modes||{},g=k=>sg[k]||0;
++    const ready=g('done')+g('ready');
++    const stageLine=[['제출 준비 완료',ready],['도장 파일만 남음',g('seal')],['첨부 파일만 남음',g('file')],['PDF만 다시',g('pdf')],['빈칸 남음',g('blank')],
++      ['수량표 미완성',g('qty')],['수량 대조',g('check')],['읽지 못한 파일',g('read')],['새 버전으로 다시 작성 대기',g('old')],['작성 대기',g('queued')+g('working')],['실패',g('error')],['자료 없음',g('empty')+g('sync')]]
++      .filter(([,v])=>v).map(([k,v])=>`${k} ${v}`).join(' · ');
+     const todo=n('queued')+n('error');
+     const run=bt.running?`<span class="ac-tag">자동실행 중 · ${bt.done||0} / ${bt.total||0}곳</span>`:
+       btn('runall','자동실행','',true)+btn('runall','수집신고만','collect')+btn('runall','증명신청만','cert');
+     return `<section class="ac-runbox"><div><h3>서류 자동작성</h3>
+-        <p>자동 폴더에 넣어 둔 현장을 한꺼번에 작성합니다. 현장 폴더 ${b.rows.length}개 · 작성 완료 ${n('ready')} · 확인 필요 ${n('check')} · 작성 대기 ${n('queued')+n('working')} · 실패 ${n('error')} · 자료 없음 ${n('empty')+n('sync')}</p>
++        <p>자동 폴더에 넣어 둔 현장을 한꺼번에 작성합니다. 수집신고 ${m.collect||0}곳 · 증명신청 ${m.cert||0}곳${(m.cert||0)===0?' (증명신청 폴더는 비어 있음)':''}</p>
++        <p class="ac-stageline">${esc(stageLine||'현장 없음')}</p>
+         <p>${bt.running?esc(bt.note||'작성 중'):bt.ended?'최근 자동실행 '+esc(bt.ended.slice(5,16))+' · '+esc(bt.note||''):'[자동실행]은 새로 넣었거나 자료가 바뀐 현장만 작성합니다.'}</p></div>
+       <div class="ac-actions">${run}${bt.running?'':`<label class="ac-check"><input type="checkbox" data-force ${force?'checked':''}> 이미 작성한 현장도 다시 작성</label>`}</div></section>
+       <div class="ac-actions ac-folders">${btn('inbox','수집신고 폴더','collect')}${btn('inbox','증명신청 폴더','cert')}${btn('inbox','작성 결과 폴더','result')}${btn('skeleton','기본 폴더 만들기')}<span></span>
+@@ -60,9 +82,9 @@
+       ${b.warning?'<p class="ac-hint">'+esc(b.warning)+'</p>':''}
+       ${b.loose?.length?'<p class="ac-hint">현장 폴더 밖에 있어 처리하지 않는 파일 '+b.loose.length+'개 · '+esc(b.loose.slice(0,5).join(', '))+' · 현장 이름으로 폴더를 만들어 그 안에 넣어 주세요.</p>':''}
+       <h3>현황표</h3>
+-      ${rows.length?`<div class="ac-sheet"><table><thead><tr><th>구분</th><th>양식</th><th>현장</th><th>상태</th><th>쓴 파일</th><th>본수</th><th>수량(t)</th><th>확인할 항목</th><th>작성</th></tr></thead>
++      ${rows.length?`<div class="ac-sheet"><table><thead><tr><th>구분</th><th>양식</th><th>현장</th><th>진행 단계</th><th>쓴 파일</th><th>본수</th><th>수량(t)</th><th>남은 일</th><th>작성</th></tr></thead>
+         <tbody>${rows.map(sheetRow).join('')}</tbody></table></div>`:'<p class="ac-hint">자동 폴더가 비어 있습니다. [기본 폴더 만들기]를 누른 뒤 양식 폴더 안에 현장 폴더를 넣어 주세요.</p>'}
+-      <p>넣는 방법 · 수집신고 또는 증명신청 폴더 안의 양식 폴더(기본 또는 업체 이름)에 현장 이름으로 폴더를 만들고 그 현장 파일을 모두 넣습니다. 기본은 수집신고 전주원목 양식, 증명신청 포레스트 신청입니다. 파일 이름은 자유이고 내용으로 종류를 읽습니다. 수량은 수집신고는 수집 예정량, 증명신청은 계근량입니다. 줄을 누르면 파일별 사용 내역이 열립니다.</p>`;
++      <p>넣는 방법 · 수집신고 또는 증명신청 폴더 안의 양식 폴더(기본 또는 업체 이름)에 현장 이름으로 폴더를 만들고 그 현장 파일을 모두 넣습니다. 기본은 수집신고 전주원목 양식, 증명신청 포레스트 신청입니다. 파일 이름은 자유이고 내용으로 종류를 읽습니다. 수량은 수집신고는 수집 예정량, 증명신청은 계근량입니다. 줄을 누르면 남은 일(무엇을 어디에 넣으면 되는지), 자동으로 정한 것, 파일별 사용 내역이 열립니다. 도장 파일이나 자료를 넣으면 묻지 않고 그 현장을 자동으로 다시 작성합니다.</p>`;
+   }
+   function weighBox(){
+     const src=weigh?.sources||[];
+@@ -130,8 +152,10 @@
+     const review=s.jobs.filter(j=>['확인 필요','실패'].includes(j.status)||j.enabled&&j.accessNeeded?.length);
+     const enabled=s.jobs.filter(j=>j.enabled).length;
+     const c=forms?.board?.counts||{},n=k=>c[k]||0;
+-    const metrics=[['현장 폴더',boardRows().length+'곳'],['작성 완료',n('ready')],['확인 필요',n('check')],
+-      ['대기·실패',n('queued')+n('working')+n('error')],['예약 업무',enabled?enabled+'개 켜짐'+(next?' · '+next.slice(5):''):'꺼짐']];
++    const sg=forms?.board?.stages||{},q=k=>sg[k]||0;
++    const metrics=[['현장 폴더',boardRows().length+'곳'],['제출 준비 완료',q('done')+q('ready')],['도장·첨부·PDF만 남음',q('seal')+q('file')+q('pdf')],
++      ['빈칸·수량표 남음',q('blank')+q('qty')+q('check')+q('read')],
++      ['대기·실패',n('queued')+n('working')+n('error')+q('old')],['예약 업무',enabled?enabled+'개 켜짐'+(next?' · '+next.slice(5):''):'꺼짐']];
+     const daily=s.jobs.filter(j=>everyday.includes(j.kind)).sort((a,b)=>everyday.indexOf(a.kind)-everyday.indexOf(b.kind));
+     const extra=s.jobs.filter(j=>!everyday.includes(j.kind));
+     const group=(name,jobs)=>jobs.length?`<h3>${name}</h3><section class="ac-list">${jobs.map(card).join('')}</section>`:'';
+@@ -250,6 +274,13 @@
+         return;
+       }
+       if(op==='inbox')return await post('/api/forms333/open',{kind:id});
++      if(op==='repdf'){
++        toast('PDF를 다시 만들고 있습니다.');
++        await post('/api/forms333/pdf',{id});
++        forms=await api('/api/forms333/board').catch(()=>forms);
++        toast('PDF를 만들었습니다.');
++        render();return;
++      }
+       if(op==='redo'){
+         const r=boardRows().find(x=>x.key===id);if(!r)return;
+         if(!await confirmBox('이 현장 서류를 지금 다시 작성합니다. 이전 작성본은 작성 결과 폴더에 그대로 남습니다.','다시 작성'))return;
+--- a/app/web/automation34.css
++++ b/app/web/automation34.css
+@@ -6,7 +6,7 @@
+ .ac-top,.ac-actions,.ac-tabs,.ac-foot,.ac-run,.ac-week{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+ .ac-top{justify-content:space-between}
+ .ac-metrics,.ac-list,.ac-run{border-radius:var(--r);background:var(--surface);border:1px solid var(--line);overflow:hidden}
+-.ac-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:linear-gradient(110deg,#112946,#194873);color:#fff}
++.ac-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:linear-gradient(110deg,#112946,#194873);color:#fff}
+ .ac-metrics div{padding:18px 22px}
+ .ac-metrics div+div{border-left:1px solid #ffffff27}
+ #auto34 .ac-metrics small{color:#dfebf9;margin:0}
+@@ -88,3 +88,16 @@
+ .ac-srow:hover{background:var(--hover)}
+ .ac-sdetail td{background:var(--surface2)}
+ .ac-sdetail .ac-actions{margin-top:10px}
++/* 4.0.4 현장별 실제 진행 단계 · 남은 일 · 자동 판단 */
++.ac-stageline{font-weight:650}
++.ac-tag[data-stage=done]{color:var(--good,#1f7a45);background:color-mix(in srgb,var(--good,#1f7a45) 12%,var(--surface))}
++.ac-steps{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:5px}
++.ac-steps i{font-style:normal;font-size:.74rem;line-height:1.3;padding:1px 6px;border-radius:5px;background:var(--surface2);color:var(--mut);white-space:nowrap}
++.ac-steps i[data-ok=false]{color:var(--warn);background:var(--warn-soft);font-weight:650}
++.ac-todo{margin:8px 0 12px;text-align:left}
++.ac-todo h4{margin:8px 0 4px;font-size:.92rem}
++.ac-todo ol,.ac-todo ul{margin:0;padding-left:1.4rem;line-height:1.6}
++.ac-todo li{margin:3px 0;word-break:keep-all;overflow-wrap:anywhere}
++.ac-todo li small{display:block;color:var(--mut);font-size:.84rem}
++.ac-todo li[data-k=seal] b,.ac-todo li[data-k=file] b{color:var(--brand-ink)}
++.ac-todo li[data-k=check] b,.ac-todo li[data-k=qty] b,.ac-todo li[data-k=blank] b{color:var(--warn)}
+--- a/버전.json
++++ b/버전.json
+@@ -1 +1 @@
+-{"name": "루미 × 무이 통합 OS", "version": "4.0.3", "basis": "2026-12-16"}
+\ No newline at end of file
++{"name": "루미 × 무이 통합 OS", "version": "4.0.4", "basis": "2026-12-16"}
+\ No newline at end of file
+--- /dev/null
++++ b/루미무이_4.0.4_개발인계.md
+@@ -0,0 +1,61 @@
++# 루미 × 무이 통합 OS 4.0.4 개발 인계
++
++작성: 무이 · 2026-12-16 · 적용 대상: 설치본 4.0.3 (4.0.3에서만 적용)
++
++## 밍굴 지시 (2026-12-16)
++- 07:38 "서식등록증에서 원본허가증 다 넣어줘 바로바로 볼수 있게"
++- 07:39 "자동화센터에서 수집신고랑 증명신청 이게 실제로 어디까지 됐는지, 그리고 너무 애매하게 만든건 하지말고 이부분을 다시 한번 전산적으로 자동화해서 다시 물어보지 않게 만들어줘"
++
++## 결과
++1. 서식·등록증 화면 맨 위에 '원본 허가증·등록증' 목록을 넣었다.
++   - 기본 폴더: 바탕화면 '1.에코에너지원 자료\허가증'(하위 폴더 포함, 3단계까지). 묶음: 에코에너지원 허가증 / 포레스트 허가증 / 공통 자료 / 업체 원목생산업 등록증(자료 폴더 색인에서 업체별 최신 1건).
++   - 줄마다 종류(등록증·사업자등록증·등기·변경신고·확인·증명·서식·기타·사진), 날짜, 형식·크기, [보기](PDF·사진은 새 탭에서 바로 보기) [열기](HWP·엑셀 등은 PC 프로그램) [폴더](탐색기에서 파일 선택).
++   - 이름 찾기, 새로 읽기, '허가증 폴더 바꾸기'(설정.json의 `허가증폴더`, 비우면 기본 폴더).
++   - 원본은 옮기거나 고치지 않는다. 파일은 목록에서 만든 번호(경로 sha1 앞 16자)로만 연다. 화면이 보낸 경로는 열지 않는다.
++2. 자동화 센터 현황을 '확인 필요' 한 단어 대신 현장별 진행 단계로 바꿨다.
++   - 단계: 제출 준비 완료 / 도장 파일 N개만 남음 / 첨부 파일 N개만 남음 / PDF만 다시 만들기 / 빈칸 N칸 / 수량표 미완성 / 수량 대조 N건 / 읽지 못한 파일 있음 / 새 버전으로 다시 작성 대기.
++   - 단계별 표시: 자료 읽기 · 칸 채움 · 수량표 · 도장 · 엑셀 · PDF.
++   - 줄을 누르면 '남은 일'(항목, 이유, 무엇을 어디에 넣으면 자동으로 다시 작성되는지)과 '묻지 않고 자동으로 정한 것'이 나온다.
++   - 위쪽 요약: 수집신고 N곳 · 증명신청 N곳(비어 있으면 그렇게 적음), 단계별 개수. 현황표 엑셀도 같은 열(진행 단계, 단계별 결과, 남은 일, 해결 방법, 자동 판단).
++3. 묻지 않고 자동으로 정하게 바꾼 것(공문 기준)
++   - 수허가자 이름이 스캔에서 한 글자씩 갈릴 때: 업체 도장 폴더에 후보 가운데 한 이름의 도장 파일만 있으면 그 이름, 아니면 신고수리증 신고인 칸의 이름(12-16 02:00 공문 기준). 신고수리증과 신고조서 이름이 아주 다를 때도 같은 순서로 정한다. 더 이상 '맞는 이름을 누른 뒤 다시 만드세요'로 막지 않는다.
++   - 수종별 표준지 면적이 다를 때(예: 400㎡·800㎡): 면적을 모두 읽었으면 최소공배수 면적으로 환산(ha당 본수·재적은 같음)하고 자동 판단으로 기록. 면적을 못 읽은 경우만 보류.
++   - 수량표 전체본수가 표준지 추계와 공문 본수가 20% 넘게 다를 때: 공문 값을 쓰고 자동 판단으로 기록(재적 차이는 그대로 대조 항목).
++   - 16.원재료 업체 도장 폴더의 파일 목록(이름·크기·수정 시각)을 자동작성 서명에 넣었다. 도장 파일을 넣으면 해당 현장을 자동으로 다시 작성한다. 도장은 새로 만들지 않는다.
++   - PDF가 빠진 작성본은 다음 확인 때 자동으로 한 번 더 PDF를 만든다(현장마다 1시간에 1번, 한 번에 2곳). 수동 [PDF 다시 만들기] 단추도 상세에 있다.
++   - 수집 예정량(t)이 공문 벌채 재적(㎥)의 2배를 넘으면 '수량 대조'로 알린다(18곳 정상 범위 0.39~1.1배).
++4. READER를 4.0.4로 올렸다. 설치 뒤 첫 확인 때 자동 폴더의 현장이 모두 한 번 다시 작성된다(서명에 도장 폴더가 들어가서). 이전 작성본은 작성결과 폴더에 그대로 남는다.
++
++## 바뀐 파일 (13개 + 이 인계)
++- 새 파일: app/mui/permits404.py(허가증 목록·보기), app/mui/progress404.py(진행 단계 계산)
++- app/mui/autodraft333.py: READER 4.0.4, seal_revision(), _publish(진행 단계·구체 안내), board(progress·stage·stages·modes), sheet(새 열), _auto_pdf(), _pdf_made()
++- app/mui/collect.py: _has_person_seal(), _settle_holder·_holder_from_report 자동 판단, plotAuto404 기록
++- app/mui/collect_extract.py: 수종별 표준지 환산을 plotAuto404로(면적 미확인만 plotReview344)
++- app/mui/official332.py: fit()의 본수 차이는 자동 판단 메모, 재적 차이만 막힘
++- app/server.py: GET /api/permits404, GET /api/permits404/view(inline, 이 PC 요청만), POST /api/permits404/open, POST /api/permits404/folders, send_inline(), VERSION 4.0.4
++- app/web/index.html(허가증 카드, 4.0.4), app/web/forms.js(loadPermits404·drawPermits404·wirePermits404), app/web/forms25.css(.perm404)
++- app/web/automation34.js(진행 단계 칸, 단계 표시, 남은 일·자동 판단 상자, PDF 다시 만들기, 요약), app/web/automation34.css(.ac-steps·.ac-todo, 지표 6칸)
++- 버전.json 4.0.4
++
++## 시험 (컨테이너, 리눅스)
++- PASS 허가증 목록: 가짜 바탕화면 폴더 25개 파일 → 3묶음, 종류 분류, 업체 등록증 묶음(색인), 잘못된 번호·없는 번호 거절, 보기 응답 inline application/pdf, HWP는 보기 거절, 다른 사이트(Origin·Sec-Fetch-Site) 거절, X-Mui 없는 목록 요청 거절, 없는 폴더 저장 거절.
++- PASS 실제 서버(설치본 사본 + 4.0.4)를 띄워 Chrome에서 서식·등록증 화면: 목록 25줄, 보기 19개, 새 탭 열림, 이름 찾기, 열기 단추 요청(리눅스라 '바로 열 수 없음' 안내가 정상).
++- PASS 자동화 센터 화면(Chrome): 18곳 재생 결과로 단계 줄·지표·단계 표시·남은 일·자동 판단 표시, 화면 오류 없음.
++- PASS 자동 폴더 시험 13/13, 4.0.4 추가 시험 12/12(도장 파일 추가 → 서명 변경, PDF 자동 재시도·1시간 간격, 단계 계산).
++- PASS 18곳 재생: 막힘 있는 현장 9곳 → 6곳(석정리·학정리·옥석리 막힘 없음, 수홍리는 이름 판단이 빠지고 수량표만 남음). 빈칸 18칸 그대로.
++- PASS 27곳 대조 530/924 그대로(항목별 일치 수 모두 같음), 막힘 14 → 13.
++- PASS 삼락리 산95-1 정답 대조 차이 수 4.0.3과 같음(허가신청서 23, 조사서 27, 집계표 141, 수량표 648, 위임장 17, 자격증 5), 허가번호 산림과-15650, 막힘 없음.
++- PASS 묶음 적용·복구·재적용(리눅스 사본).
++- NOT RUN: Windows 실제 실행, 실제 허가증 파일 보기(Edge PDF 보기), os.startfile 열기, Excel PDF 자동 재시도, 증명신청 현장(자동 폴더에 없음).
++
++## 아직 사람이 넣어야 하는 것 (프로그램이 만들 수 없는 것)
++- 위임자 도장 파일(대부분 현장): 16.원재료 업체 도장 폴더에 위임인 이름의 도장 파일. 넣으면 자동으로 다시 작성.
++- 수량표 측정행 5곳(남산리·송강리·풍류리·수홍리·삼락리 산239): 스캔 매목조사표를 읽지 못함 → 매목조사 엑셀 또는 선명한 스캔.
++- 최초 벌채 공문 시행번호(율천리·운곡리·이인리): 스캔에서 깨짐 → 선명한 공문.
++- 신고인 생년월일(사산리·삼가리): 이번 자료에 없음.
++- 마포리: 산지전용 협의 공문만 있어 벌채 신고 자료 필요.
++- 삼고리 산93-1 외 5필지: 표준지 산출 재적이 공문 재적의 약 11배, 수집 예정량도 공문 재적의 5.7배 → 표준지 수·면적 확인 필요.
++
++## 루미가 이어받을 때
++- 파일: 위 13개, 시험 스크립트는 묶음 시험/ 폴더.
++- 다음 행동: 밍굴컴에서 4.0.4 설치 후 자동화 센터의 단계·남은 일이 실제 화면에서 맞게 나오는지, 서식·등록증의 [보기]가 Edge에서 PDF를 바로 여는지 확인.

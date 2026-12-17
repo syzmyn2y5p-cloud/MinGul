@@ -1,0 +1,37 @@
+@media screen{
+.da-launch-row,.da26 :is(.da-head,.da-bar,.da-tabs){display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.da26 :is(.da-head,.da-bar){justify-content:space-between}
+.btn.da-launch,.da26 .da-head .btn{color:var(--c2);background:var(--ok-soft);border-color:color-mix(in srgb,var(--c2) 50%,var(--line))}
+.btn.da-launch:hover,.da26 .da-head .btn:hover{color:var(--c2);border-color:var(--c2)}
+.modal.wide.da-modal{width:min(95vw,1160px);max-width:95vw;max-height:94vh}
+.da26{font-size:.93rem;line-height:1.5;color:var(--mut)}
+.da26 .da-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9.6rem,100%),1fr));gap:.44rem;margin:.83rem 0}
+.da26 .da-groups button,.da26 .da-tabs button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:8px;padding:.45rem .65rem;min-width:0}
+.da26 .da-groups button{text-align:left;font-weight:620}
+.da26 .da-groups b,.da26 small{display:block;line-height:1.5}
+.da26 .da-groups b{font-size:1.06rem;color:var(--c1);margin:.15rem 0;overflow-wrap:anywhere}
+.da26 small{font-size:.85rem;color:var(--mut);font-weight:450}
+.da26 .da-groups button:is([aria-pressed=true],:hover),.da26 .da-tabs button:is([aria-pressed=true],:hover){background:var(--brand-soft);border-color:var(--c1);box-shadow:inset 0 0 0 .5px var(--c1)}
+.da26 .da-note b{color:var(--ink);margin-right:.6rem}
+.da26 .da-bar{margin:.8rem 0}
+.da26 .da-bar input{width:min(100%,15rem);font-size:.9rem}
+.da26 .da-list{overflow:auto;max-height:35vh;min-height:6rem;border:1px solid var(--line);border-radius:10px}
+.da26 .da-list table{border-collapse:separate;border-spacing:0}
+.da26 .da-list :is(td,th){font-size:.9rem;padding:.55rem;color:var(--ink);white-space:nowrap}
+.da26 .da-list th{position:sticky;top:0;background:var(--th);z-index:1}
+.da26 .da-list table tr .da-name{white-space:normal;min-width:15rem;overflow-wrap:anywhere;text-align:left!important}
+.da26 .da-list tr:hover td{background:var(--hover)}
+.da26 .da-list .btn{color:var(--c1)}
+.da26 .da-list [data-more]{display:flex;margin:.6rem auto}
+.da26 .da-list p{padding:.7rem}
+.da26 :is(.da-list,.da-tabs) .da-bad{color:var(--warn);font-weight:650}
+.da26 :is(.da-list,.da-tabs) .da-ok{color:var(--c2);font-weight:650}
+.da26 :is(.da-list,.da-tabs) .da-pending{color:var(--amber);font-weight:650}
+.da26 details{margin-top:.7rem;font-size:.88rem}
+.da26 summary{cursor:pointer}
+@media(max-width:650px){.da26 .da-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.da26 .da-bar input{width:100%}.da26 .da-tabs button{font-size:.86rem;padding:.35rem .45rem}}
+}
+
+.da-launch .da-count{padding:2px 6px;border-radius:5px;font-size:12px;background:#fff1d6;color:#844200;white-space:nowrap}.da-launch-row{flex-wrap:wrap}
+
+.da26 .da-head .btn[data-audit-pdf]{color:var(--c3);background:var(--surface2);border-color:color-mix(in srgb,var(--c3) 45%,var(--line))}

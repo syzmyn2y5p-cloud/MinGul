@@ -1,0 +1,9 @@
+CPython 3.12.14 (Windows x64); LICENSE.txt
+openpyxl 3.1.5   packages/openpyxl-3.1.5.dist-info
+et_xmlfile 2.0.0   packages/et_xmlfile-2.0.0.dist-info
+lxml 6.1.1   packages/lxml-6.1.1.dist-info
+pillow 13.0.0   packages/pillow-13.0.0.dist-info
+pypdf 6.21.4   packages/pypdf-6.21.4.dist-info
+pypdfium2 5.14.0   packages/pypdfium2-5.14.0.dist-info
+xlrd 2.0.1   packages/xlrd/LICENSE.txt
+SQLite 3.53.1 (공장원료 입고 원장)   DLLs/_sqlite3.pyd, DLLs/sqlite3.dll  - python-build-standalone 20260825 CPython 3.12.14 x86_64-pc-windows-msvc (install_only_stripped) 에서 가져옴

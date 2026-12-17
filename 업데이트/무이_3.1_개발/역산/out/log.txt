@@ -1,0 +1,11 @@
+start 2026-12-13 15:59:43  python 3.12.14
+root13 found: True, root15 found: True
+workbooks 13: files 273, new 273, already 0, failed 0, left 0
+zip workbooks_13 11962793 bytes
+workbooks 15: files 570, new 570, already 0, failed 0, left 0
+zip workbooks_15 4624274 bytes
+pdf 13: files 338, new 338, already 0, failed 0, left 0
+zip pdf_13 3470434 bytes
+left {"wb13": 0, "wb15": 0, "pdf13": 0}
+RESULT DONE
+end 2026-12-13 16:08:02

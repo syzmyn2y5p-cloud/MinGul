@@ -1,0 +1,98 @@
+/* 회사명 원문과 조회 키를 유지하고 이름·수량·비율을 각각 독립된 열로 정렬한다. */
+#mixContent {
+  container:mix30 / inline-size;
+  min-width:0;
+  grid-template-columns:minmax(0,1fr);
+}
+#mixContent .mix-body {
+  min-width:0; display:flex; justify-content:center; align-items:center;
+  flex-wrap:wrap; gap:clamp(.65rem,3cqi,1.5rem);
+}
+#mixContent .donut {
+  flex:none; width:clamp(5.3rem,calc(100cqi - 19.3rem),9.6rem);
+}
+#mixContent .donut b { font-size:clamp(1.22rem,5.6cqi,1.8rem) }
+#mixContent .donut span { font-size:.8rem; white-space:nowrap }
+#mixContent .mix-list {
+  flex:1 1 max-content; min-width:0; max-width:min(100%,32rem);
+  display:grid; grid-template-columns:.72rem minmax(0,1fr) max-content max-content;
+  column-gap:clamp(.38rem,1.65cqi,.75rem); row-gap:.15rem;
+  font-variant-numeric:tabular-nums;
+}
+#mixContent .mix-list button {
+  display:grid; grid-template-columns:subgrid; grid-column:1/-1;
+  column-gap:inherit; row-gap:.15rem; align-items:center;
+  padding:.4rem .12rem; min-width:0;
+  letter-spacing:normal; font-size:.94rem; line-height:1.48;
+}
+#mixContent .mix-list i {width:.72rem; height:.72rem}
+#mixContent .mix-list button span {word-break:keep-all; overflow-wrap:anywhere; text-wrap:pretty}
+#mixContent .mix-list button :is(b,em) {
+  display:block; text-align:right; min-width:0; margin:0; color:var(--ink);
+  white-space:nowrap; letter-spacing:normal;
+}
+#mixContent .mix-list button em {color:var(--mut)}
+/* 130% 확대나 작은 화면에서는 거래처명 아래로 수치를 함께 내린다. */
+@container mix30 (max-width:19rem) {
+  #mixContent .mix-list {grid-template-columns:.72rem minmax(0,1fr) auto}
+  #mixContent .mix-list button {border-bottom:1px solid var(--line2)}
+  #mixContent .mix-list button:last-child {border-bottom:0}
+  #mixContent .mix-list button span {grid-column:2/-1}
+  #mixContent .mix-list button b {grid-column:2}
+  #mixContent .mix-list button em {grid-column:3}
+}
+@media screen {
+  @container dashboard (min-width:60.01rem) {
+    #home .desk-main {grid-template-columns:minmax(0,1.26fr) minmax(27.75rem,1fr)}
+  }
+
+  /* 숫자 열을 그대로 두고 개별 표의 가로 스크롤 안에서 회사명 열을 확장한다. */
+  html[data-theme] body table tr > td[data-org30] {
+    min-width:9.4em; max-width:25em; word-break:keep-all;
+    overflow-wrap:normal; text-overflow:clip; line-height:1.5;
+  }
+  html[data-theme] body table tr > td[data-org30=single] {
+    max-width:none !important; white-space:nowrap !important;
+  }
+  html[data-theme] body table tr > td[data-org30=wrap] {
+    white-space:normal; overflow-wrap:anywhere; text-wrap:pretty;
+  }
+  html[data-theme] body #deskTable tr[data-key]>td[data-org30] {min-width:9.6em}
+  html[data-theme] body #contract .ct-grid td[data-org30] {min-width:11em}
+  html[data-theme] body #contract .ct-grid td[data-org30] small,
+  html[data-theme] body #pellet29 .pu-scroll.pu-records td[data-org30] :is(b,small),
+  html[data-theme] body table td[data-org30] > :is(strong,b) {white-space:nowrap}
+  html[data-theme] body #pellet29 .pu-scroll.pu-records td[data-org30] {
+    min-width:10em; max-width:none; white-space:nowrap;
+  }
+  #pellet29 .pu-chart button[data-pu-company] {white-space:nowrap}
+  #pellet29 .pu-chart :is(th,td).n,
+  .report-window tr>td.report-num {white-space:nowrap; font-variant-numeric:tabular-nums}
+
+  /* 세로로 찢어지는 통계 라벨을 방지하고 폭이 좁으면 막대를 다음 줄로 이동한다. */
+  .ix-series .ix-line, #deskVisual .ix-series .ix-line {
+    grid-template-columns:clamp(10em,30%,16em) minmax(0,1fr) max(var(--ix-width,7rem),8em)
+  }
+  .ix-series .ix-line > span:first-child, .cc-bar > span:first-child,
+  .meterrow .nm b, #contract .ct-label, .cc-title, .cc-title strong, .cc-facts dd,
+  .list li .m b, .case-name, .kv dd, .kvw dd {word-break:keep-all; text-wrap:pretty}
+  .list li .m b {white-space:normal; overflow-wrap:anywhere; overflow:visible; text-overflow:clip}
+  .cc-bar > b, #contract .ct-series b {white-space:nowrap; font-variant-numeric:tabular-nums}
+  .cc-bars {container:companyBars / inline-size}
+  .cc-bar > b small {display:block}
+  @container companyBars (max-width:20rem) {
+    .cc-bar {grid-template-columns:minmax(0,1fr)}
+    .cc-bar > b {justify-self:end}
+  }
+  @container series (max-width:29rem) {
+    .ix-series .ix-line, #deskVisual .ix-series .ix-line {
+      grid-template-columns:minmax(0,1fr) auto; row-gap:.4rem; padding-block:.55rem
+    }
+    .ix-series .ix-line .ix-rail {grid-row:2; grid-column:1/-1; height:.55rem}
+  }
+  @container series (max-width:19.5rem) {
+    .ix-series .ix-line > span:first-child {grid-column:1/-1}
+    .ix-series .ix-line .ix-rail {grid-column:1; grid-row:2}
+    .ix-series .ix-line strong {grid-column:2; grid-row:2}
+  }
+}

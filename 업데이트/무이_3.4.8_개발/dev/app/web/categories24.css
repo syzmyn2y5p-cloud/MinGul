@@ -1,0 +1,166 @@
+/* 업무별 아이콘과 수치에 화면 테마의 계열색을 적용한다. */
+.c24-icon { display:none }
+@media screen {
+  html[data-theme] [data-c24="1"] { --c24:var(--c1) }
+  html[data-theme] [data-c24="2"] { --c24:var(--c2) }
+  html[data-theme] [data-c24="3"] { --c24:var(--c3) }
+  html[data-theme] [data-c24="4"] { --c24:var(--c4) }
+  html[data-theme] [data-c24="5"] { --c24:var(--c5) }
+  html[data-theme] [data-c24="6"] { --c24:var(--c6) }
+
+  html[data-theme] .c24-icon {
+    display:inline-flex; align-items:center; justify-content:center;
+    flex:none; pointer-events:none; color:var(--c24);
+  }
+  html[data-theme] .c24-icon svg.i { width:1.24rem; height:1.24rem; stroke-width:1.85 }
+  html[data-theme] #nav button.nav[data-c24] { border-radius:8px }
+  html[data-theme] #nav button.nav[data-c24] svg.i,
+  html[data-theme] .quick button[data-c24] .ic,
+  html[data-theme] .ledger-link[data-c24] b { color:var(--c24); opacity:1 }
+  html[data-theme] #nav button.nav[data-c24].on {
+    color:#fff; background:color-mix(in srgb,var(--c24) 14%,var(--side));
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c24) 65%,var(--side));
+  }
+  html[data-theme] #nav button.nav[data-c24].on::before { background:var(--c24) }
+  html[data-theme] #nav .sec[aria-controls=group-collect] { color:var(--c2) }
+  html[data-theme] #nav .sec[aria-controls=group-contracts2] { color:var(--c3) }
+  html[data-theme] #nav .sec[aria-controls=group-intake] { color:var(--c5) }
+  html[data-theme] #nav .sec[aria-controls=group-mgmt] { color:var(--c1) }
+  html[data-theme] #nav .sec[aria-controls=group-browse] { color:var(--c4) }
+
+  /* 파일 찾기, 다운로드, 허가·발급·계약 분류 */
+  html[data-theme] :is(.report-choices,.source-tabs) {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10.7rem),1fr));
+    align-items:stretch; gap:.7rem; overflow:visible; border:0;
+  }
+  html[data-theme] :is(.report-choices,.source-tabs) button[data-c24] {
+    display:flex; align-items:center; gap:.65rem; min-width:0; padding:1rem .9rem;
+    font-size:1rem; font-weight:650; line-height:1.45; text-align:left;
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    white-space:normal; word-break:keep-all; overflow-wrap:anywhere; color:var(--ink);
+  }
+  html[data-theme] :is(.report-choices,.source-tabs) button[data-c24] svg.i {
+    width:1.48rem; height:1.48rem; color:var(--c24); stroke-width:1.85;
+  }
+  html[data-theme] :is(.seg,.tabs,.case-tabs,.cc-segment) {
+    max-width:100%; flex-wrap:wrap; gap:5px;
+  }
+  html[data-theme] :is(.seg,.tabs,.case-tabs,.cc-segment) button[data-c24] {
+    display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+    min-width:0; min-height:2.36rem; border-radius:7px; padding:.48rem .78rem;
+    color:var(--ink); font-weight:600; line-height:1.35; text-align:center;
+    white-space:normal; word-break:keep-all; overflow-wrap:anywhere;
+  }
+  html[data-theme] :is(.case-tabs,.tabs,.seg,.cc-segment) button[data-c24] b,
+  html[data-theme] .setnav button[data-c24] svg.i { color:var(--c24) }
+  html[data-theme] :is(.tabs,.case-tabs,.seg,.cc-segment,.setnav,.source-tabs,.report-choices)
+  button[data-c24]:is(.on,[aria-pressed=true]) {
+    background:color-mix(in srgb,var(--c24) 11%,var(--surface));
+    color:var(--ink); font-weight:700; border-color:transparent;
+    box-shadow:inset 0 0 0 1.5px var(--c24);
+  }
+  html[data-theme] :is(.tabs,.case-tabs,.seg,.cc-segment,.setnav,.source-tabs,.report-choices)
+  button[data-c24]:enabled:is(:hover,:focus-visible) {
+    background:color-mix(in srgb,var(--c24) 8%,var(--surface));
+    border-color:transparent; box-shadow:inset 0 0 0 1.5px var(--c24); color:var(--ink);
+  }
+  html[data-theme] button[data-c24]:disabled { opacity:.65 }
+  html[data-theme] .fd-top .seg { padding:4px; border-radius:11px }
+  html[data-theme] .fd-top .seg button[data-c24] { padding:.6rem .9rem; flex:1 1 auto }
+
+  /* 수량·금액은 각 카드 너비에 따라 크기를 조정하고 단위와 설명은 중립색으로 구분한다. */
+  html[data-theme] :is(.tile,.cc-summary > div,.report-kpi > div)[data-c24] {
+    min-width:0; container-type:inline-size; overflow-wrap:anywhere;
+  }
+  html[data-theme] .report-kpi > div[data-c24] {
+    background:var(--surface); border:1px solid var(--line);
+  }
+  html[data-theme] .tile[data-c24] > .lab,
+  html[data-theme] .cc-summary > div[data-c24] > span,
+  html[data-theme] .report-kpi > div[data-c24] > small {
+    display:flex; align-items:center; gap:.57rem; line-height:1.4;
+    font-size:.95rem; font-weight:620; color:var(--ink); word-break:keep-all;
+  }
+  html[data-theme] :is(.tile,.cc-summary,.report-kpi) .c24-icon {
+    width:1.95rem; height:1.95rem; border-radius:8px;
+    background:color-mix(in srgb,var(--c24) 13%,transparent);
+  }
+  html[data-theme] .tile[data-c24] > .v,
+  html[data-theme] .cc-summary > div[data-c24] > b,
+  html[data-theme] .report-kpi > div[data-c24] > strong {
+    color:var(--c24); margin-top:.65rem; font-variant-numeric:tabular-nums;
+    letter-spacing:-.022em; font-weight:700; line-height:1.35;
+    font-size:clamp(1.08rem,10.4cqi,1.7rem); overflow-wrap:anywhere;
+  }
+  html[data-theme] .cc-summary > div[data-c24]:nth-child(3) > b {
+    font-size:clamp(1rem,9.35cqi,1.7rem);
+  }
+  html[data-theme] .tile[data-c24].warnish > .v { color:var(--warn) }
+  html[data-theme] .tile[data-c24] .u { font-size:.87rem; color:var(--mut); font-weight:550 }
+  html[data-theme] .tile[data-c24] .s { line-height:1.55; color:var(--mut); margin-top:.35rem }
+  html[data-theme] .tile[data-c24].click:is(:hover,:focus-visible) { border-color:var(--c24) }
+  html[data-theme] .fd-stats .tile[data-c24] { padding:.95rem 1rem; border-color:var(--line) }
+  html[data-theme] .fd-stats .tile[data-c24] > .v { font-size:clamp(1.15rem,12cqi,1.84rem) }
+  html[data-theme] .fd-stats .tile[data-c24] .s { font-size:.89rem }
+  html[data-theme] .fd-grid .fd-good { color:var(--c2) }
+  html[data-theme] .fd-grid .fd-ref { color:var(--brand) }
+  html[data-theme] .fd-grid .fd-low { color:var(--amber); font-size:.89rem }
+  html[data-theme] .fd-grid :is(td,th) { font-size:.92rem }
+  html[data-theme] .fd-grid tr:nth-child(even):not(:hover) td { background:var(--stripe) }
+  html[data-theme] .fd-grid tr:focus-within td { background:var(--hover) }
+  html[data-theme] .fd-grid tr:hover td:first-child { box-shadow:inset 3px 0 0 var(--brand) }
+
+  /* 두 화면의 표 공통 규칙. 열 제목과 식별자는 가운데, 계산 가능한 값만 오른쪽에 배치한다. */
+  html[data-theme] body table tr > :is(th,td) {
+    text-align:center !important; vertical-align:middle !important;
+  }
+  html[data-theme] body table tr > td:is(.n,.report-num,[data-c24-align=number]):not([data-c24-align=text],[data-c24-align=site]),
+  html[data-theme] table td input:is([inputmode=decimal],[type=number]) {
+    text-align:right !important; font-variant-numeric:tabular-nums;
+  }
+  html[data-theme] table td input[data-r=species],
+  html[data-theme] table td .fd-ref { text-align:center }
+  html[data-theme] table td :is(.case-tools,.case-actions) { justify-content:center }
+  html[data-theme] body table td:is([data-c24-align=site],.site,.fd-site,.source-title),
+  html[data-theme] body table td:is(.source-title,.fd-site) small {
+    white-space:normal !important; line-height:1.55; word-break:keep-all;
+    overflow-wrap:anywhere; text-overflow:clip; overflow:visible;
+  }
+  html[data-theme] body table td:is([data-c24-align=site],.site,.fd-site) {
+    min-width:12rem; max-width:27rem;
+  }
+  html[data-theme] .fd-grid .fd-ref { white-space:normal; overflow-wrap:anywhere; max-width:14rem }
+  html[data-theme] .fd-grid tr td:first-child { min-width:8.5rem; max-width:17rem }
+  html[data-theme] .fd-grid tr td:not(.n,.fd-site,:last-child) {
+    white-space:normal; overflow-wrap:anywhere; word-break:keep-all; max-width:17rem;
+  }
+  html[data-theme] .fd-grid tr td:nth-child(2) { min-width:7rem }
+  html[data-theme] .fd-grid tr td.n { white-space:nowrap }
+  html[data-theme] #contract .ct-grid td:nth-child(2) small { white-space:normal; overflow-wrap:anywhere }
+
+  @media (min-width:1260px) {
+    html[data-theme] :is(.report-choices,.source-tabs) { grid-template-columns:repeat(5,minmax(0,1fr)) }
+  }
+  @media (max-width:900px) {
+    html[data-theme] .fd-stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    html[data-theme] .fd-stats .tile[data-c24] { padding:.87rem }
+    html[data-theme] .fd-stats .tile[data-c24] > .lab { font-size:.9rem }
+    html[data-theme] :is(.seg,.tabs,.case-tabs,.cc-segment) button[data-c24] { padding:.45rem .63rem }
+  }
+  @media (max-width:620px) {
+    html[data-theme] :is(.report-choices,.source-tabs) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.48rem }
+    html[data-theme] :is(.report-choices,.source-tabs) button[data-c24] {
+      padding:.74rem .6rem; font-size:.91rem; gap:.42rem;
+    }
+    html[data-theme] .fd-top .seg { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100% }
+    html[data-theme] .fd-top .seg button[data-c24] { padding:.53rem .34rem; font-size:.87rem }
+    html[data-theme] .fd-stats .tile[data-c24] .c24-icon { width:1.6rem; height:1.6rem }
+    html[data-theme] .fd-stats .tile[data-c24] > .v { font-size:clamp(1rem,12cqi,1.32rem) }
+    html[data-theme] #contract .ct-metrics .tile[data-c24] { display:block }
+    html[data-theme] #contract .ct-metrics .tile[data-c24] .v { text-align:left; margin-top:.5rem }
+  }
+  @media (max-width:390px) {
+    html[data-theme] .fd-stats { grid-template-columns:minmax(0,1fr) }
+    html[data-theme] .fd-top .seg button[data-c24] { font-size:.83rem }
+  }
+}

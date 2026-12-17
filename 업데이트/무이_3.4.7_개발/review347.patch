@@ -1,0 +1,466 @@
+--- a/app/mui/autodraft333.py
++++ b/app/mui/autodraft333.py
+@@ -12,7 +12,7 @@
+ import time
+ import uuid
+ 
+-from . import cert, templates333, uploads, pipeline, settings, companies
++from . import cert, templates333, uploads, pipeline, settings, companies, classify
+ from .store import Store
+ 
+ KINDS = {'collect': '수집신고', 'cert': '증명신청'}
+@@ -28,6 +28,61 @@
+     return child
+ 
+ 
++def bundle_folder(folder):
++    """업체 묶음 폴더인지 본다. 이름에 번지 숫자가 없고, 바로 아래에 파일 없이 번지가 적힌 현장 폴더만 있을 때다."""
++    if re.search(r'\d', folder.name):
++        return []
++    children = [c for c in sorted(folder.iterdir())
++                if not uploads.housekeeping(c.name) and c.name != '__MACOSX']
++    if not children or not all(c.is_dir() and re.search(r'\d', c.name) for c in children):
++        return []
++    return children
++
++
++def site_folders(inbox):
++    """자동 폴더 바로 아래를 현장 단위로 푼다. (폴더, 표시 이름) 또는 폴더 밖 파일이면 (파일, None)."""
++    for folder in sorted(inbox.iterdir()):
++        if uploads.housekeeping(folder.name) or folder.name == '__MACOSX':
++            continue
++        if not folder.is_dir():
++            yield folder, None
++            continue
++        try:
++            local_child(inbox, folder)
++            inner = bundle_folder(folder)
++        except (OSError, ValueError):
++            inner = []
++        if inner:
++            for child in inner:
++                yield child, folder.name+'/'+child.name
++        else:
++            yield folder, folder.name
++
++
++def site_path(inbox, name):
++    parts = str(name).split('/')
++    if (not 1 <= len(parts) <= 2 or
++            any(x in ('', '.', '..') or ':' in x or '\\' in x or x != x.strip() for x in parts)):
++        raise ValueError('다시 작성할 현장 폴더를 선택하세요.')
++    return inbox.joinpath(*parts)
++
++
++def roles(analysis):
++    """파일마다 어떤 자료로 읽었고 이번 서류에 썼는지 화면에 알려 줄 짧은 목록."""
++    out = []
++    for doc in analysis.get('inputs', analysis['docs'])[:80]:
++        copy = getattr(doc, 'duplicate_of', '')
++        failed = bool(getattr(doc, 'error', ''))
++        unknown = doc.group == 'other' and not doc.subtype
++        used = bool(doc.in_scope) and not copy and not failed
++        note = ('읽지 못함' if failed else '같은 파일 사본' if copy else
++                '이번 현장 자료가 아니라서 제외' if not doc.in_scope else
++                '종류를 알 수 없음' if unknown else '')
++        out.append(dict(name=str(getattr(doc, 'name', ''))[:120], role=classify.GROUPS.get(doc.group, '기타자료'),
++                        used=used, note=note))
++    return out
++
++
+ def file_list(folder):
+     return tuple((p.relative_to(folder).as_posix(), templates333.revision(p))
+                  for p in uploads.folder_files(folder))
+@@ -70,6 +125,8 @@
+         self.inbox_keys = None
+         self.working = ''
+         self.warning = ''
++        self.checked = ''
++        self.seen = None
+         self.mutex = threading.Lock()
+ 
+     def open_folder(self, kind):
+@@ -106,11 +163,74 @@
+                 item.update(state='check',message='작성 파일이 없어 다시 준비합니다.',id=None)
+             elif item.get('pdf') and not xlsx.with_suffix('.pdf').is_file():
+                 item.update(state='check',pdf=False,message=item['message'].replace('엑셀 · PDF','엑셀')+' · PDF 변환 확인 필요')
+-        return dict(enabled=self.base.is_dir(), active=self.working,
++        try:
++            board=self.board()
++        except (OSError,ValueError):
++            board=dict(rows=[],loose=[],counts={},checked=self.checked,warning='자동 폴더를 열 수 없습니다.')
++        return dict(enabled=self.base.is_dir(), active=self.working, board=board,
+                     waiting=len(self.waiting), warning=self.warning,
+                     items=[{k:x[k] for k in ('name','mode','at','message','count','state','id','pdf') if k in x}
+                            for x in latest])
+ 
++    def board(self):
++        """자동 폴더에 들어 있는 현장 폴더 전부와 지금 상태. 읽기만 한다."""
++        states=self._read() if (self.meta/'현장.json').exists() else {}
++        rows=[]
++        loose=[]
++        labels=dict(ready='작성 완료',check='확인 필요',error='작성 실패',working='작성 중',
++                    queued='작성 대기',empty='자료 없음',sync='저장 중')
++        for mode,kind in KINDS.items():
++            inbox=self.base/kind
++            if not inbox.is_dir():
++                continue
++            for folder,name in site_folders(inbox):
++                if name is None:
++                    loose.append(kind+' / '+folder.name)
++                    continue
++                key=mode+'/'+name
++                last=states.get(key,{})
++                row=dict(mode=mode,kind=kind,name=name,key=key,count=0,at=last.get('at',''),files=[],message='')
++                try:
++                    local_child(inbox,folder)
++                    inputs=file_list(folder)
++                except (OSError,ValueError) as exc:
++                    row.update(state='sync',message=str(exc) if isinstance(exc,ValueError) else '파일을 저장하거나 동기화하는 중입니다. 끝나면 다시 읽습니다.')
++                    inputs=None
++                if inputs is not None:
++                    row['count']=len(inputs)
++                    changed=bool(last.get('inputs')) and last['inputs']!=stamp(inputs)
++                    if not inputs:
++                        row.update(state='empty',message='폴더에 파일이 없습니다. 공문과 기초자료를 넣어 주세요.')
++                    elif self.working==name:
++                        row.update(state='working',message='지금 서류를 작성하고 있습니다.')
++                    elif not last:
++                        row.update(state='queued',message='새로 들어온 폴더입니다. 파일 저장이 끝난 것을 확인한 뒤 작성합니다.')
++                    elif changed:
++                        row.update(state='queued',message='자료가 바뀌었습니다. 다시 작성합니다. 이전 작성본은 그대로 있습니다.')
++                    else:
++                        row.update(state=last.get('state') if last.get('state') in ('ready','check','error') else 'check',
++                                   message=last.get('message',''))
++                        if row['state']=='error' and last.get('retry'):
++                            row['retryAt']=datetime.fromtimestamp(last['retry'],KST).strftime('%H:%M')
++                    done=last.get('files') if last and not changed else None
++                    row['files']=done or [dict(name=rel,role='',used=None,note='') for rel,_ in inputs[:80]]
++                    row['read']=bool(done)
++                if last.get('id') and last.get('output') and last.get('file'):
++                    if (self.base/last['output']/last['file']).is_file():
++                        row.update(id=last['id'],pdf=bool(last.get('pdf')) and (self.base/last['output']/last['file']).with_suffix('.pdf').is_file(),
++                                   output=last['output'])
++                    elif row.get('state') in ('ready','check'):
++                        row.update(state='queued',message='작성 파일이 없어 다시 작성합니다.')
++                audit=last.get('audit') or {}
++                row['site']=audit.get('site') or ''
++                row['label']=labels[row['state']]
++                rows.append(row)
++        counts={}
++        for row in rows:
++            counts[row['state']]=counts.get(row['state'],0)+1
++        return dict(rows=rows,loose=loose[:20],counts=counts,checked=self.checked,
++                    folder=str(self.base),result=str(self.dest))
++
+     def download(self, uid, kind):
+         if not re.fullmatch('[a-f0-9]{32}',str(uid)) or kind not in ('xlsx','pdf'):
+             raise ValueError('작성본 선택을 확인하세요.')
+@@ -184,8 +304,7 @@
+ 
+     def retry(self, mode, name):
+         """선택한 폴더만 다시 작성한다. 새 결과가 생길 때까지 기존 기록과 파일을 보존한다."""
+-        if (mode not in KINDS or not isinstance(name, str) or name in ('', '.', '..')
+-                or Path(name).name != name or ':' in name):
++        if mode not in KINDS or not isinstance(name, str):
+             raise ValueError('다시 작성할 현장 폴더를 선택하세요.')
+         if not self.mutex.acquire(False):
+             raise ValueError('폴더의 변경을 처리하고 있습니다. 잠시 후 다시 시도하세요.')
+@@ -193,7 +312,7 @@
+             local_child(self.base.parent, self.base)
+             local_child(self.store, self.meta)
+             inbox = local_child(self.base, self.base/KINDS[mode])
+-            folder = local_child(inbox, inbox/name)
++            folder = local_child(inbox, site_path(inbox, name))
+             if not folder.is_dir() or not self.meta.is_dir():
+                 raise ValueError('이전 자동작성 기록과 현장 폴더를 확인하세요.')
+             with exclusive(self.meta/'자동작성.lock') as ok:
+@@ -216,7 +335,7 @@
+                     vendor = result.get('vendorId')
+                     sig = self._signature(mode, inputs, vendor)
+                     row = self._publish(Path(tmp), folder, mode, result, sig)
+-                row.update(mode=mode, name=name, sig=sig, vendor=vendor,
++                row.update(mode=mode, name=name, sig=sig, vendor=vendor, inputs=stamp(inputs),
+                            at=datetime.now(KST).strftime('%Y-%m-%d %H:%M:%S'))
+                 states[key] = row
+                 self._save(states)
+@@ -254,13 +373,11 @@
+             if not inbox.is_dir():
+                 continue
+             local_child(self.base,inbox)
+-            for folder in sorted(inbox.iterdir()):
+-                if uploads.housekeeping(folder.name) or folder.name == '__MACOSX':
+-                    continue
+-                if not folder.is_dir():
++            for folder,name in site_folders(inbox):
++                if name is None:
+                     self.warning='현장별 하위 폴더에 파일을 넣어 주세요.'
+                     continue
+-                key=mode+'/'+folder.name
++                key=mode+'/'+name
+                 previous=states.get(key,{})
+                 try:
+                     local_child(inbox,folder)
+@@ -270,7 +387,7 @@
+                     found.add(key)
+                     sig=self._signature(mode,inputs,previous.get('vendor'))
+                 except (OSError, ValueError) as exc:
+-                    self.warning=folder.name+' · '+(str(exc) if isinstance(exc,ValueError) else '파일 저장 또는 동기화 중')
++                    self.warning=name+' · '+(str(exc) if isinstance(exc,ValueError) else '파일 저장 또는 동기화 중')
+                     self.waiting.pop(key,None)
+                     continue
+                 present=(previous.get('output') and previous.get('file') and
+@@ -288,16 +405,17 @@
+                     self.waiting.pop(key,None)
+                     continue
+                 if self.waiting.get(key)==sig:
+-                    queue.append((mode,folder,key,inputs,sig))
++                    queue.append((mode,folder,key,inputs,sig,name))
+                 self.waiting[key]=sig
+         self.inbox_keys=frozenset(found)
+         self.waiting={k:v for k,v in self.waiting.items() if k in found}
+-        for mode,folder,key,inputs,sig in queue:
++        for mode,folder,key,inputs,sig,name in queue:
+             if not owner():
+                 return
+-            self.working=folder.name
++            self.working=name
++            self.seen=None
+             old_vendor=states.get(key,{}).get('vendor')
+-            row=dict(mode=mode,name=folder.name,sig=sig,count=len(inputs),vendor=old_vendor,reader='3.4.6')
++            row=dict(mode=mode,name=name,sig=sig,count=len(inputs),vendor=old_vendor,reader='3.4.6',inputs=stamp(inputs))
+             try:
+                 with tempfile.TemporaryDirectory(prefix='eco-autodraft-',ignore_cleanup_errors=True) as tmp:
+                     if self._signature(mode,file_list(folder),old_vendor)!=sig:
+@@ -311,6 +429,8 @@
+             except Exception as exc:
+                 row.update(state='error',message=(str(exc)[:190] if isinstance(exc,ValueError)
+                             else '파일을 확인하세요. '+type(exc).__name__),retry=time.time()+900)
++                if self.seen:
++                    row['files']=self.seen
+                 # 업그레이드 후 같은 입력으로 재작성에 실패해도 기존 작성본은 내려받을 수 있게 둔다.
+                 last=states.get(key,{})
+                 if last.get('id') and last.get('sig')==sig and last.get('file') and last.get('output'):
+@@ -320,9 +440,12 @@
+             states[key]=row
+             self._save(states)
+             self.waiting.pop(key,None)
++        self.checked=datetime.now(KST).strftime('%Y-%m-%d %H:%M:%S')
+ 
+     def _generate(self,tmp,folder,mode,inputs):
+         session=dict(files=[])
++        # 업체 묶음 폴더 안의 현장은 '업체/현장' 이름으로 근거 경로를 남긴다.
++        label=folder.relative_to(self.base/KINDS[mode]).as_posix()
+         for i,(rel,stat) in enumerate(inputs):
+             source=local_child(folder,folder/rel)
+             copy=tmp/str(i)/source.name
+@@ -330,13 +453,17 @@
+             if templates333.revision(source)!=stat:
+                 raise ValueError('저장 중인 파일은 다음 확인 때 다시 읽습니다.')
+             shutil.copyfile(source,copy)
+-            uploads.register(session,uploads.entries(copy,source.name,folder.name+'/'+rel))
++            uploads.register(session,uploads.entries(copy,source.name,label+'/'+rel))
+         prefs=settings.load(self.store)['forms']
+         pref=prefs.get('collectApplicant' if mode=='collect' else 'certApplicant')
+         applicant=pref if pref and pref!='auto' and companies.get(pref) else None
+         # 폴더명·파일명에 남은 회차는 이번 신청의 차수를 지정하지 않는다.
+         args=dict(mode=mode,applicant=applicant,batch='',store_root=str(self.store))
+         analysis=pipeline.analyze(session['files'],**args)
++        try:
++            self.seen=roles(analysis)
++        except Exception:
++            self.seen=None
+         options=self.options(dict(mode=mode,receiptDate=datetime.now(KST).date().isoformat(),
+                                   useOriginal=False))
+         # 임시 보관함으로만 생성하여 계약·수금·증명 발급 실적과 섞이지 않게 한다.
+@@ -347,6 +474,7 @@
+                                  (doc.group == 'other' and not doc.subtype)
+                                  for doc in analysis['docs'])
+         result['copies']=result['inputCount']-len(analysis['docs'])
++        result['files']=self.seen or []
+         return result
+ 
+     def _publish(self,tmp,folder,mode,result,sig):
+@@ -355,7 +483,7 @@
+         if result.get('pdfPath'):
+             docs.append(Path(result['pdfPath']))
+         root=local_child(self.base,self.dest)
+-        parent=local_child(root,root/KINDS[mode]/folder.name)
++        parent=local_child(root,root/KINDS[mode]/folder.relative_to(self.base/KINDS[mode]))
+         parent.mkdir(parents=True,exist_ok=True)
+         name=datetime.now(KST).strftime('%Y%m%d-%H%M%S')+'-'+sig[:8]
+         target=parent/name
+@@ -405,7 +533,7 @@
+             info.append('동일 사본 '+str(result['copies'])+'건 중복 집계 방지')
+         return dict(state='check' if notes else 'ready',count=result.get('inputCount',0),reader='3.4.6',
+                     id=uuid.uuid4().hex, file=src.name,hash=hashlib.sha256(src.read_bytes()).hexdigest(),
+-                    pdf=bool(result.get('pdfPath')),
++                    pdf=bool(result.get('pdfPath')),files=result.get('files') or [],
+                     audit=dict(site=result.get('site'), vendor=result.get('vendor'), batch=result.get('batch'),
+                                needs=needs, excluded=len(result.get('excluded') or []),
+                                attached=len(result.get('attachments') or []),
+--- a/app/server.py
++++ b/app/server.py
+@@ -48,7 +48,7 @@
+ REGISTERED = ROOT / '양식원본' / '증명' / '등록'
+ SESSIONS = {}
+ LOCK = threading.Lock()
+-VERSION = '루미 × 무이 통합 OS 3.4.6'
++VERSION = '루미 × 무이 통합 OS 3.4.7'
+ APP_MODE = bool(os.environ.get('MUI_APP'))   # 실행 파일(.exe)로 켠 경우
+ LAST_PING = [time.time()]
+ STATE_FILE = WORK / 'server.json'
+@@ -707,6 +707,9 @@
+             if path=='/api/automation':
+                 self._local_only()
+                 return self.send_json(CENTER.status())
++            if path=='/api/forms333/board':
++                self._local_only()
++                return self.send_json(DRAFTS.status())
+             if path=='/api/forms333':
+                 self._local_only()
+                 info = templates333.status(samples())
+--- a/app/web/automation34.js
++++ b/app/web/automation34.js
+@@ -13,6 +13,46 @@
+   const titleStatus=x=>x==='시험 일치'?'테스트 통과':x;
+   const clean=x=>String(x??'').replaceAll('카스 신규 전표','계근 신규 전표').replaceAll('카스 내보내기','계근 파일').replaceAll('카스 전표','계근 전표').replaceAll('가상 시험','테스트');
+   let login=null,loginChecked=0,scanning=false,opening=false;
++  let forms=null,weigh=null;const opened=new Set();
++  const kinds={collect:'수집신고',cert:'증명신청'};
++  const stateWarn=st=>['check','error','empty','sync'].includes(st);
++  const boardRows=()=>forms?.board?.rows||[];
++  function fileRows(r){
++    if(!r.files?.length)return '<p>파일이 없습니다.</p>';
++    return `<table class="ac-files"><thead><tr><th>파일</th><th>읽은 종류</th><th>이번 서류</th></tr></thead><tbody>${r.files.map(f=>
++      `<tr><td>${esc(f.name)}</td><td>${esc(f.role||(r.read?'':'아직 읽기 전'))}</td><td>${f.used===true?'사용':f.used===false?'<b>제외</b>':''}${f.note?' · '+esc(f.note):''}</td></tr>`).join('')}</tbody></table>`;
++  }
++  function boardRow(r){
++    const link=(kind,title)=>`<a class="btn sub" href="/api/forms333/file?id=${encodeURIComponent(r.id)}&kind=${kind}" download>${title}</a>`;
++    const retry=r.at&&!['working','empty','sync'].includes(r.state)?`<button type="button" class="btn sub" data-ac="redo" data-id="${esc(r.key)}">다시 작성</button>`:'';
++    return `<details class="ac-site" data-key="${esc(r.key)}" ${opened.has(r.key)?'open':''}><summary>
++      <span class="ac-tag" data-warn="${stateWarn(r.state)}">${esc(r.label)}</span><b>${esc(r.name)}${['error','empty','sync','queued'].includes(r.state)&&r.message?'<small>'+esc(clean(r.message))+'</small>':''}</b>
++      <span>${esc(kinds[r.mode])} · 파일 ${r.count}개${r.at?' · '+esc(r.at.slice(5,16)):''}</span></summary>
++      <div><p>${esc(clean(r.message))}${r.retryAt?' · '+esc(r.retryAt)+' 이후 자동으로 다시 시도':''}</p>
++      ${r.site?'<p>읽은 현장 · '+esc(r.site)+'</p>':''}${fileRows(r)}
++      <div class="ac-actions">${r.id?link('xlsx','엑셀 받기')+(r.pdf?link('pdf','PDF 받기'):''):''}${retry}</div></div></details>`;
++  }
++  function board(){
++    const b=forms?.board;
++    if(!b)return '<p class="ac-hint">자동 폴더 상태를 읽지 못했습니다. 새로고침을 눌러 주세요.</p>';
++    const c=b.counts||{},n=k=>c[k]||0;
++    const order={working:0,error:1,sync:2,empty:3,queued:4,check:5,ready:6};
++    const rows=[...b.rows].sort((x,y)=>order[x.state]-order[y.state]||x.name.localeCompare(y.name,'ko'));
++    const src=weigh?.sources||[];
++    return `<div class="ac-top"><div><h3>자동 폴더에 넣은 자료</h3>
++      <p>현장 폴더 ${b.rows.length}개 · 작성 완료 ${n('ready')} · 확인 필요 ${n('check')} · 대기·작성 중 ${n('queued')+n('working')} · 실패 ${n('error')} · 자료 없음 ${n('empty')+n('sync')}${b.checked?' · 마지막 확인 '+esc(b.checked.slice(5,16)):' · 아직 확인 전'}</p></div>
++      <div class="ac-actions">${btn('inbox','수집신고 폴더','collect')}${btn('inbox','증명신청 폴더','cert')}${btn('inbox','작성 결과 폴더','result')}</div></div>
++      ${b.warning?'<p class="ac-hint">'+esc(b.warning)+'</p>':''}
++      ${b.loose?.length?'<p class="ac-hint">현장 폴더 밖에 있어 처리하지 않는 파일 '+b.loose.length+'개 · '+esc(b.loose.slice(0,5).join(', '))+' · 현장 이름으로 폴더를 만들어 그 안에 넣어 주세요.</p>':''}
++      <p>넣는 방법 · 수집신고 또는 증명신청 폴더 안에 현장별 폴더를 넣습니다. 업체 이름 폴더(예: 전주원목) 안에 현장 폴더를 모아 넣어도 현장마다 따로 작성합니다. 30초마다 폴더를 확인합니다.</p>
++      <section class="ac-list">${rows.length?rows.map(boardRow).join(''):'<p class="ac-hint">자동 폴더가 비어 있습니다.</p>'}</section>
++      <h3>계근 파일</h3>
++      ${weigh?`<p>${weigh.checked?'마지막 확인 '+esc(weigh.checked.slice(5,16))+' · ':''}읽은 파일 ${src.length}개${weigh.lastTicket?' · 최근 전표 '+esc(weigh.lastTicket):''} · 계근대 DB 직접 연결은 아직 확인 전이며 지금은 내보낸 엑셀·CSV 파일만 읽습니다.</p>
++        <section class="ac-list">${src.length?`<table class="ac-files"><thead><tr><th>파일</th><th>종류</th><th>읽은 행</th><th>제외</th><th>최근 일자</th></tr></thead><tbody>${src.map(x=>
++          `<tr><td>${esc(x.name)}</td><td>${esc(x.kind||'')}</td><td>${esc(x.rows??'')}</td><td>${esc(x.excluded??'')}</td><td>${esc(x.day||'')}</td></tr>`).join('')}</tbody></table>`:'<p class="ac-hint">읽은 계근 파일이 없습니다. 계근 자료 폴더에 엑셀이나 CSV를 넣어 주세요.</p>'}</section>
++        ${(weigh.warnings||[]).length?'<p class="ac-hint">'+esc(weigh.warnings.join(' · '))+'</p>':''}`
++        :'<p>입고 읽기 설정이 꺼져 있거나 계근 파일 상태를 읽지 못했습니다.</p>'}`;
++  }
+   function card(j){
+     const r=s.runs.find(x=>x.id===j.last);
+     const access=j.accessNeeded?.length?j.accessNeeded.join('·')+' 읽기 미허용':'';
+@@ -58,7 +98,7 @@
+         ${m.warning?'<br>'+esc(m.warning):''}</p>
+         <div class="ac-actions">${scanning?tag('검사 중'):btn('scan','계근 파일 검사')}
+           ${j&&j.owner==='local'&&allowed&&!s.stopped&&!busy(j)&&!scanning?btn('run','계근 신규 전표',j.id,true):''}</div></div>
+-      <div><h3>서류 자동작성</h3><p>현장별 폴더를 넣으면 서류를 작성합니다. 작성 결과에서 누락과 수량을 확인하세요.</p><div class="ac-actions">${btn('inbox','수집신고','collect')}${btn('inbox','증명신청','cert')}${btn('inbox','작성 결과','result')}</div></div>
++      <div><h3>서류 자동작성</h3><p>${forms?.board?(c=>'현장 폴더 '+forms.board.rows.length+'개 · 완료 '+(c.ready||0)+' · 확인 필요 '+(c.check||0)+' · 대기 '+((c.queued||0)+(c.working||0))+' · 실패 '+(c.error||0))(forms.board.counts||{}):'현장별 폴더를 넣으면 서류를 작성합니다.'}</p><div class="ac-actions">${btn('tab','넣은 자료 현황','files',true)}${btn('inbox','수집신고','collect')}${btn('inbox','증명신청','cert')}${btn('inbox','작성 결과','result')}</div></div>
+       </section>
+       <div class="ac-actions ac-access"><span>${esc(access)}</span>${btn('jump','읽기 설정','settings')}<span>Windows 로그인 시 통합 OS · ${s.startup===null?'상태 확인 필요':s.startup?'자동 시작 켜짐':'자동 시작 꺼짐'}</span>${s.startup===null?'':btn('startup',s.startup?'자동 시작 끄기':'자동 시작 켜기')}</div>`;
+   }
+@@ -91,8 +131,8 @@
+       <div class="ac-actions">${btn('sample','전표 계산 테스트')}${btn('new','업무 추가')}${btn('stop','전체 중지')}</div></header>
+       ${s.warning?'<p class="ac-hint">'+esc(s.warning)+'</p>':''}
+       <section class="ac-metrics">${metrics.map(([k,v])=>`<div><small>${k}</small><strong>${esc(v)}</strong></div>`).join('')}</section>
+-      <nav class="ac-tabs">${[['jobs','업무 목록'],['attention','확인 필요 '+review.length],['runs','실행 결과'],['agents','무이·루미 연결']].map(([k,v])=>`<button type="button" data-ac="tab" data-id="${k}" aria-pressed="${tab===k}">${v}</button>`).join('')}<span></span>${btn('refresh','새로고침')}${btn('folder','결과 폴더')}</nav>
+-      ${tab==='agents'?agents():tab==='runs'?(s.runs.length?s.runs.map(r=>`<div class="ac-run"><b>${esc(clean(r.name))}</b>${tag(r.status)}<span>${esc(r.at)}</span>${btn('result','결과 열기',r.id)}</div>`).join(''):'<p class="ac-hint">실행한 업무가 없습니다. 테스트 전표는 실적에 포함되지 않습니다.</p>'):
++      <nav class="ac-tabs">${[['jobs','업무 목록'],['files','자동 폴더 '+boardRows().length+(boardRows().some(r=>['error','empty','sync'].includes(r.state))?' !':'')],['attention','확인 필요 '+review.length],['runs','실행 결과'],['agents','무이·루미 연결']].map(([k,v])=>`<button type="button" data-ac="tab" data-id="${k}" aria-pressed="${tab===k}">${v}</button>`).join('')}<span></span>${btn('refresh','새로고침')}${btn('folder','결과 폴더')}</nav>
++      ${tab==='files'?board():tab==='agents'?agents():tab==='runs'?(s.runs.length?s.runs.map(r=>`<div class="ac-run"><b>${esc(clean(r.name))}</b>${tag(r.status)}<span>${esc(r.at)}</span>${btn('result','결과 열기',r.id)}</div>`).join(''):'<p class="ac-hint">실행한 업무가 없습니다. 테스트 전표는 실적에 포함되지 않습니다.</p>'):
+        tab==='attention'?`<div class="ac-actions">${btn('jump','읽기 설정','settings')}${btn('jump','입찰·낙찰','bids332')}${btn('jump','원재료 입고','intake')}</div>${group('최근 결과와 권한 확인',review)||'<p class="ac-hint">현재 표시할 경고가 없습니다. 실행 전인 업무는 업무 목록에서 확인하세요.</p>'}`:
+         `${quick()}
+         <div class="ac-top"><p>${s.stopped?'전체 중지 상태입니다. 필요한 업무만 이어하기로 켜세요.':'예약은 이 PC가 켜져 있고 Windows에 로그인한 동안 실행됩니다.'}</p>
+@@ -106,12 +146,16 @@
+     const gen=++revision;
+     try{
+       const poll=Date.now()-loginChecked>=60000;
+-      const [state,found]=await Promise.all([api(endpoint),poll?api('/api/weigh/login').catch(()=>null):login]);
++      const [state,found,drafts,scale]=await Promise.all([api(endpoint),poll?api('/api/weigh/login').catch(()=>null):login,
++        api('/api/forms333/board').catch(()=>null),poll||!weigh?api('/api/cas331').catch(()=>null):weigh]);
+       if(gen===revision&&poll){login=found;loginChecked=Date.now();}
++      if(gen===revision){forms=drafts||forms;weigh=scale||weigh;}
+       if(gen!==revision||CUR!=='automation')return;
+       s=state;
+       if(!root().contains(document.activeElement)||!root().innerHTML||document.activeElement?.tagName==='BUTTON')render();
+       root().onclick=click;
++      if(!root().dataset.board){root().dataset.board='1';root().addEventListener('toggle',e=>{
++        const k=e.target.dataset?.key;if(k)e.target.open?opened.add(k):opened.delete(k);},true);}
+     }finally{
+       if(gen===revision&&CUR==='automation')timer=setTimeout(function poll(){
+         if(CUR!=='automation'||gen!==revision)return;
+@@ -189,6 +233,14 @@
+         return;
+       }
+       if(op==='inbox')return await post('/api/forms333/open',{kind:id});
++      if(op==='redo'){
++        const r=boardRows().find(x=>x.key===id);if(!r)return;
++        if(!await confirmBox('이 현장 서류를 지금 다시 작성합니다. 이전 작성본은 작성 결과 폴더에 그대로 남습니다.','다시 작성'))return;
++        toast('다시 작성하고 있습니다. 끝나면 상태가 바뀝니다.');
++        const out=await post('/api/forms333/retry',{mode:r.mode,name:r.name});
++        if(out.status)forms=out.status;
++        render();return;
++      }
+       if(op==='startup'){
+         const enable=!s.startup;
+         const label=enable?'자동 시작 켜기':'자동 시작 끄기';
+--- a/app/web/automation34.css
++++ b/app/web/automation34.css
+@@ -54,3 +54,19 @@
+ .ac-pick input:disabled~*{color:var(--mut)}
+ @media(max-width:1060px){.ac-dock{grid-template-columns:1fr}.ac-dock>div+div{border-left:0;border-top:1px solid var(--line)}.ac-access span:nth-of-type(2){margin-left:0}}
+ @media(max-width:580px){.ac-row{grid-template-columns:1fr}.ac-pick label{grid-template-columns:22px 1fr}.ac-pick b{grid-column:2}.ac-tabs>button[data-ac=tab]{padding:9px 7px}}
++/* 3.4.7 자동 폴더 현황 */
++.ac-site{padding:0}
++.ac-site+.ac-site{border-top:1px solid var(--line2)}
++.ac-site>summary{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 20px;cursor:pointer;list-style:none}
++.ac-site>summary::-webkit-details-marker{display:none}
++.ac-site>summary:hover{background:var(--hover)}
++.ac-site>summary b{font-weight:600;overflow-wrap:anywhere}
++.ac-site>summary>span:last-child{color:var(--mut);font-size:.9rem;white-space:nowrap}
++.ac-site>div{display:grid;gap:10px;padding:4px 20px 18px 126px}
++.ac-site .ac-tag{text-align:center;white-space:nowrap}
++.ac-files{width:100%;border-collapse:collapse;font-size:.9rem}
++.ac-files th,.ac-files td{text-align:left;padding:7px 10px;border-top:1px solid var(--line2);overflow-wrap:anywhere;vertical-align:top}
++.ac-files th{color:var(--mut);font-weight:600;border-top:0;white-space:nowrap}
++.ac-files td b{color:var(--warn)}
++#auto34 a.btn{text-decoration:none;display:inline-flex;align-items:center}
++@media(max-width:850px){.ac-site>summary{grid-template-columns:1fr}.ac-site>div{padding-left:20px}}
+--- a/app/web/index.html
++++ b/app/web/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="color-scheme" content="dark light">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+-<title>에코에너지원 전용 ERP + AI 업무관리 시스템 · 루미 × 무이 통합 OS 3.4.6</title>
++<title>에코에너지원 전용 ERP + AI 업무관리 시스템 · 루미 × 무이 통합 OS 3.4.7</title>
+ <link rel="icon" href="data:,">
+ <link rel="stylesheet" href="/web/app.css">
+ <link rel="stylesheet" href="/web/desk.css">
+@@ -42,7 +42,7 @@
+ <aside>
+   <div class="brand">
+     <div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c3-5 6-8 11-10"/></svg></div>
+-    <div title="에코에너지원 전용 ERP + AI 업무관리 시스템"><b>에코에너지원</b><span id="ver">루미 × 무이 통합 OS 3.4.6</span></div>
++    <div title="에코에너지원 전용 ERP + AI 업무관리 시스템"><b>에코에너지원</b><span id="ver">루미 × 무이 통합 OS 3.4.7</span></div>
+   </div>
+   <button type="button" id="menuButton" aria-controls="nav" aria-expanded="false"><span data-icon="menu"></span>메뉴</button>
+   <nav id="nav" aria-label="업무 메뉴"></nav>

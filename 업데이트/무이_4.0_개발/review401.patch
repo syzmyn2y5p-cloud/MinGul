@@ -1,0 +1,648 @@
+diff -ruN -x __pycache__ -x '*.md' base40/app/mui/autodraft333.py dev/app/mui/autodraft333.py
+--- base40/app/mui/autodraft333.py	2026-12-15 17:22:09.397123627 +0000
++++ dev/app/mui/autodraft333.py	2026-12-15 17:22:37.068233491 +0000
+@@ -28,7 +28,7 @@
+     return child
+ 
+ 
+-READER = '4.0'
++READER = '4.0.1'
+ DEFAULT_FORM = '기본'
+ 
+ 
+diff -ruN -x __pycache__ -x '*.md' base40/app/mui/collect.py dev/app/mui/collect.py
+--- base40/app/mui/collect.py	2026-12-15 17:22:09.399285721 +0000
++++ dev/app/mui/collect.py	2026-12-15 17:19:03.291066551 +0000
+@@ -1548,9 +1548,14 @@
+             L.note('공사계약번호가 기존 신청서와 일치하여 작성본의 수집기간을 적용했습니다. '
+                    '공사기간과 수집기간은 별도입니다.', '연결')
+         elif end:
+-            until, term_label = add_term(end, '60d' if term == 'recent' else term)
++            # 4.0.1: 기본은 공문·신고수리증의 벌채(사업)기간 종료일까지(삼락리 산95-1 정답, 밍굴 2026-12-16). 설정에서 개월·일수를 고르면 더한다.
++            # 종료일이 작성일로부터 30일 안쪽이거나 이미 지났으면(제출본들도 종료일보다 뒤로 잡음) 예전처럼 종료일 + 60일.
++            written = self.options.get('receiptDate') or _dt.date.today().isoformat()
++            ahead = (_dt.date.fromisoformat(end) - _dt.date.fromisoformat(written)).days >= 30
++            until, term_label = ((end, '종료일까지') if ahead else add_term(end, '60d')) if term == 'recent' else add_term(end, term)
+             L.put('collectPeriod', f'수집승인일로부터 {ymd_dot(until)}', '수집기간', L.facts['permitPeriod'].sources[0], status='계산',
+-                  note=f'벌채 종료일 {ymd_dot(end)} + {term_label} (설정에서 바꿀 수 있음)', override=True)
++                  note=(f'공문 기준: 벌채(사업)기간 종료일 {ymd_dot(end)}' if term == 'recent' and ahead else
++                        f'벌채 종료일 {ymd_dot(end)} + {term_label} (설정에서 바꿀 수 있음)'), override=True)
+         if not get('collectPeriod'):
+             L.missing('collectPeriod', '수집기간', '벌채(허가)기간 종료일을 원본에서 찾지 못했습니다. 공문·신고수리증의 기간을 확인하세요.')
+         if not get('collectReason'):
+diff -ruN -x __pycache__ -x '*.md' base40/app/mui/collect_extract.py dev/app/mui/collect_extract.py
+--- base40/app/mui/collect_extract.py	2026-12-15 17:22:09.400031359 +0000
++++ dev/app/mui/collect_extract.py	2026-12-15 17:11:19.685700251 +0000
+@@ -675,6 +675,13 @@
+             if m:
+                 counts = [int(x) for x in m.group(1).split()]
+                 ledger.put('tally.%d' % (i + 1), sum(counts), '매목조사야장 본수', src('계'))
++    if not measurement:
++        # 4.0.1: 스캔한 ‘벌채예정수량조사서’ 수종별 표(전체 본수)를 수량표 측정행으로 읽는다
++        try:
++            from . import survey40
++            measurement.extend(survey40.read(doc, ledger))
++        except Exception as exc:  # noqa: BLE001
++            ledger.note(f'{name}: 벌채예정수량조사서 표를 읽는 중 오류가 있어 건너뛰었습니다({type(exc).__name__}).', '판독')
+     for p in parcel.find_all('\n'.join(texts)):
+         ledger.put('siteParcelDesign', p.display(), '산림소재지(기초자료)', Source(name, '본문', sha256=doc.sha256))
+         break
+diff -ruN -x __pycache__ -x '*.md' base40/app/mui/fill40.py dev/app/mui/fill40.py
+--- base40/app/mui/fill40.py	2026-12-15 17:22:09.400312459 +0000
++++ dev/app/mui/fill40.py	2026-12-15 17:12:58.569247186 +0000
+@@ -317,6 +317,8 @@
+     L = case.L
+     get = L.get
+     found = case._fill40 = {}
++    from . import official40
++    official40.apply(case)                      # 4.0.1 공문 기준 먼저
+     try:
+         if not get('permitPeriod'):
+             p = _period(case)
+diff -ruN -x __pycache__ -x '*.md' base40/app/mui/official40.py dev/app/mui/official40.py
+--- base40/app/mui/official40.py	1970-01-01 00:00:00.000000000 +0000
++++ dev/app/mui/official40.py	2026-12-15 17:19:16.021849669 +0000
+@@ -0,0 +1,241 @@
++"""4.0.1 공문 기준(밍굴 2026-12-16): 수집신고의 벌채 정보는 지자체 공문과 신고수리증에 적힌 그대로 쓴다.
++
++- 허가(신고)번호 = 공문 뒷장의 시행번호, 허가(신고)일자 = 그 시행일(괄호 안 날짜)
++- 수허가자 = 신고수리증의 신고인(이름·주소는 위임장에도 쓴다)
++- 수종·재적·본수 = 신고수리증의 신청수량, 기초자료 수종별 합계와 대조
++- 임령·평균 흉고·평균 수고 = 벌채예정수량조사서
++앞 단계가 다른 쪽에서 읽은 값이 있어도 위 원문에서 읽히면 그 값으로 바꾸고 메모를 남긴다.
++"""
++import datetime as _dt
++import re
++
++from . import forest_tables
++from .ledger import Source
++
++_LABELS = {'성명', '생년월일', '신고인', '주소', '산림', '소재지', '산림소재지', '명칭', '사업면적', '용도', '방법', '종류', '수확', '벌채',
++           '신청인', '수허가자', '전화번호', '기간', '수량', '수종', '면적', '재적', '본수', '단재적', '비고', '수고', '흉고직경', '계'}
++
++
++def tight(text):
++    return re.sub(r'\s+', '', str(text or ''))
++
++
++def _drop(L, test):
++    """앞 단계가 남긴 메모 가운데 공문 기준으로 바로잡아 더는 맞지 않는 것을 지운다."""
++    try:
++        L.notes[:] = [n for n in L.notes if not test(n[0], n[1])]
++    except Exception:  # noqa: BLE001
++        pass
++
++
++def _docs(case):
++    for d in getattr(case, 'docs', []) or []:
++        if getattr(d, 'in_scope', True) and getattr(d, 'group', '') in ('permit', 'design') and not getattr(d, 'wrong_round', False):
++            yield d
++
++
++def _texts(doc):
++    try:
++        return list(doc.all_page_texts())
++    except Exception:  # noqa: BLE001
++        return []
++
++
++def _scans(doc, i):
++    page = doc.pages[i] if i < len(doc.pages) else None
++    if page and page.get('lines') and len(tight(page.get('text'))) > 80:
++        yield page
++    yield from forest_tables.ocr_pages(doc, i)
++
++
++def _src(doc, i, what):
++    return Source(doc.name, f'{i + 1}쪽 {what}', sha256=getattr(doc, 'sha256', ''))
++
++
++def _accept_pages(case):
++    for d in _docs(case):
++        for i, text in enumerate(_texts(d)):
++            if '신고수리증' in tight(text):
++                yield d, i, text
++
++
++def _holder(case):
++    """신고수리증의 신고인 칸: 제목과 ‘산림 소재지’ 줄 사이에서 이름(한글 2~4자)과 주소 줄을 찾는다."""
++    for d, i, _ in _accept_pages(case):
++        for scan in _scans(d, i):
++            lines = sorted(scan['lines'], key=lambda l: l['mid'])
++            # 제목 줄만 인정한다(공문 본문·붙임 목록에 나오는 ‘신고수리증’ 글자는 제목이 아니다)
++            top = next((l['mid'] for l in lines if tight(l['text']).endswith('신고수리증') and len(tight(l['text'])) <= 24), None)
++            if top is None or any(tight(l['text']).startswith(('수신', '제목')) for l in lines):
++                continue
++            site = [l for l in lines if l['mid'] > top and re.search(r'(?:리|동|가)산?\d+(?:-\d+)?(?:번지|임)?$', tight(l['text']))
++                    and not re.search(r'(?:로|길)\d', tight(l['text']))]
++            label = next((l['mid'] for l in lines if l['mid'] > top and '소재지' in tight(l['text'])), None)
++            ends = [x for x in ([s['mid'] for s in site[:1]] + [label]) if x]
++            bottom = min(ends) if ends else top + 140
++            if any('경영계획구' in tight(l['text']) and l['mid'] < bottom for l in lines):
++                bottom = min(bottom, next(l['mid'] for l in lines if '경영계획구' in tight(l['text'])))
++            name = address = None
++            for l in lines:
++                if not top < l['mid'] < bottom + 1:
++                    continue
++                runs = sorted(l['runs'], key=lambda r: r[0])
++                t = tight(l['text'])
++                if not address and re.search(r'(?:로|길)\d+|(?:리|동)\d+(?:-\d+)?(?:번지)?$', t) and re.search(r'[시군구]', t):
++                    parts = [r[4].strip() for r in runs if tight(r[4]) not in _LABELS]
++                    address = re.sub(r'\s+', ' ', ' '.join(p for p in parts if p)).strip()
++                    continue
++                buf = ''
++                for r in runs + [(0, 0, 0, 0, '|')]:
++                    w = tight(r[4])
++                    if re.fullmatch(r'[가-힣]{1,4}', w) and w not in _LABELS:
++                        buf += w
++                        continue
++                    if 2 <= len(buf) <= 4 and buf not in _LABELS and not name:
++                        name = buf
++                    buf = ''
++            if name:
++                return name, address, _src(d, i, '신고수리증 신고인')
++    return None
++
++
++def _quantity(case):
++    """신고수리증 신청수량: ‘639.44㎥ (2,254본)’. 소수점이 안 읽힌 ‘639 44’도 받는다."""
++    L = case.L
++    sv, sc = L.get('surveyVolume40'), L.get('surveyCount40')
++    for d, i, text in _accept_pages(case):
++        seen = [text] + [s.get('text', '') for s in forest_tables.ocr_pages(d, i)]
++        best = None
++        for t in map(tight, seen):
++            for m in re.finditer(r'(\d[\d,]*)([.•·]?)(\d{2})m.{0,3}?\(?(\d[\d,]*)본', t):
++                whole, dot, frac, cnt = m[1].replace(',', ''), m[2], m[3], int(m[4].replace(',', ''))
++                vol = float(whole + '.' + frac)
++                score = (2 if dot else 0) + (3 if sv and abs(vol - sv) <= 0.02 else 0) + (3 if sc and cnt == sc else 0)
++                if not dot and not (sv and abs(vol - sv) <= 0.02):
++                    continue                       # 소수점이 안 읽혔으면 기초자료 합계와 같을 때만 쓴다
++                if best is None or score > best[0]:
++                    best = (score, vol, cnt)
++        if best:
++            return best[1], best[2], _src(d, i, '신고수리증 신청수량')
++    return None
++
++
++def _dispatch(case):
++    """공문 뒷장: ‘시행 산림과-15650 (2026. 10. 7.)’. ‘-1’이 ‘의’로 읽히는 스캔을 바로잡는다."""
++    out = []
++    for d in _docs(case):
++        for i, text in enumerate(_texts(d)):
++            seen = [text] + [s.get('text', '') for s in forest_tables.ocr_pages(d, i)]
++            hit = None
++            for t in seen:
++                m = re.search(r'시\s*행\s*([가-힣]{2,10}(?:과|팀|소|실|단))\s*(의|[-–—ㅡ~])\s*(\d{2,6})', t)
++                if m:
++                    hit = hit or m
++                    if m[2] != '의':
++                        hit = m
++                        break
++            if not hit:
++                continue
++            number = ('1' + hit[3]) if hit[2] == '의' else hit[3]
++            date = None
++            for t in seen:
++                for y, mo, dd in re.findall(r'\(\s*(20\d\d)\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})\s*\.?\s*\)', t):
++                    try:
++                        date = date or _dt.date(int(y), int(mo), int(dd))
++                    except ValueError:
++                        pass
++            out.append(dict(dept=hit[1], number=number, digits=hit[3], misread=hit[2] == '의', date=date, src=_src(d, i, '공문 시행번호·시행일')))
++    return out
++
++
++def _stand(case):
++    """벌채예정수량조사서 일반현황의 임령, 야장의 평균 직경·수고."""
++    age = None
++    pairs = []
++    for d in _docs(case):
++        for i, text in enumerate(_texts(d)):
++            c = tight(text)
++            if not age and '일반현황' in c:
++                for t in [text] + [s.get('text', '') for s in forest_tables.ocr_pages(d, i)]:
++                    m = re.search(r'(?<![\d.])(\d{1,3})/(\d{1,3})[-~∼](\d{1,3})(?![\d.])', tight(t))
++                    if m and int(m[2]) <= int(m[1]) <= int(m[3]):
++                        age = (f'{m[1]}/{m[2]}~{m[3]}', _src(d, i, '벌채예정수량조사서 일반현황 임령'))
++                        break
++            if '야장' in c and '직경' in c:
++                for s in forest_tables.ocr_pages(d, i):
++                    for l in s['lines']:
++                        m = re.search(r'직경(\d{1,2})cm수고[:.•]?(\d{1,2})m', tight(l['text']))
++                        if m:
++                            pairs.append((int(m[1]), int(m[2]), _src(d, i, '벌채예정수량조사야장 평균 직경·수고')))
++                            break
++                    else:
++                        continue
++                    break
++    return age, pairs
++
++
++def apply(case):
++    L = case.L
++    get = L.get
++    try:
++        h = _holder(case)
++        if h:
++            name, address, src = h
++            old = tight(get('holder'))
++            if old != name:
++                L.put('holder', name, '수허가자 또는 매수자', src, status='확인', note='공문 기준: 신고수리증의 신고인', override=True)
++                if old:
++                    L.note(f'수허가자를 신고수리증의 신고인으로 적었습니다(앞서 다른 쪽에서 읽힌 ‘{old}’은 쓰지 않음).', '공문')
++            if address and not get('delegatorAddress'):
++                L.put('holderAddress', address, '신고인 주소', src, status='확인', override=True)
++                L.put('delegatorAddress', address, '위임인 주소', src, status='확인', note='공문 기준: 신고수리증의 신고인 주소', override=True)
++        q = _quantity(case)
++        if q:
++            vol, cnt, src = q
++            for key, value, label in (('fellingVolume', vol, '벌채재적(㎥)'), ('fellingCount', float(cnt), '벌채 본수')):
++                f = L.facts.get(key)
++                if not f or f.value is None or f.status in ('미확인', '충돌') or abs(float(f.value) - value) > 0.005:
++                    L.put(key, value, label, src, status='확인', note='공문 기준: 신고수리증 신청수량', override=True)
++            sv, sc = get('surveyVolume40'), get('surveyCount40')
++            if sv and sc:
++                same = abs(sv - vol) <= 0.02 and sc == cnt
++                if same:                               # 공문과 기초자료가 같으니 앞 단계의 ‘값이 다르다’ 메모는 지운다
++                    _drop(L, lambda lv, t: lv == '충돌' and t.startswith(('벌채 본수', '벌채재적')))
++                L.note(f'신고수리증 신청수량 {vol:,.2f}㎥ · {cnt:,}본과 기초자료 수종별 합계 {sv:,.2f}㎥ · {sc:,}본이 '
++                       + ('같습니다.' if same else '다릅니다. 원본을 확인하세요.'), '검산' if same else '충돌')
++        names = get('surveySpecies40')
++        if names and not get('speciesText'):
++            L.put('speciesText', ','.join(dict.fromkeys(names)), '수종', L.facts['surveySpecies40'].sources[0], status='확인',
++                  note='기초자료 벌채예정수량조사서의 수종 이름(신고수리증 신청수량과 합계 일치)')
++        cur = tight(get('permitNo'))
++        for x in _dispatch(case):
++            digits = re.sub(r'\D', '', cur.split('-')[-1]) if cur else ''
++            if cur and digits not in (x['digits'], x['number']):
++                continue                             # 다른 공문(변경 공문 등)의 번호는 건드리지 않는다
++            no = f"{x['dept']}-{x['number']}"
++            if x['misread'] and cur != no:
++                L.put('permitNo', no, '벌채 허가(신고)번호', x['src'], status='확인',
++                      note='공문 기준: 시행번호. 스캔에서 ‘-1’이 ‘의’로 읽혀 바로잡음', override=True)
++                L.facts['permitNo'].need = '스캔 판독을 바로잡은 번호입니다. 공문 뒷장의 시행번호와 한 번 대조하세요.'
++                _drop(L, lambda lv, t: f'‘{x["dept"]}-{x["digits"]}’로 적었습니다' in t)
++                L.note(f'공문 시행번호가 ‘{x["dept"]}의 {x["digits"]}’로 읽혔습니다. ‘-1’이 ‘의’로 읽힌 것으로 보고 ‘{no}’로 적었습니다. 원본과 대조하세요.', '공문')
++            elif not cur:
++                L.put('permitNo', no, '벌채 허가(신고)번호', x['src'], status='확인', note='공문 기준: 시행번호', override=True)
++            if x['date']:
++                iso = x['date'].isoformat()
++                old = str(get('permitDate') or '')
++                if old != iso:
++                    L.put('permitDate', iso, '허가(신고) 일자', x['src'], status='확인', note='공문 기준: 시행번호 옆 시행일', override=True)
++                    if old:
++                        L.note(f'허가(신고) 일자를 공문 시행일 {x["date"]:%Y.%m.%d}로 적었습니다(신고수리증의 수리일 {old}은 쓰지 않음).', '공문')
++            break
++        age, pairs = _stand(case)
++        if age and not get('ageText'):
++            L.put('ageText', age[0], '임령', age[1], status='확인')
++        if pairs and len({p[:2] for p in pairs}) == 1:
++            if not get('avgDbh'):
++                L.put('avgDbh', pairs[0][0], '평균가슴높이지름(㎝)', pairs[0][2], status='확인')
++            if not get('avgHeight'):
++                L.put('avgHeight', pairs[0][1], '평균수고(m)', pairs[0][2], status='확인')
++    except Exception as exc:  # noqa: BLE001
++        L.note(f'공문 기준 대조 중 오류가 있어 건너뛰었습니다({type(exc).__name__}).', '판독')
+diff -ruN -x __pycache__ -x '*.md' base40/app/mui/survey40.py dev/app/mui/survey40.py
+--- base40/app/mui/survey40.py	1970-01-01 00:00:00.000000000 +0000
++++ dev/app/mui/survey40.py	2026-12-15 17:11:43.845214032 +0000
+@@ -0,0 +1,305 @@
++"""4.0.1: 스캔한 기초자료의 ‘벌채예정수량조사서’(수종별 흉고직경·수고·본수·단재적·재적 표)를 읽어 수량표 측정행으로 만든다.
++
++스캔 판독은 단재적·재적 칸(소수 넷째 자리)은 잘 읽고 흉고직경·수고·본수 칸은 자주 놓친다. 그래서
++- 본수는 읽힌 값, 없으면 재적 ÷ 단재적(정수로 떨어질 때만),
++- 흉고직경은 읽힌 값과 2㎝ 간격 순서,
++- 수고는 읽힌 값, 없으면 양식의 재적표 가운데 단재적이 모든 줄에서 가장 잘 맞는 표가 가리키는 값
++으로 되살리고, 표의 ‘계’(본수·재적)와 맞는지 검산한다. 맞지 않으면 쓰지 않는다. 되살린 값은 메모로 남긴다.
++"""
++import re
++
++from . import forest_tables, yield_rules
++from .ledger import Source
++
++_DEC4 = re.compile(r'^\d{1,3}\D{0,2}\d{4}$')
++
++
++def tight(text):
++    return re.sub(r'\s+', '', str(text or ''))
++
++
++def _scans(doc, i):
++    page = doc.pages[i] if i < len(doc.pages) else None
++    if page and page.get('lines') and len(tight(page.get('text'))) > 80:
++        yield page
++    yield from forest_tables.ocr_pages(doc, i)
++
++
++def _dec4(text):
++    t = tight(text)
++    if not _DEC4.match(t):
++        return None
++    m = re.match(r'^(\d{1,3})\D{0,2}(\d{4})$', t)
++    return float(m[1] + '.' + m[2])
++
++
++def _int(text):
++    t = tight(text).replace(',', '')
++    return int(t) if re.fullmatch(r'\d{1,5}', t) else None
++
++
++def _mid(run):
++    return (run[0] + run[2]) / 2
++
++
++def _species(lines, top):
++    for l in lines:
++        if l['mid'] >= top:
++            break
++        for r in l['runs']:
++            t = tight(r[4])
++            if re.fullmatch(r'[가-힣]{2,7}', t) and not re.search(r'소재지|면적|조사|작업|모두|번지|성명', t):
++                name = yield_rules.canonical(t, '')[0]
++                if name:
++                    return t
++    return None
++
++
++def _table(scan):
++    """한 번의 판독에서 표 줄을 뽑는다. 줄마다 unit, vol과 읽힌 dbh·height·count."""
++    lines = scan['lines']
++    head = next((l for l in lines if '단재적' in tight(l['text']) and '본수' in tight(l['text'])), None)
++    if not head:
++        return None
++    col = {}
++    for r in head['runs']:
++        t = tight(r[4])
++        if '흉고' in t or t in ('경급', '직경'):
++            col['dbh'] = _mid(r)
++        elif t == '수고':
++            col['height'] = _mid(r)
++        elif t.startswith('본수'):
++            col['count'] = _mid(r)
++        elif '단재적' in t:
++            col['unit'] = _mid(r)
++        elif t == '재적':
++            col['vol'] = _mid(r)
++    if not all(k in col for k in ('count', 'unit')):
++        return None
++    col.setdefault('vol', col['unit'] + (col['unit'] - col['count']) * 1.15)
++    col.setdefault('dbh', col['count'] - (col['unit'] - col['count']) * 2.4)
++    col.setdefault('height', (col['dbh'] + col['count']) / 2)
++    gap = max(12.0, (col['unit'] - col['count']) * 0.45)
++    rows, total = [], {}
++    for l in lines:
++        if l['mid'] <= head['mid'] + 2:
++            continue
++        decs = [(r, _dec4(r[4])) for r in l['runs'] if _dec4(r[4]) is not None]
++        row = {}
++        for r, v in decs:
++            key = min(('unit', 'vol'), key=lambda k: abs(col[k] - _mid(r)))
++            if abs(col[key] - _mid(r)) < gap * 1.6 and key not in row:
++                row[key] = v
++        if 'unit' in row and 'vol' in row:
++            for r in l['runs']:
++                v = _int(r[4])
++                if v is None:
++                    continue
++                key = min(('dbh', 'height', 'count'), key=lambda k: abs(col[k] - _mid(r)))
++                if abs(col[key] - _mid(r)) < gap and key not in row:
++                    row[key] = v
++            row['y'] = l['mid']
++            rows.append(row)
++        elif rows and not total and not decs:
++            # 계 줄: ‘1 568’ ‘451 .55’처럼 갈라져 읽히는 숫자를 칸별로 이어 붙인다
++            cnt = ''.join(tight(r[4]).replace(',', '') for r in l['runs']
++                          if abs(col['count'] - _mid(r)) < gap * 1.3 and re.fullmatch(r'[\d,]+', tight(r[4])))
++            vol = ''.join(tight(r[4]) for r in l['runs']
++                          if abs(col['vol'] - _mid(r)) < gap * 1.8 and re.fullmatch(r'[\d.,]+', tight(r[4])))
++            if cnt.isdigit():
++                total['count'] = int(cnt)
++            if re.fullmatch(r'\d+\.\d{1,2}', vol.replace(',', '')):
++                total['vol'] = float(vol.replace(',', ''))
++    return dict(rows=rows, total=total) if rows else None
++
++
++def _merge(tables):
++    rows, total = {}, {}
++    for t in tables:
++        for k, v in t['total'].items():
++            total.setdefault(k, v)
++        for r in t['rows']:
++            key = round(r['unit'] * 10000)
++            cur = rows.setdefault(key, dict(unit=r['unit'], vols=[], read=set()))
++            cur['vols'].append(r['vol'])
++            for k in ('dbh', 'height', 'count'):
++                if k in r and k not in cur:
++                    cur[k] = r[k]
++                    cur['read'].add(k)
++    out = []
++    for key in sorted(rows):
++        r = rows[key]
++        r['vol'] = max(set(r['vols']), key=r['vols'].count)
++        out.append(r)
++    return out, total
++
++
++def _counts(rows):
++    for r in rows:
++        calc = r['vol'] / r['unit'] if r['unit'] else 0
++        whole = round(calc)
++        exact = whole > 0 and abs(whole * r['unit'] - r['vol']) <= 0.00006 * whole + 0.0006
++        if 'count' in r and abs(r['count'] * r['unit'] - r['vol']) <= 0.00006 * r['count'] + 0.0006:
++            continue
++        if exact:
++            if 'count' in r:
++                r['read'].discard('count')
++            r['count'] = whole
++        else:
++            return False
++    return True
++
++
++def _dbhs(rows):
++    known = [(i, r['dbh']) for i, r in enumerate(rows) if 'dbh' in r]
++    if not known:
++        return False
++    best = None
++    for i0, d0 in known:                      # 2㎝ 간격으로 가장 많은 판독값과 맞는 기준을 고른다
++        fit = sum(1 for i, d in known if d == d0 + 2 * (i - i0))
++        if best is None or fit > best[0]:
++            best = (fit, i0, d0)
++    fit, i0, d0 = best
++    if fit < max(2, (len(known) + 1) // 2):
++        return False
++    for i, r in enumerate(rows):
++        d = d0 + 2 * (i - i0)
++        if d <= 0:
++            return False
++        if r.get('dbh') != d:
++            r['dbh'] = d
++            r['read'].discard('dbh')
++    return True
++
++
++def _unit_tables():
++    from .templates333 import collect_template
++    from . import readers
++    path = collect_template()
++    out = {}
++    for sheet, item in readers.workbook_sheets(str(path)).items():
++        cells = item['cells']
++        if '흉고' not in tight(str(cells.get('A2', ('',))[0])):
++            continue
++        t = {}
++        for ref, (value, _) in cells.items():
++            m = re.fullmatch(r'([A-Z]+)(\d+)', ref)
++            if not m or m[1] == 'A' or int(m[2]) <= 2 or not isinstance(value, (int, float)):
++                continue
++            d = cells.get(m[1] + '2', (None,))[0]
++            h = cells.get('A' + m[2], (None,))[0]
++            if isinstance(d, int) and isinstance(h, int) and 0 < value < 10:
++                t[(d, h)] = float(value)
++        if t:
++            out[sheet] = t
++    return out
++
++
++def _heights(rows):
++    """읽힌 수고는 그대로. 빠진 수고는 단재적이 전 줄에서 가장 잘 맞는 재적표로 되살린다. 반환: 쓴 표 이름 또는 '' / None(실패)."""
++    if all('height' in r for r in rows):
++        return ''
++    try:
++        tables = _unit_tables()
++    except Exception:  # noqa: BLE001
++        return None
++    fits = []
++    for sheet, t in tables.items():
++        hs, worst, amb = [], 0.0, 0.0
++        for r in rows:
++            cand = sorted((abs(v - r['unit']) / r['unit'], h) for (d, h), v in t.items() if d == r['dbh'])
++            if not cand:
++                worst = 9
++                break
++            hs.append(cand[0][1])
++            worst = max(worst, cand[0][0])
++            if len(cand) > 1:
++                amb = max(amb, cand[0][0] / max(cand[1][0], 1e-9))
++        if worst < 9:
++            fits.append((worst, amb, sheet, hs))
++    if not fits:
++        return None
++    fits.sort()
++    worst, amb, sheet, hs = fits[0]
++    rival = next((f for f in fits[1:] if f[3] != hs), None)
++    if worst > 0.02 or amb > 0.5 or (rival and rival[0] < worst * 1.3):
++        return None
++    for r, h in zip(rows, hs):
++        if 'height' in r and r['height'] != h:
++            return None                        # 읽힌 수고와 어긋나면 되살리지 않는다
++    for r, h in zip(rows, hs):
++        if 'height' not in r:
++            r['height'] = h
++    return sheet
++
++
++def read(doc, ledger):
++    """측정행 목록을 돌려준다. 조사면적(전수)과 수종·합계는 ledger에 적는다."""
++    name = doc.name
++    try:
++        texts = doc.all_page_texts() if hasattr(doc, 'all_page_texts') else [p.get('text', '') for p in doc.pages]
++    except Exception:  # noqa: BLE001
++        return []
++    out, pages, area = [], [], None
++    for i, text in enumerate(texts):
++        c = tight(text)
++        if '단재적' not in c or '수량조사서' not in c or '야장' in c or '표준지' in c:
++            continue
++        scans = list(_scans(doc, i))
++        tables = [t for t in map(_table, scans) if t]
++        if not tables:
++            continue
++        sp = None
++        for s in scans:
++            head = next((l for l in s['lines'] if '단재적' in tight(l['text'])), None)
++            sp = sp or (_species(s['lines'], head['mid']) if head else None)
++        rows, total = _merge(tables)
++        where = Source(name, f'{i + 1}쪽 벌채예정수량조사서', sha256=getattr(doc, 'sha256', ''))
++        if not sp:
++            ledger.note(f'{name} {i + 1}쪽 벌채예정수량조사서: 수종 이름을 읽지 못해 수량표에 넣지 못했습니다.', '판독')
++            continue
++        if not _counts(rows) or not _dbhs(rows):
++            ledger.note(f'{name} {i + 1}쪽 {sp} 벌채예정수량조사서: 본수 또는 흉고직경을 되살리지 못해 수량표에 넣지 못했습니다.', '판독')
++            continue
++        used = _heights(rows)
++        if used is None:
++            ledger.note(f'{name} {i + 1}쪽 {sp} 벌채예정수량조사서: 수고를 읽지 못했고 단재적으로도 정할 수 없어 수량표에 넣지 못했습니다.', '판독')
++            continue
++        cnt = sum(r['count'] for r in rows)
++        vol = round(sum(r['vol'] for r in rows), 2)
++        if total.get('count') is not None and total['count'] != cnt:
++            ledger.note(f'{name} {i + 1}쪽 {sp}: 줄 합계 {cnt:,}본이 표의 계 {total["count"]:,}본과 달라 수량표에 넣지 못했습니다.', '판독')
++            continue
++        if total.get('vol') is not None and abs(total['vol'] - vol) > 0.02:
++            ledger.note(f'{name} {i + 1}쪽 {sp}: 줄 재적 합계 {vol}㎥가 표의 계 {total["vol"]}㎥와 달라 수량표에 넣지 못했습니다.', '판독')
++            continue
++        lost = sorted({k for r in rows for k in ('dbh', 'height', 'count') if k not in r['read']})
++        if lost:
++            label = {'dbh': '흉고직경', 'height': '수고', 'count': '본수'}
++            how = []
++            if 'count' in lost:
++                how.append('본수 = 재적 ÷ 단재적')
++            if 'dbh' in lost:
++                how.append('흉고직경 = 2㎝ 간격 순서')
++            if 'height' in lost:
++                how.append(f'수고 = 단재적이 맞는 재적표({used})' if used else '수고')
++            ledger.note(f'{name} {i + 1}쪽 {sp} {len(rows)}줄: 스캔에서 일부 {"·".join(label[k] for k in lost)} 칸이 읽히지 않아 '
++                        f'{", ".join(how)}(으)로 되살렸습니다. 합계 {cnt:,}본 · {vol:,.2f}㎥'
++                        + (' (표의 계와 일치)' if total else '') + '. 원본과 한 번 대조하세요.', '판독')
++        for r in rows:
++            out.append(dict(speciesRaw=sp, dbh=r['dbh'], height=r['height'], count=r['count'], unitVol=r['unit'], vol=r['vol'], page=i + 1))
++        pages.append((sp, cnt, vol, where))
++        for s in scans:
++            for l in s['lines']:
++                m = re.search(r'조사면적[:：.•]?(\d{1,3}\.\d{1,2})ha', tight(l['text']))
++                if m and not area:
++                    area = (float(m[1]), where)
++    if not out:
++        return []
++    if area:
++        ledger.put('plotAreaM2', round(area[0] * 10000, 4), '표준지면적(㎡)', area[1], note='벌채예정수량조사서의 조사면적(전체 본수 표)')
++        ledger.put('surveyAreaHa', area[0], '전체 면적(ha)', area[1])
++    ledger.put('surveySpecies40', [p[0] for p in pages], '기초자료 수종', pages[0][3])
++    ledger.put('surveyCount40', sum(p[1] for p in pages), '기초자료 본수 합계', pages[0][3], status='계산')
++    ledger.put('surveyVolume40', round(sum(p[2] for p in pages), 2), '기초자료 재적 합계(㎥)', pages[0][3], status='계산')
++    return out
+diff -ruN -x __pycache__ -x '*.md' base40/app/server.py dev/app/server.py
+--- base40/app/server.py	2026-12-15 17:22:09.401308831 +0000
++++ dev/app/server.py	2026-12-15 17:22:37.071157366 +0000
+@@ -48,7 +48,7 @@
+ REGISTERED = ROOT / '양식원본' / '증명' / '등록'
+ SESSIONS = {}
+ LOCK = threading.Lock()
+-VERSION = '루미 × 무이 통합 OS 4.0'
++VERSION = '루미 × 무이 통합 OS 4.0.1'
+ APP_MODE = bool(os.environ.get('MUI_APP'))   # 실행 파일(.exe)로 켠 경우
+ LAST_PING = [time.time()]
+ STATE_FILE = WORK / 'server.json'
+diff -ruN -x __pycache__ -x '*.md' base40/app/web/index.html dev/app/web/index.html
+--- base40/app/web/index.html	2026-12-15 17:22:09.401858622 +0000
++++ dev/app/web/index.html	2026-12-15 17:22:37.074323013 +0000
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="color-scheme" content="dark light">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+-<title>에코에너지원 전용 ERP + AI 업무관리 시스템 · 루미 × 무이 통합 OS 4.0</title>
++<title>에코에너지원 전용 ERP + AI 업무관리 시스템 · 루미 × 무이 통합 OS 4.0.1</title>
+ <link rel="icon" href="data:,">
+ <link rel="stylesheet" href="/web/app.css">
+ <link rel="stylesheet" href="/web/desk.css">
+@@ -42,7 +42,7 @@
+ <aside>
+   <div class="brand">
+     <div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c3-5 6-8 11-10"/></svg></div>
+-    <div title="에코에너지원 전용 ERP + AI 업무관리 시스템"><b>에코에너지원</b><span id="ver">루미 × 무이 통합 OS 4.0</span></div>
++    <div title="에코에너지원 전용 ERP + AI 업무관리 시스템"><b>에코에너지원</b><span id="ver">루미 × 무이 통합 OS 4.0.1</span></div>
+   </div>
+   <button type="button" id="menuButton" aria-controls="nav" aria-expanded="false"><span data-icon="menu"></span>메뉴</button>
+   <nav id="nav" aria-label="업무 메뉴"></nav>

@@ -1,0 +1,95 @@
+/* 계약·기성·수금 원장. 공통 팔레트와 글자 배율을 따른다. */
+#contract{container-type:inline-size;min-width:0;font-variant-numeric:tabular-nums}
+#contract .headbar .sp{margin-inline-start:0}
+#contract .ct-book .cardhead{justify-content:space-between}
+#contract .cardhead h2{margin:0;color:var(--ink);overflow-wrap:anywhere}
+#ctN{font-weight:500;color:var(--mut);font-size:.9rem}
+#ctMode{margin:0}
+#contract .ct-filter{
+  display:grid;grid-template-columns:minmax(12rem,2fr) 1fr 1fr minmax(9.5rem,1fr) auto;
+  align-items:end;gap:.8rem;margin:1rem 0 1.35rem
+}
+#contract .ct-filter :is(select,input,button){min-height:2.75rem;width:100%}
+#contract .ct-filter button{justify-content:center}
+#contract .ct-metrics,#ctDetail .numrow{display:grid;gap:.6rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+#contract .ct-metrics .tile{background:var(--surface2);border:none;box-shadow:none}
+#contract .ct-metrics .tile .v,#ctDetail .numrow .v{font-size:1.22rem;overflow-wrap:anywhere}
+#contract :is(.ct-metrics,.numrow) .s{font-size:.86rem;overflow-wrap:anywhere}
+#contract .ct-section{margin-top:1.65rem}
+#contract .ct-section h3,#ctDetail h3.sub{font-size:1.05rem;color:var(--ink);margin:0 0 .75rem}
+#contract .ct-plot{display:grid;max-height:19rem;overflow:auto;scrollbar-width:thin}
+#contract .ct-pair{
+  display:grid;align-items:center;text-align:left;column-gap:1.2rem;row-gap:.1rem;
+  grid-template-columns:minmax(9rem,24%) minmax(0,1fr);background:transparent;color:var(--ink);
+  font-size:.94rem;width:100%;min-width:0;padding:.65rem .8rem;
+  border:none;border-top:1px solid var(--line2);border-radius:0
+}
+#contract .ct-pair:first-child{border-top-color:var(--line)}
+#contract .ct-pair:is(:hover,:focus-visible){background:var(--hover)}
+#contract .ct-pair:focus-visible,#contract .ct-grid .ct-code:focus-visible{outline-offset:-2px}
+#contract .ct-pair.on{background:var(--brand-soft);box-shadow:inset 3px 0 var(--accent)}
+#contract .ct-label{grid-row:span 2;overflow-wrap:anywhere}
+#contract .ct-series{display:grid;grid-template-columns:2.2rem minmax(0,1fr) minmax(10rem,27%);gap:.6rem;align-items:center}
+#contract .ct-series>span:first-child{font-size:.87rem;color:var(--mut)}
+#contract .ct-track{height:.55rem;display:block;background:var(--c-track);border-radius:0 4px 4px 0;overflow:hidden}
+#contract .ct-track i{display:block;height:100%;background:var(--c1);border-radius:inherit}
+#contract .ct-series:last-child .ct-track i{background:var(--c2)}
+#contract .ct-series b{text-align:right;font-weight:550;overflow-wrap:anywhere}
+#contract .ct-grid td{padding-block:.68rem}
+#contract .ct-grid td:first-child{min-width:9rem;max-width:20rem;overflow-wrap:anywhere}
+#contract :is(.ct-grid,.ct-pair) small{display:block;font-size:.87rem;color:var(--mut);margin-top:.15rem}
+#contract .ct-grid td:nth-child(2){min-width:9rem;max-width:18rem;overflow-wrap:anywhere}
+#contract .ct-grid td:nth-child(2) small{white-space:nowrap}
+#contract .ct-grid .ct-code{padding:0;background:none;color:var(--accent);text-align:left;font-weight:700;border:none;overflow-wrap:anywhere}
+#contract .ct-grid .ct-code:hover{text-decoration:underline}
+#contract .ct-over{color:var(--amber);font-weight:600}
+#contract .ct-due{color:var(--warn)}
+#ctDetailCard{scroll-margin-block-start:6rem}
+#ctDetail .kvw{border-block:1px solid var(--line2);padding:1rem .25rem;margin-block:1rem}
+#ctDetail .kvw dd{overflow-wrap:anywhere}
+#ctDetail .numrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,14.5rem),1fr))}
+#ctDetail h3.sub{margin-top:1.6rem}
+#ctDetail details{margin-top:.4rem}
+#ctDetail details summary{cursor:pointer;color:var(--accent)}
+#ctDetail details div{white-space:normal;max-width:25rem;overflow-wrap:anywhere}
+#ctDetail .scroll table{min-width:max-content}
+@container (min-width: 90rem) {
+  #contract .ct-metrics{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@container (max-width: 57rem) {
+  #contract .ct-filter{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #contract .ct-filter label:first-child{grid-column:1/3}
+  #contract #ctReset{grid-column:3;grid-row:1}
+  #contract .ct-filter select{padding-inline:.5rem}
+  #ctDetail .kvw.cols{grid-template-columns:7rem minmax(0,1fr)}
+}
+@container (max-width: 45rem) {
+  #contract .ct-metrics,#ctDetail .numrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #contract .ct-pair{grid-template-columns:minmax(0,1fr);row-gap:.3rem;padding-inline:.35rem}
+  #contract .ct-label{display:flex;gap:.55rem;flex-wrap:wrap;grid-row:auto;align-items:baseline}
+  #contract .ct-series{grid-template-columns:2.2rem minmax(0,1fr) minmax(8rem,40%);gap:.45rem}
+  #contract .ct-grid :is(th,td):first-child{position:sticky;left:0;z-index:1;max-width:10rem;min-width:8rem;box-shadow:1px 0 var(--line)}
+  #contract .ct-grid th{z-index:2}
+  #contract .ct-grid th:first-child{z-index:3}
+  #contract .ct-grid tr:not(.on):not(:hover) td:first-child{background:var(--surface)}
+}
+@container (max-width: 34rem) {
+  #contract .ct-filter{grid-template-columns:1fr 1fr}
+  #contract .ct-filter label:first-child{grid-column:1/-1}
+  #contract #ctReset{grid-column:auto;grid-row:auto}
+  #contract .ct-metrics .tile,#ctDetail .numrow .tile{padding:.7rem}
+  #contract .ct-metrics .tile .v,#ctDetail .numrow .v{font-size:1.02rem}
+  #contract .ct-grid :is(th,td):first-child{min-width:7rem;max-width:8rem}
+  #ctDetail .kvw.cols{grid-template-columns:5.5rem minmax(0,1fr)}
+  #contract .headbar .sp .btn,#ctDetail .cardhead .sp .btn{padding-inline:.65rem}
+}
+@container (max-width: 26rem) {
+  #contract .ct-metrics,#ctDetail .numrow{grid-template-columns:minmax(0,1fr)}
+  #contract .ct-metrics .tile{display:grid;grid-template-columns:auto 1fr;gap:.1rem .6rem;align-items:center}
+  #contract .ct-metrics .tile .v{text-align:right;margin:0}
+  #contract .ct-metrics .tile .s{grid-column:1/-1;margin:0}
+}
+@media print {
+  #contract .ct-plot, #contract .scroll{max-height:none;overflow:visible}
+  #contract .ct-track{print-color-adjust:exact}
+}

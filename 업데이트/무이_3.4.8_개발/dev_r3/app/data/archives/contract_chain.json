@@ -1,0 +1,2221 @@
+[
+ {
+  "id": "SP01",
+  "company": "알디엠산업개발",
+  "title": "한국남동발전 · SP01 목재펠릿",
+  "code": "R062600009",
+  "date": "2026-01-13",
+  "status": "납품완료",
+  "scope": "active",
+  "docs": [
+   {
+    "id": "b314064ba0d37249a7",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발)계약서.pdf",
+    "stage": "당초",
+    "period": "2026-01-13",
+    "path": "3.에코에너지원 보고/남동발전 계약서 및 인보이스/KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발)계약서.pdf",
+    "hash": "6adca9cac83903821b0c722b5bd6549231e967c992b6db0664508cdd2e657270",
+    "size": 191573,
+    "note": "R062600009"
+   },
+   {
+    "id": "2d43788595142a59c7",
+    "name": "납품계약서(알디엠산업개발).pdf",
+    "stage": "공급계약",
+    "period": "",
+    "path": "6.알디엠산업개발/에코에너지원 계약/납품계약서(알디엠산업개발).pdf",
+    "hash": "3c00c7076ceeef7353538c2ec5f5b856b6634bd3f095b5d0e876ee7ee234f35b",
+    "size": 702051,
+    "note": "에코에너지원과의 계약 자료"
+   },
+   {
+    "id": "22a7027bcd9a96db5c",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발)산출내역서.pdf",
+    "stage": "당초",
+    "period": "",
+    "path": "6.알디엠산업개발/제출용/KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발)산출내역서.pdf",
+    "hash": "57cda637774aff719ea584491b2254c01309cc75586da4d0db0a217b17ec7ac2",
+    "size": 311061,
+    "note": "산출내역"
+   },
+   {
+    "id": "da79f89d3e32f59760",
+    "name": "1.KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 인보이스.pdf",
+    "stage": "기성",
+    "period": "2026-03",
+    "path": "6.알디엠산업개발/제출용/대금청구/3월 청구/1.KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 인보이스.pdf",
+    "hash": "b073bcd41dd033c18fa2459c42336c51c0ff3e0a4a0c0f5091e4b8ae2409abfa",
+    "size": 724230,
+    "note": ""
+   },
+   {
+    "id": "cc9f7e86e85d1bd19e",
+    "name": "1.KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 인보이스.xlsx",
+    "stage": "기성",
+    "period": "2026-03",
+    "path": "6.알디엠산업개발/제출용/대금청구/3월 청구/1.KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 인보이스.xlsx",
+    "hash": "1c23eb726b12146e57459e84e6617e609d70ea844757aa82a935575a9de42ff1",
+    "size": 21795,
+    "note": "KOEN 3월 D17·G17 / 인보이스 6,427t · 2,398,035,813원"
+   },
+   {
+    "id": "bdceaee028933d501a",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 3월 대금청구 추가제출서류2.pdf",
+    "stage": "기성",
+    "period": "2026-03",
+    "path": "6.알디엠산업개발/제출용/대금청구/3월 청구/KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 3월 대금청구 추가제출서류2.pdf",
+    "hash": "fa2270a3ecf0ca3554830ead3202175c1bd3d029d36d73ad339e6f219c94c82e",
+    "size": 2315393,
+    "note": ""
+   },
+   {
+    "id": "5848494df3d508ce37",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 3월 대금청구.pdf",
+    "stage": "기성",
+    "period": "2026-03",
+    "path": "6.알디엠산업개발/제출용/대금청구/3월 청구/KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 3월 대금청구.pdf",
+    "hash": "a522f44439ac84ca8ae82dcff6dacc35a1c1f53f2f80aefd1fc7693c020868a0",
+    "size": 16241382,
+    "note": "2쪽 수량확인증 6,426.56t"
+   },
+   {
+    "id": "00886d17ee2f7bead2",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 사후검사 결과 및 청구금액.docx",
+    "stage": "품질",
+    "period": "2026-03",
+    "path": "6.알디엠산업개발/제출용/대금청구/3월 청구/KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 사후검사 결과 및 청구금액.docx",
+    "hash": "7fe8c0b532f26716d8fc670e52bb6384fba54753981f831a1465adef40cca8f1",
+    "size": 38630,
+    "note": ""
+   },
+   {
+    "id": "ea54c075ccdc7e557c",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 사후검사 결과 및 청구금액.pdf",
+    "stage": "품질",
+    "period": "2026-03",
+    "path": "6.알디엠산업개발/제출용/대금청구/3월 청구/KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 사후검사 결과 및 청구금액.pdf",
+    "hash": "ddb305177c0b95a09618a80199ebf4c5048f9189b0afbf5610b5a6e3ba2db44a",
+    "size": 99946,
+    "note": ""
+   },
+   {
+    "id": "c0604e20d450a8d06f",
+    "name": "1.KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 인보이스.pdf",
+    "stage": "기성",
+    "period": "2026-04",
+    "path": "6.알디엠산업개발/제출용/대금청구/4월 청구/1.KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 인보이스.pdf",
+    "hash": "4697906e24c577f32efce0c2861cd7bd4dda66ab29178dc90eac801dd198f91c",
+    "size": 391781,
+    "note": ""
+   },
+   {
+    "id": "2d35455f408e71b46e",
+    "name": "1.KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 인보이스.xlsx",
+    "stage": "기성",
+    "period": "2026-04",
+    "path": "6.알디엠산업개발/제출용/대금청구/4월 청구/1.KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 인보이스.xlsx",
+    "hash": "cd24d4a5d98fab566710dc66350fddf58c215a51fff9e0044982fa94b1b5eacb",
+    "size": 22063,
+    "note": "KOEN 4월 D17·G17 / 인보이스 7,331t · 2,743,157,566원"
+   },
+   {
+    "id": "446ded5d08e93d0073",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 4월 대금청구.pdf",
+    "stage": "기성",
+    "period": "2026-04",
+    "path": "6.알디엠산업개발/제출용/대금청구/4월 청구/KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 4월 대금청구.pdf",
+    "hash": "170b09823910cbe51e448e9bfc0fbfee2e81eab1eba871fc07f3c6a52816d984",
+    "size": 12611146,
+    "note": ""
+   },
+   {
+    "id": "8e59076de218a4cd07",
+    "name": "알디엠산업개발_2026년4월_SP01_품질정산 사후검사.docx",
+    "stage": "품질",
+    "period": "2026-04",
+    "path": "6.알디엠산업개발/제출용/대금청구/4월 청구/알디엠산업개발_2026년4월_SP01_품질정산 사후검사.docx",
+    "hash": "7ad7135cb81f8d4e5af4c56a65e85ff004ff20b18729c7f8283d9e7cb74280d0",
+    "size": 37176,
+    "note": ""
+   },
+   {
+    "id": "0aba062a65d8ebbcfd",
+    "name": "알디엠산업개발_2026년4월_SP01_품질정산 사후검사.pdf",
+    "stage": "품질",
+    "period": "2026-04",
+    "path": "6.알디엠산업개발/제출용/대금청구/4월 청구/알디엠산업개발_2026년4월_SP01_품질정산 사후검사.pdf",
+    "hash": "619422bc4c2a82ac602e84961c1e120c2a473b3da2c18372002f305c917d9e2f",
+    "size": 121188,
+    "note": ""
+   },
+   {
+    "id": "832eab8a07ed94fecf",
+    "name": "영동 목재펠릿 DDP 2026년 4월 대금청구서류(SP01-2 알디엠산업개발).pdf",
+    "stage": "기성",
+    "period": "2026-04",
+    "path": "6.알디엠산업개발/제출용/대금청구/4월 청구/영동 목재펠릿 DDP 2026년 4월 대금청구서류(SP01-2 알디엠산업개발).pdf",
+    "hash": "3faf3b11b0d36d733cf51807d5ebe9ac7c685c8aa09ec07c3967073695837ac8",
+    "size": 13945871,
+    "note": "2쪽 수량확인증 7,330.95t"
+   },
+   {
+    "id": "08b0d6387b6404f4fe",
+    "name": "1.KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 인보이스.xlsx",
+    "stage": "기성",
+    "period": "2026-05",
+    "path": "6.알디엠산업개발/제출용/대금청구/5월 청구/1.KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 인보이스.xlsx",
+    "hash": "fb7c11262831cc982bfae9424eaa391029920cda9be7038373bc515e1d663b55",
+    "size": 21855,
+    "note": "KOEN 5월 D17·G17 / 인보이스 1,337t · 499,298,639원"
+   },
+   {
+    "id": "5782ed7ab03223356b",
+    "name": "26-SP01-2(알디엠_5월).xls",
+    "stage": "계량",
+    "period": "2026-05",
+    "path": "6.알디엠산업개발/제출용/대금청구/5월 청구/26-SP01-2(알디엠_5월).xls",
+    "hash": "1baa90833996403bb3a765465df2bd144136bd5c2b83c207caafd6aab27821f0",
+    "size": 48128,
+    "note": ""
+   },
+   {
+    "id": "57841a7ab7c145a877",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 인보이스 5월.pdf",
+    "stage": "기성",
+    "period": "2026-05",
+    "path": "6.알디엠산업개발/제출용/대금청구/5월 청구/KOEN.YD-WOOD PELLET-2026-SP01-(알디엠산업개발) 인보이스 5월.pdf",
+    "hash": "f72f25efcd0fd20976833453f22446d9db3dd1d114ae8b4e6405e1c1a742a252",
+    "size": 383974,
+    "note": ""
+   },
+   {
+    "id": "0386650006e6e09e85",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP01-2.xlsx",
+    "stage": "기성",
+    "period": "2026-05",
+    "path": "6.알디엠산업개발/제출용/대금청구/5월 청구/대금계산표 KOEN.YD-WOOD PELLET-2026-SP01-2.xlsx",
+    "hash": "975784c6ff721502186d19c4902a93947c51f482dae620e601b982523810ed52",
+    "size": 17218,
+    "note": ""
+   },
+   {
+    "id": "503d1cfbc22c138658",
+    "name": "영동 목재펠릿 DDP 2026년 5월 대금청구서류(SP01-2 알디엠산업개발) 추가제출서류.pdf",
+    "stage": "기성",
+    "period": "2026-05",
+    "path": "6.알디엠산업개발/제출용/대금청구/5월 청구/영동 목재펠릿 DDP 2026년 5월 대금청구서류(SP01-2 알디엠산업개발) 추가제출서류.pdf",
+    "hash": "aefdf06a4c1c83b24150136c63fcf058e57c60ca4962b53fcd7a02d01cf84da3",
+    "size": 2791307,
+    "note": ""
+   },
+   {
+    "id": "064972b619552a461a",
+    "name": "영동 목재펠릿 DDP 2026년 5월 대금청구서류(SP01-2 알디엠산업개발).pdf",
+    "stage": "기성",
+    "period": "2026-05",
+    "path": "6.알디엠산업개발/제출용/대금청구/5월 청구/영동 목재펠릿 DDP 2026년 5월 대금청구서류(SP01-2 알디엠산업개발).pdf",
+    "hash": "69441d4963cab6b465d3dcd69a78439867eac50fa2807d8dbce9a79e7d0cbb74",
+    "size": 14433014,
+    "note": "2쪽 수량확인증 1,336.95t · 마지막 납품 5월 4일 879.64t"
+   },
+   {
+    "id": "1b65cf269cee657540",
+    "name": "doc24832120260612112154.pdf",
+    "stage": "기성",
+    "period": "2026-05",
+    "path": "6.알디엠산업개발/제출용/대금청구/5월 청구/doc24832120260612112154.pdf",
+    "hash": "4f859e9608c18586c5d97ca67259dd9e797cecb6d6540b6c31d8ce11f12806e1",
+    "size": 1185120,
+    "note": "1쪽 5월분 세금계산서"
+   },
+   {
+    "id": "f34252349a490ffe3d",
+    "name": "붙임8. 지체상금 청구서(26-SP01-2 알디엠산업개발) 26년 2~5월.pdf",
+    "stage": "정산자료",
+    "period": "2026-05",
+    "path": "6.알디엠산업개발/붙임8. 지체상금 청구서(26-SP01-2 알디엠산업개발) 26년 2~5월.pdf",
+    "hash": "3c33e27555a90923746767ee1a325da0ec26651184fc647bdfbec92b744d564c",
+    "size": 2213562,
+    "note": "2~5월 지체상금 청구"
+   },
+   {
+    "id": "c8ef28ed23b607c2a6",
+    "name": "알디엠산업개발_목재펠릿_기성청구_현황보고서.pdf",
+    "stage": "정산자료",
+    "period": "",
+    "path": "6.알디엠산업개발/알디엠산업개발_목재펠릿_기성청구_현황보고서.pdf",
+    "hash": "69d2bad24fa6f423058596b678289f452260403901eee7050d338f0bbc7f63a2",
+    "size": 72045,
+    "note": "기성 청구 보고서"
+   }
+  ],
+  "tons": 15000,
+  "progress": 15095,
+  "amount": 5490000000,
+  "delivery": "02.01~03.31",
+  "supplier": "알디엠산업개발",
+  "proof": "11.17 누계",
+  "basis": "발주서 금액",
+  "note": "1월 13일 표준계약서, 2월 납품 개시 조건. 3~5월 수량확인증 합계 15,094.46t, 월별 인보이스 15,095t. 5월 4일 마지막 납품. 준공정산합의서 별도 확인 필요.",
+  "unit": 365999.7,
+  "invoices": {
+   "2026-03": [
+    6427,
+    2398035813
+   ],
+   "2026-04": [
+    7331,
+    2743157566
+   ],
+   "2026-05": [
+    1337,
+    499298639
+   ]
+  },
+  "weights": {
+   "2026-03": 6426.56,
+   "2026-04": 7330.95,
+   "2026-05": 1336.95
+  }
+ },
+ {
+  "id": "SP08",
+  "company": "이맥스시스템",
+  "title": "한국남동발전 · SP08-1 목재펠릿",
+  "code": "R062600117",
+  "date": "2026-03-10",
+  "status": "납품완료",
+  "scope": "active",
+  "docs": [
+   {
+    "id": "73c71c379693b161de",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템)계약체결서.pdf",
+    "stage": "당초",
+    "period": "2026-03-10",
+    "path": "3.에코에너지원 보고/남동발전 계약서 및 인보이스/KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템)계약체결서.pdf",
+    "hash": "1d471806713316dcc6b7b1f68bf8d1d69d6d7d942e4a9a68b13550b7fd2b1347",
+    "size": 150578,
+    "note": "R062600117"
+   },
+   {
+    "id": "cf638975cd9b7121dc",
+    "name": "(변경)이맥스시스템 목재펠릿 2026-SP08-1 납품계약서.docx",
+    "stage": "공급계약",
+    "period": "",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/에코에너지원 계약서/(변경)이맥스시스템 목재펠릿 2026-SP08-1 납품계약서.docx",
+    "hash": "dbc4c745e3a83fa48c28fe1218ceb36c3d2ce7f3ee7b87ba47291ad1972ac07e",
+    "size": 37694,
+    "note": "에코에너지원과의 계약 자료"
+   },
+   {
+    "id": "77863779749bd686c8",
+    "name": "이맥스시스템 목재펠릿 납품계약서.pdf",
+    "stage": "공급계약",
+    "period": "",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/에코에너지원 계약서/이맥스시스템 목재펠릿 납품계약서.pdf",
+    "hash": "050a545c84ce2c1e5da5c0e838ccb720f3d15bd8f20726ee7ca6d59f313e831a",
+    "size": 332996,
+    "note": ""
+   },
+   {
+    "id": "c15ad28a7bf9e31c1b",
+    "name": "이맥스시스템 목재펠릿 납품계약서(포레스트).pdf",
+    "stage": "공급계약",
+    "period": "",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/에코에너지원 계약서/포레스트계약서/이맥스시스템 목재펠릿 납품계약서(포레스트).pdf",
+    "hash": "0d393d82f8dd30f891221ebe0952eadd693b4c81ee0f015ea1a56ac7806fb35c",
+    "size": 99077,
+    "note": ""
+   },
+   {
+    "id": "b1e7047e49c1c8b700",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템) 대금청구서류.pdf",
+    "stage": "기성",
+    "period": "2026-04",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/4월 대금청구/KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템) 대금청구서류.pdf",
+    "hash": "893a95f8c2e878eac7ad02d30b910998b7bcc5c4dce645eee3cbe4482c11322a",
+    "size": 2361913,
+    "note": ""
+   },
+   {
+    "id": "e39d370b22c0b92c79",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템) 인보이스 4월.pdf",
+    "stage": "기성",
+    "period": "2026-04",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/4월 대금청구/KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템) 인보이스 4월.pdf",
+    "hash": "3bd7aa0fd2bfd8a5882e34ff27fa79813dd9f3f7ffc2674a95f040cf4aabfb57",
+    "size": 85666,
+    "note": ""
+   },
+   {
+    "id": "6a8b8fc8ffd85c92e4",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템) 인보이스 4월.xlsx",
+    "stage": "기성",
+    "period": "2026-04",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/4월 대금청구/KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템) 인보이스 4월.xlsx",
+    "hash": "979f9aa20f1b4dd880d808c38bb2ebc683b52739b7b72aa30b8e7e7c3db34f0c",
+    "size": 22631,
+    "note": "KOEN 4월 D17·G17 / 인보이스 646t · 251,159,632원"
+   },
+   {
+    "id": "108a094dc7b0c7fd7a",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP08-1.xlsx",
+    "stage": "기성",
+    "period": "2026-04",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/4월 대금청구/대금계산표 KOEN.YD-WOOD PELLET-2026-SP08-1.xlsx",
+    "hash": "03a8a45484ca227829f3df3d0002cf52a49a7830a7e32d0b9e894778cb89c820",
+    "size": 5573,
+    "note": ""
+   },
+   {
+    "id": "173eaa02d40016b911",
+    "name": "영동 목재펠릿 DDP 2026년 4월 대금청구서류(SP08-1이맥스시스템).pdf",
+    "stage": "기성",
+    "period": "2026-04",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/4월 대금청구/영동 목재펠릿 DDP 2026년 4월 대금청구서류(SP08-1이맥스시스템).pdf",
+    "hash": "199b4f3cf6849397c8e35129af8e92e12666461e47d09ac65a8494407c35629a",
+    "size": 9920590,
+    "note": ""
+   },
+   {
+    "id": "409a801a8958d17fc5",
+    "name": "이맥스시스템_2026년4월_SP08_품질정산.docx",
+    "stage": "품질",
+    "period": "2026-04",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/4월 대금청구/이맥스시스템_2026년4월_SP08_품질정산.docx",
+    "hash": "27abf1c05b0f7c66a6cfa593a8e63e2179232e9743be7e833f522d4a9c0a1fdb",
+    "size": 39395,
+    "note": ""
+   },
+   {
+    "id": "de3cbdd1ab41c5ff79",
+    "name": "이맥스시스템_2026년4월_SP08_품질정산.pdf",
+    "stage": "품질",
+    "period": "2026-04",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/4월 대금청구/이맥스시스템_2026년4월_SP08_품질정산.pdf",
+    "hash": "21d0b0f799755cb88f83bd731ed9a8a385c315d3a5925a9fd00eb810218dbb7b",
+    "size": 122475,
+    "note": ""
+   },
+   {
+    "id": "f6e0773d89b3fcbb4d",
+    "name": "26-SP08-1(이맥스_5월).xls",
+    "stage": "계량",
+    "period": "2026-05",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/5월 대금청구/26-SP08-1(이맥스_5월).xls",
+    "hash": "f9ca179bc7d0cf7a9481e0e137bbecce7212b08f88ed51a0858cbb87bf3ebbea",
+    "size": 38400,
+    "note": ""
+   },
+   {
+    "id": "7870dd372d5d4eec57",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템) 인보이스 5월.pdf",
+    "stage": "기성",
+    "period": "2026-05",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/5월 대금청구/KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템) 인보이스 5월.pdf",
+    "hash": "64980c88bdc167a19250414456b3645b470eff6501309c0779c58605c88bb5f8",
+    "size": 294518,
+    "note": ""
+   },
+   {
+    "id": "d6d4cc804cbd16da98",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템) 인보이스 5월.xlsx",
+    "stage": "기성",
+    "period": "2026-05",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/5월 대금청구/KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템) 인보이스 5월.xlsx",
+    "hash": "bbb1551c11f4df72d5d7e35433e83383770a0e9662f0848638963221d6bf57a3",
+    "size": 22458,
+    "note": "KOEN 4월 D17·G17 / 인보이스 10,253t · 3,954,520,582원"
+   },
+   {
+    "id": "f73a7db060edfb2659",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP08-1.xlsx",
+    "stage": "기성",
+    "period": "2026-05",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/5월 대금청구/대금계산표 KOEN.YD-WOOD PELLET-2026-SP08-1.xlsx",
+    "hash": "2acd213ad055507683a23dce7246769a190af889328fcb165f3fe3671bae6f5e",
+    "size": 18580,
+    "note": ""
+   },
+   {
+    "id": "2eeb61bba90f2c87a6",
+    "name": "영동 목재펠릿 DDP 2026년 5월 대금청구서류(SP08-1 이맥스시스템).pdf",
+    "stage": "기성",
+    "period": "2026-05",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/5월 대금청구/영동 목재펠릿 DDP 2026년 5월 대금청구서류(SP08-1 이맥스시스템).pdf",
+    "hash": "61620d691cc8fc31557e362b005cfd88c90e142af895b937cca5d5752d76b5a4",
+    "size": 4605962,
+    "note": ""
+   },
+   {
+    "id": "753be1e447aad5f08b",
+    "name": "26-SP08-1(이맥스_6월).xls",
+    "stage": "계량",
+    "period": "2026-06",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/6월 대금청구/26-SP08-1(이맥스_6월).xls",
+    "hash": "1bfc42b7e6f14e3ed23581d88d0aeaeb85271e138cd32e4da55cf19ded5c1fbb",
+    "size": 47104,
+    "note": ""
+   },
+   {
+    "id": "10a38620807f92946e",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템) 인보이스 6월.xlsx",
+    "stage": "기성",
+    "period": "2026-06",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/6월 대금청구/KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템) 인보이스 6월.xlsx",
+    "hash": "8be0d1245412f9f60d984dde58132852f764041b944d1174f6385a5549c78986",
+    "size": 22851,
+    "note": "KOEN 6월 D17·G17 / 인보이스 9,585t · 3,625,555,005원"
+   },
+   {
+    "id": "7e1dd2adfd5c30e2c9",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP08-1.xlsx",
+    "stage": "기성",
+    "period": "2026-06",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/6월 대금청구/KR140 0019619-6_Wood Pellet_이맥스시스템_26-SP08_한국남동발전/대금계산표 KOEN.YD-WOOD PELLET-2026-SP08-1.xlsx",
+    "hash": "9e79963cd11b9351217c93de9d1efe6bf15893c5efe2da4bd97304684ff7779c",
+    "size": 12194,
+    "note": ""
+   },
+   {
+    "id": "3ff663d7922d366a83",
+    "name": "영동 목재펠릿 DDP 2026년 6월 대금청구서류(SP08-1 이맥스시스템).pdf",
+    "stage": "기성",
+    "period": "2026-06",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/대금청구/6월 대금청구/영동 목재펠릿 DDP 2026년 6월 대금청구서류(SP08-1 이맥스시스템).pdf",
+    "hash": "f03e05bacb311dc94bdea67ef8c18c9dee0a92e3bce89b8ba75103d5a2a79abc",
+    "size": 4203651,
+    "note": ""
+   },
+   {
+    "id": "ad9feb0b5137d6136b",
+    "name": "준공정산합의서(SP08).hwp",
+    "stage": "준공정산",
+    "period": "2026-08-13",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/준공정산합의서(SP08).hwp",
+    "hash": "aae4f954a41c8cb8cb8801b395bc87168dd964ce1f6fd42b0e01ea767d8ef3fc",
+    "size": 179200,
+    "note": "에코에너지원·이맥스시스템 양사 정산액 7,591,962,000원 → 7,622,706,254원 (부가세 포함)"
+   },
+   {
+    "id": "cc3b5f3c38570fda9c",
+    "name": "준공정산합의서(SP08).pdf",
+    "stage": "준공정산",
+    "period": "2026-08-13",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP08(이맥스시스템))/준공정산합의서(SP08).pdf",
+    "hash": "1d262a5b65ccebda09f710018e0a98c2b3c15e0b2cef0672393fc99e0b4e0bc3",
+    "size": 113265,
+    "note": "에코에너지원·이맥스시스템 양사 정산액 7,591,962,000원 → 7,622,706,254원 (부가세 포함)"
+   },
+   {
+    "id": "0953535ca4f1d0d0c2",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템) 인보이스 6월.pdf",
+    "stage": "기성",
+    "period": "2026-06",
+    "path": "3.에코에너지원 보고/남동발전 계약서 및 인보이스/남동발전 계약현황/KOEN.YD-WOOD PELLET-2026-SP08-1(이맥스시스템) 인보이스 6월.pdf",
+    "hash": "8ec9221682aef0c744dbc72a0b06532a1b4d30040e56cba942e4119eb1b1f0b6",
+    "size": 295172,
+    "note": ""
+   }
+  ],
+  "tons": 21000,
+  "progress": 20484,
+  "amount": 7746900000,
+  "delivery": "04.01~06.30",
+  "supplier": "이맥스시스템",
+  "proof": "11.17 누계",
+  "basis": "발주서 금액",
+  "note": "수주표는 납품완료. 기성표 20,483.88t과 인보이스 20,484t의 정밀도가 다름.",
+  "unit": 368900,
+  "invoices": {
+   "2026-04": [
+    646,
+    251159632
+   ],
+   "2026-05": [
+    10253,
+    3954520582
+   ],
+   "2026-06": [
+    9585,
+    3625555005
+   ]
+  }
+ },
+ {
+  "id": "SP12",
+  "company": "이맥스시스템",
+  "title": "한국남동발전 · SP12-2 목재펠릿",
+  "code": "R062600213",
+  "date": "2026-04-14",
+  "status": "납품완료",
+  "scope": "active",
+  "docs": [
+   {
+    "id": "0d9cbbd8dddb2ae540",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP12-2(이맥스시스템)_물품구매표준계약서.pdf",
+    "stage": "당초",
+    "period": "2026-04-14",
+    "path": "3.에코에너지원 보고/남동발전 계약서 및 인보이스/KOEN.YD-WOOD PELLET-2026-SP12-2(이맥스시스템)_물품구매표준계약서.pdf",
+    "hash": "ce7523aef0cd62372bb59c08c1b146f985590089516ff6d5c2e271d5fab6a1b4",
+    "size": 201832,
+    "note": "R062600213"
+   },
+   {
+    "id": "220f065f79ea7ab78d",
+    "name": "(변경)이맥스시스템 목재펠릿 2026-SP12-2 납품계약서.docx",
+    "stage": "공급계약",
+    "period": "",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP12(이맥스시스템))/에코에너지원 계약서/(변경)이맥스시스템 목재펠릿 2026-SP12-2 납품계약서.docx",
+    "hash": "51d524910ca46a0ce1fad2609734b2f006a6d0149535887334a2bddf7e9dd2a6",
+    "size": 37577,
+    "note": "에코에너지원과의 계약 자료"
+   },
+   {
+    "id": "f2f5d96b3074359633",
+    "name": "이맥스시스템 목재펠릿 2026-SP12-2 납품계약서.pdf",
+    "stage": "공급계약",
+    "period": "",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP12(이맥스시스템))/에코에너지원 계약서/이맥스시스템 목재펠릿 2026-SP12-2 납품계약서.pdf",
+    "hash": "bdb25c8f1b902dc81bea066f583afd9e866ed30e7ae90cfffd718f1b41f8756d",
+    "size": 103922,
+    "note": ""
+   },
+   {
+    "id": "0e0e0aecb77ffff28c",
+    "name": "이맥스시스템 목재펠릿 납품계약서(포레스트).pdf",
+    "stage": "공급계약",
+    "period": "",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP12(이맥스시스템))/에코에너지원 계약서/포레스트계약서/이맥스시스템 목재펠릿 납품계약서(포레스트).pdf",
+    "hash": "0d393d82f8dd30f891221ebe0952eadd693b4c81ee0f015ea1a56ac7806fb35c",
+    "size": 99077,
+    "note": ""
+   },
+   {
+    "id": "9f08353ad538eba07c",
+    "name": "26-SP12-2(이맥스_5월).xls",
+    "stage": "계량",
+    "period": "2026-05",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP12(이맥스시스템))/대금청구/5월청구/26-SP12-2(이맥스_5월).xls",
+    "hash": "0d0546573b46be1fb5d3d0788abefde4af27e61a775384c0a52bc980ae7411ea",
+    "size": 43008,
+    "note": ""
+   },
+   {
+    "id": "f172219425a6d57788",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP12-2(이맥스시스템) 인보이스 5월.pdf",
+    "stage": "기성",
+    "period": "2026-05",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP12(이맥스시스템))/대금청구/5월청구/KOEN.YD-WOOD PELLET-2026-SP12-2(이맥스시스템) 인보이스 5월.pdf",
+    "hash": "9d3b8209c8b3f419f9048f191d14a3c8738693c698d0417c0f0146da387b1c86",
+    "size": 295155,
+    "note": ""
+   },
+   {
+    "id": "b7c790c05855d64f5c",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP12-2(이맥스시스템) 인보이스 5월.xlsx",
+    "stage": "기성",
+    "period": "2026-05",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP12(이맥스시스템))/대금청구/5월청구/KOEN.YD-WOOD PELLET-2026-SP12-2(이맥스시스템) 인보이스 5월.xlsx",
+    "hash": "eb3ef6da1072d97d8fce2566f1f21ab0ca8e07aad2be851d678241939876fd3e",
+    "size": 22708,
+    "note": "KOEN 4월 D17·G17 / 인보이스 1,908t · 739,590,408원"
+   },
+   {
+    "id": "6da79652ca5fb7513e",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP12-2.xlsx",
+    "stage": "기성",
+    "period": "2026-05",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP12(이맥스시스템))/대금청구/5월청구/대금계산표 KOEN.YD-WOOD PELLET-2026-SP12-2.xlsx",
+    "hash": "5e830409700d3d54aeaa85c3b651be667e29422425c64fe26aaf772efb8880af",
+    "size": 18478,
+    "note": ""
+   },
+   {
+    "id": "ecfffb27c3644e2728",
+    "name": "영동 목재펠릿 DDP 2026년 5월 대금청구서류(SP12-2 이맥스시스템).pdf",
+    "stage": "기성",
+    "period": "2026-05",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP12(이맥스시스템))/대금청구/5월청구/영동 목재펠릿 DDP 2026년 5월 대금청구서류(SP12-2 이맥스시스템).pdf",
+    "hash": "8f3c76eb9e7f81b6e6ba9b427f26f50c2e487b6138ff66cb580e4205886a35c6",
+    "size": 12848241,
+    "note": ""
+   },
+   {
+    "id": "3efcb79f6054e3101a",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP12-2(이맥스시스템) 인보이스 6월.pdf",
+    "stage": "기성",
+    "period": "2026-06",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP12(이맥스시스템))/대금청구/6월 대금청구/KOEN.YD-WOOD PELLET-2026-SP12-2(이맥스시스템) 인보이스 6월.pdf",
+    "hash": "242b2b5f5d9c9b6a86f2942eaf0a1c32bd4188bfcb94de9267ee17a60f828256",
+    "size": 295390,
+    "note": ""
+   },
+   {
+    "id": "12593c609189b14fc2",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP12-2(이맥스시스템) 인보이스 6월.xlsx",
+    "stage": "기성",
+    "period": "2026-06",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP12(이맥스시스템))/대금청구/6월 대금청구/KOEN.YD-WOOD PELLET-2026-SP12-2(이맥스시스템) 인보이스 6월.xlsx",
+    "hash": "e1a294b126f3a8259bcee37e7f4f68946d91dbec61bdf5adff5fad9eae80abe4",
+    "size": 22945,
+    "note": "KOEN 4월 D17·G17 / 인보이스 1,015t · 389,192,615원"
+   },
+   {
+    "id": "25a3792f7b6bc68427",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP12-2.xlsx",
+    "stage": "기성",
+    "period": "2026-06",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP12(이맥스시스템))/대금청구/6월 대금청구/KR140 0019619-16_Wood Pellet_이맥스시스템_26-SP12_한국남동발전/대금계산표 KOEN.YD-WOOD PELLET-2026-SP12-2.xlsx",
+    "hash": "1d1f447c0a163aea4ede76373eb7a672b2e8b19dca9d88853fb66e4c6ef4bd1b",
+    "size": 18514,
+    "note": ""
+   },
+   {
+    "id": "5b30e727936586b4ba",
+    "name": "영동 목재펠릿 DDP 2026년 6월 대금청구서류(SP12-2 이맥스시스템).pdf",
+    "stage": "기성",
+    "period": "2026-06",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP12(이맥스시스템))/대금청구/6월 대금청구/영동 목재펠릿 DDP 2026년 6월 대금청구서류(SP12-2 이맥스시스템).pdf",
+    "hash": "3e7c193f01768270e9293601b553b6e397f166bb7b702e030f2f1d2f7cd4c0df",
+    "size": 1843630,
+    "note": ""
+   },
+   {
+    "id": "dfb3de28a6a67815cf",
+    "name": "준공정산합의서(SP12).hwp",
+    "stage": "준공정산",
+    "period": "2026-08-13",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP12(이맥스시스템))/준공정산합의서(SP12).hwp",
+    "hash": "48bb688825db3b2fa55d6ba3a6f85369cedd425985383c9421cfb62736c9b5ec",
+    "size": 179200,
+    "note": "에코에너지원·이맥스시스템 양사 정산액 1,089,270,000원 → 1,104,866,853원 (부가세 포함)"
+   },
+   {
+    "id": "c125619f41d686de87",
+    "name": "준공정산합의서(SP12).pdf",
+    "stage": "준공정산",
+    "period": "2026-08-13",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP12(이맥스시스템))/준공정산합의서(SP12).pdf",
+    "hash": "e3860aad66fd776935760161d1d56fdefe4c41528d7c6f5e9cd28dd2f070ee15",
+    "size": 113350,
+    "note": "에코에너지원·이맥스시스템 양사 정산액 1,089,270,000원 → 1,104,866,853원 (부가세 포함)"
+   }
+  ],
+  "tons": 3000,
+  "progress": 2923,
+  "amount": 1111500000,
+  "delivery": "04.07~06.30",
+  "supplier": "이맥스시스템",
+  "proof": "11.17 누계",
+  "basis": "발주서 금액",
+  "note": "수주표는 납품완료. 기성표 2,922.92t과 인보이스 2,923t의 정밀도가 다름.",
+  "unit": 370500,
+  "invoices": {
+   "2026-05": [
+    1908,
+    739590408
+   ],
+   "2026-06": [
+    1015,
+    389192615
+   ]
+  }
+ },
+ {
+  "id": "SP14",
+  "company": "이맥스시스템",
+  "title": "한국남동발전 · SP14-4 목재펠릿",
+  "code": "R062600292",
+  "date": "2026-05-15",
+  "status": "연장 요청",
+  "scope": "active",
+  "docs": [
+   {
+    "id": "e1d03c16e19dbc4811",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP14-4(이맥스시스템) 계약서.pdf",
+    "stage": "당초",
+    "period": "2026-05-15",
+    "path": "3.에코에너지원 보고/남동발전 계약서 및 인보이스/KOEN.YD-WOOD PELLET-2026-SP14-4(이맥스시스템) 계약서.pdf",
+    "hash": "9155970055bf72b066979dbc28c674df29d22bf98a408e59147378c5aa0a5491",
+    "size": 249954,
+    "note": "R062600292"
+   },
+   {
+    "id": "e59baf932aba05e03a",
+    "name": "이맥스시스템_목재펠릿_2026-SP14-4_납품계약서_R2.docx",
+    "stage": "공급계약",
+    "period": "",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템)/이맥스 계약서/이맥스시스템_목재펠릿_2026-SP14-4_납품계약서_R2.docx",
+    "hash": "2e421e5f5bfdd05f12259ff7c993d08d2b2d16da97b51dffc721bec08578a12b",
+    "size": 39121,
+    "note": "에코에너지원과의 계약 자료"
+   },
+   {
+    "id": "ca8d263b8884153be4",
+    "name": "에코에너지원(주) -이맥스시스템 공문 (목재펠릿 납기 연장 및 지체상금 면제 요청).pdf",
+    "stage": "변경요청",
+    "period": "",
+    "path": "5.이맥스시스템,이맥스파워/에코에너지원(주) 화재 복구 수리내역 공문 및 제출/에코에너지원(주) -이맥스시스템 공문 (목재펠릿 납기 연장 및 지체상금 면제 요청).pdf",
+    "hash": "84d3f958dda7eac0e8f22fab9de4f76be371188af6ddea9b40ab73de6ea6a9c7",
+    "size": 1693940,
+    "note": "연장 요청 공문"
+   },
+   {
+    "id": "51ca49096b1085a18c",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템) 인보이스 10월.xlsx",
+    "stage": "기성",
+    "period": "2026-10",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템)/대금청구/10월/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템) 인보이스 10월.xlsx",
+    "hash": "dec1058e5cf9e90f88d0b910bb3fee16ec2ffc33cb7660fc8ee3f38c56b907b8",
+    "size": 19340,
+    "note": "KOEN 9월 D17·G17 / 인보이스 2,641t · 1,048,873,150원"
+   },
+   {
+    "id": "ff5b0f1fedc0730249",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP14-4.xlsx",
+    "stage": "기성",
+    "period": "2026-10",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템)/대금청구/10월/대금계산표 KOEN.YD-WOOD PELLET-2026-SP14-4.xlsx",
+    "hash": "ecadc51959e634272c34c478e75693ecbc3053d4994b719567efcd92613c6241",
+    "size": 11104,
+    "note": ""
+   },
+   {
+    "id": "b408a396ac7533e421",
+    "name": "영동 목재펠릿 DDP 2026년 10월 대금청구서류(SP14-4 이맥스시스템).pdf",
+    "stage": "기성",
+    "period": "2026-10",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템)/대금청구/10월/영동 목재펠릿 DDP 2026년 10월 대금청구서류(SP14-4 이맥스시스템).pdf",
+    "hash": "099dc1cc721cb7633c91d47639db4990e624e73a1ed6d3cb7cf979d7f649929d",
+    "size": 15122446,
+    "note": ""
+   },
+   {
+    "id": "bf367191b32ea1114c",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템) 인보이스 8월.pdf",
+    "stage": "기성",
+    "period": "2026-08",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템)/대금청구/8월/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템) 인보이스 8월.pdf",
+    "hash": "bc274d6af2e73bf4dd6b161e6c2a5d26654d6095f3906a19820a8a30f3d1d24d",
+    "size": 221649,
+    "note": ""
+   },
+   {
+    "id": "d9ad8e3ecb4121415d",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템) 인보이스 8월.xlsx",
+    "stage": "기성",
+    "period": "2026-08",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템)/대금청구/8월/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템) 인보이스 8월.xlsx",
+    "hash": "5ae2fbf2f7bb081e25ceefc8ef854900fc3e48211f68faaff5a0cd82be524cc1",
+    "size": 22034,
+    "note": "KOEN 8월 D17·G17 / 인보이스 5,238t · 1,882,741,482원"
+   },
+   {
+    "id": "18e375a83b4c0b298d",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP14-4.pdf",
+    "stage": "기성",
+    "period": "2026-08",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템)/대금청구/8월/대금계산표 KOEN.YD-WOOD PELLET-2026-SP14-4.pdf",
+    "hash": "9c97967bc310098220b2d637d7b095f45a1306ab23ef0a6c094c20fccc5b2de9",
+    "size": 58866,
+    "note": ""
+   },
+   {
+    "id": "2f44e8f2dda436f62d",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP14-4.xlsx",
+    "stage": "기성",
+    "period": "2026-08",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템)/대금청구/8월/대금계산표 KOEN.YD-WOOD PELLET-2026-SP14-4.xlsx",
+    "hash": "a77fe847e7b676584b6709ef913edcb3b6d715e0e0de367547ddd2b2656cea62",
+    "size": 18479,
+    "note": ""
+   },
+   {
+    "id": "ff4b5ce047f2740c17",
+    "name": "영동 목재펠릿 DDP 2026년 8월 대금청구서류(SP14-4 이맥스시스템).pdf",
+    "stage": "기성",
+    "period": "2026-08",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템)/대금청구/8월/영동 목재펠릿 DDP 2026년 8월 대금청구서류(SP14-4 이맥스시스템).pdf",
+    "hash": "74def70f2967e359dffab270c0185e2d5c2e14aec12d7d7fd8c6570be9026a2b",
+    "size": 2876471,
+    "note": ""
+   },
+   {
+    "id": "33b5919f46764bafb8",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템) 인보이스 9월.pdf",
+    "stage": "기성",
+    "period": "2026-09",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템)/대금청구/9월/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템) 인보이스 9월.pdf",
+    "hash": "7247d79748a328f43261a5994c62735e513dacb7d8daf077f57603238007b186",
+    "size": 78242,
+    "note": ""
+   },
+   {
+    "id": "e7f83fa0b47dc34436",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템) 인보이스 9월.xlsx",
+    "stage": "기성",
+    "period": "2026-09",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템)/대금청구/9월/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템) 인보이스 9월.xlsx",
+    "hash": "e2bd882380d883fd5f78bc1a56cae1f2c37428085fe0be04f05396e2ef67a4f8",
+    "size": 22020,
+    "note": "KOEN 9월 D17·G17 / 인보이스 2,776t · 1,039,481,528원"
+   },
+   {
+    "id": "11e1c38747147b6d9d",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP14-4.xlsx",
+    "stage": "기성",
+    "period": "2026-09",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템)/대금청구/9월/대금계산표 KOEN.YD-WOOD PELLET-2026-SP14-4.xlsx",
+    "hash": "349f1bcd301be1ccedc20002e49b54d4176d50d83f056c4757033dad9b2afb5d",
+    "size": 11166,
+    "note": ""
+   },
+   {
+    "id": "fb51fcf296c200d6ac",
+    "name": "영동 목재펠릿 DDP 2026년 9월 대금청구서류(SP14-4 이맥스시스템).pdf",
+    "stage": "기성",
+    "period": "2026-09",
+    "path": "5.이맥스시스템,이맥스파워/0.이맥스시스템/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템)/대금청구/9월/영동 목재펠릿 DDP 2026년 9월 대금청구서류(SP14-4 이맥스시스템).pdf",
+    "hash": "a2dec15cd048da5593457fab38a3149c1ce9c8ac50045a13f57bb4a2a13bacca",
+    "size": 24574793,
+    "note": ""
+   },
+   {
+    "id": "3edf4c2d22b18db77e",
+    "name": "26-SP14-4(이맥스시스템_10월).xls",
+    "stage": "계량",
+    "period": "2026-10",
+    "path": "5.이맥스시스템,이맥스파워/2.이맥스시스템,파워 배차리스트/10월/26-SP14-4(이맥스시스템_10월).xls",
+    "hash": "34d33be59f72ae21b27fe8f6a2372ac6c6f4e3b83683e85f3cfb6655bda4de16",
+    "size": 30208,
+    "note": ""
+   },
+   {
+    "id": "47fc159f2efb4a4e5a",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템) 인보이스 10월.pdf",
+    "stage": "기성",
+    "period": "2026-10",
+    "path": "3.에코에너지원 보고/남동발전 계약서 및 인보이스/남동발전 계약현황/KOEN.YD-WOOD PELLET-2026-SP14(이맥스시스템) 인보이스 10월.pdf",
+    "hash": "2edd90527f22e5c96e6ce481f0c967f8ba91615bec33548470ee0a9f677a3596",
+    "size": 82104,
+    "note": ""
+   }
+  ],
+  "tons": 15000,
+  "progress": 10656,
+  "amount": 5812500000,
+  "delivery": "05.15~09.30",
+  "supplier": "이맥스시스템",
+  "proof": "12.07 입고",
+  "basis": "발주서 금액",
+  "note": "본문 다항에 2027.02.28까지 연장 요청. 발주계약 원기한과 의 납품 시작일 상이.",
+  "unit": 387500,
+  "invoices": {
+   "2026-10": [
+    2641,
+    1048873150
+   ],
+   "2026-08": [
+    5238,
+    1882741482
+   ],
+   "2026-09": [
+    2776,
+    1039481528
+   ]
+  }
+ },
+ {
+  "id": "SP16",
+  "company": "이맥스파워",
+  "title": "한국남동발전 · SP16-4 목재펠릿",
+  "code": "R062600331",
+  "date": "2026-05-28",
+  "status": "연장 요청",
+  "scope": "active",
+  "docs": [
+   {
+    "id": "7787c0af48666b32b1",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP16-4(이맥스파워)계약서.pdf",
+    "stage": "당초",
+    "period": "2026-05-28",
+    "path": "3.에코에너지원 보고/남동발전 계약서 및 인보이스/KOEN.YD-WOOD PELLET-2026-SP16-4(이맥스파워)계약서.pdf",
+    "hash": "097d7ba6fb387f14b82a8c381e4e2048d9a591011e7b44db5f45305ff429f7d9",
+    "size": 191942,
+    "note": "R062600331"
+   },
+   {
+    "id": "1225e54ab564aec7bc",
+    "name": "이맥스파워_목재펠릿_2026-SP16-4_납품계약서.docx",
+    "stage": "공급계약",
+    "period": "",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/이맥스 계약서/이맥스파워_목재펠릿_2026-SP16-4_납품계약서.docx",
+    "hash": "6691248e5957f4eaa9a96f19f2f18d7a12430dc63663528eff4327e28f263a14",
+    "size": 39321,
+    "note": "에코에너지원과의 계약 자료"
+   },
+   {
+    "id": "a04c70105049897a0c",
+    "name": "에코에너지원(주) -이맥스파워 공문 (목재펠릿 납기 연장 및 지체상금 면제 요청).pdf",
+    "stage": "변경요청",
+    "period": "",
+    "path": "5.이맥스시스템,이맥스파워/에코에너지원(주) 화재 복구 수리내역 공문 및 제출/에코에너지원(주) -이맥스파워 공문 (목재펠릿 납기 연장 및 지체상금 면제 요청).pdf",
+    "hash": "5f9efd19c4127cfefa155575c9822db155c7fbcd8d35347b667f87d107dd3a7b",
+    "size": 1694562,
+    "note": "연장 요청 공문"
+   },
+   {
+    "id": "30d2d271ecbaf6f319",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워) 인보이스 10월.pdf",
+    "stage": "기성",
+    "period": "2026-10",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/대금청구/10월/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워) 인보이스 10월.pdf",
+    "hash": "7756ad454a879117274534077d19250e541d9a6151a0b3d917446130841d2623",
+    "size": 78602,
+    "note": ""
+   },
+   {
+    "id": "dbfa52bd43c0db2bdd",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워) 인보이스 10월.xlsx",
+    "stage": "기성",
+    "period": "2026-10",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/대금청구/10월/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워) 인보이스 10월.xlsx",
+    "hash": "36f114089200d15efaff0ed290649cfe9f8994f1f5c7fc284c509ae1c88b36ae",
+    "size": 19363,
+    "note": "KOEN 8월 D17·G17 / 인보이스 2,677t · 1,059,138,988원"
+   },
+   {
+    "id": "2651e28663574b817e",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP16-4.xlsx",
+    "stage": "기성",
+    "period": "2026-10",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/대금청구/10월/대금계산표 KOEN.YD-WOOD PELLET-2026-SP16-4.xlsx",
+    "hash": "9e785a39af3558f84acf6c328126c915130ff9f89024ec7fa504e23cd92d6605",
+    "size": 5546,
+    "note": ""
+   },
+   {
+    "id": "736b64a52da19157ed",
+    "name": "영동 목재펠릿 DDP 2026년 10월 대금청구서류(SP16-4 이맥스파워).pdf",
+    "stage": "기성",
+    "period": "2026-10",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/대금청구/10월/영동 목재펠릿 DDP 2026년 10월 대금청구서류(SP16-4 이맥스파워).pdf",
+    "hash": "7b24710f1990cfca457af2ce22c020779f571287b8200533bfa1a518da79aeee",
+    "size": 17641923,
+    "note": ""
+   },
+   {
+    "id": "b934e2e82bc58b810d",
+    "name": "이맥스파워(26-SP16_11월) 계량내역.xls",
+    "stage": "계량",
+    "period": "2026-11",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/대금청구/11월/이맥스파워(26-SP16_11월) 계량내역.xls",
+    "hash": "14937b7abc1c002c6468a87154efbfe226df76de2ae0dae23cd943a43628274a",
+    "size": 30208,
+    "note": ""
+   },
+   {
+    "id": "31240929e85a151224",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워) 인보이스 8월.pdf",
+    "stage": "기성",
+    "period": "2026-08",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/대금청구/8월/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워) 인보이스 8월.pdf",
+    "hash": "c36f0bad93f6eaa2375ae5d16020376642235dfc487b11df81ff807451bda1aa",
+    "size": 178754,
+    "note": ""
+   },
+   {
+    "id": "78eaf73a102e79e264",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워) 인보이스 8월.xlsx",
+    "stage": "기성",
+    "period": "2026-08",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/대금청구/8월/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워) 인보이스 8월.xlsx",
+    "hash": "23717288ed22250041591c16e7730a56207930753c10ee9610f2a810dbad677f",
+    "size": 22060,
+    "note": "KOEN 8월 D17·G17 / 인보이스 6,539t · 2,327,066,625원"
+   },
+   {
+    "id": "796a4c1a3dda614bdf",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP16-4.pdf",
+    "stage": "기성",
+    "period": "2026-08",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/대금청구/8월/대금계산표 KOEN.YD-WOOD PELLET-2026-SP16-4.pdf",
+    "hash": "cb1768c52cffb56bbee9cdf40a73068112b9a04d54666402e8f850af7b073219",
+    "size": 58973,
+    "note": ""
+   },
+   {
+    "id": "43f77e53fb4dfb02f2",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP16-4.xlsx",
+    "stage": "기성",
+    "period": "2026-08",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/대금청구/8월/대금계산표 KOEN.YD-WOOD PELLET-2026-SP16-4.xlsx",
+    "hash": "1972c399f0ee1fd0f7d14e858a722ef31c0f34182df358cc6f913818732b751e",
+    "size": 18475,
+    "note": ""
+   },
+   {
+    "id": "a1ac11a2adff26f917",
+    "name": "영동 목재펠릿 DDP 2026년 8월 대금청구서류(SP16-4 이맥스파워).pdf",
+    "stage": "기성",
+    "period": "2026-08",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/대금청구/8월/영동 목재펠릿 DDP 2026년 8월 대금청구서류(SP16-4 이맥스파워).pdf",
+    "hash": "be670c9f94844d7edeafdf5fbf747a38e6cd7ecbd2c91b915e7a1b9dea2f7e53",
+    "size": 2222275,
+    "note": ""
+   },
+   {
+    "id": "03a68e2b2b05f7d4e1",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워) 인보이스 9월.pdf",
+    "stage": "기성",
+    "period": "2026-09",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/대금청구/9월/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워) 인보이스 9월.pdf",
+    "hash": "498e5a5b3538d6a20bf010c49f19e04becd596947bb6ba2ed5ef8d1c6478d250",
+    "size": 76474,
+    "note": ""
+   },
+   {
+    "id": "f818e1e9f06d127b72",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워) 인보이스 9월.xlsx",
+    "stage": "기성",
+    "period": "2026-09",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/대금청구/9월/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워) 인보이스 9월.xlsx",
+    "hash": "65d868d7d6746f156c3fdde0c769b2c16a5bf03d8ba7dba7880a41172f4e8759",
+    "size": 21987,
+    "note": "KOEN 8월 D17·G17 / 인보이스 3,675t · 1,357,489,875원"
+   },
+   {
+    "id": "b63268d9a1ad324e14",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP16-4.xlsx",
+    "stage": "기성",
+    "period": "2026-09",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/대금청구/9월/대금계산표 KOEN.YD-WOOD PELLET-2026-SP16-4.xlsx",
+    "hash": "6de2a9a6b100ab02fc0a78209f2f9f46bcd04043d3be114f27760268af48dc9d",
+    "size": 11145,
+    "note": ""
+   },
+   {
+    "id": "0040b1884183a09165",
+    "name": "영동 목재펠릿 DDP 2026년 9월 대금청구서류(SP16-4 이맥스파워).pdf",
+    "stage": "기성",
+    "period": "2026-09",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/대금청구/9월/영동 목재펠릿 DDP 2026년 9월 대금청구서류(SP16-4 이맥스파워).pdf",
+    "hash": "960707dbbbb5e0f257ad5781b0dfd9535ca37ed137fc102cf9b06770ae6249be",
+    "size": 69429050,
+    "note": ""
+   },
+   {
+    "id": "9620f4a985ed9c44b5",
+    "name": "영동 목재펠릿 DDP 2026년 10월 대금청구서류(SP16-4 이맥스파워).pdf",
+    "stage": "기성",
+    "period": "2026-10",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP16(이맥스파워)/영동 목재펠릿 DDP 2026년 10월 대금청구서류(SP16-4 이맥스파워).pdf",
+    "hash": "f28b98acd186a2b06ce2b450f3bb84eaba873e51c5d72cd982620137e163af13",
+    "size": 14569608,
+    "note": ""
+   },
+   {
+    "id": "f491f150471acedeea",
+    "name": "26-SP16-4(이맥스파워_10월).xls",
+    "stage": "계량",
+    "period": "2026-10",
+    "path": "5.이맥스시스템,이맥스파워/2.이맥스시스템,파워 배차리스트/10월/26-SP16-4(이맥스파워_10월).xls",
+    "hash": "d76b42489bb32e69dda2ad11bc745dc62d4e1d6dc0a49b9f59f91da569e61ae7",
+    "size": 30208,
+    "note": ""
+   }
+  ],
+  "tons": 15000,
+  "progress": 14152,
+  "amount": 5857500000,
+  "delivery": "07.01~09.30",
+  "supplier": "이맥스파워",
+  "proof": "12.07 입고",
+  "basis": "발주서 금액",
+  "note": "연장 요청. 9월 인보이스 PDF와 Excel 총액 3,675원 차이. 수금계획 선금 50% 반영.",
+  "unit": 390500,
+  "invoices": {
+   "2026-10": [
+    2677,
+    1059138988
+   ],
+   "2026-08": [
+    6539,
+    2327066625
+   ],
+   "2026-09": [
+    3675,
+    1357489875
+   ]
+  }
+ },
+ {
+  "id": "SP17",
+  "company": "이맥스파워",
+  "title": "한국남동발전 · SP17-2 목재펠릿",
+  "code": "R062600402",
+  "date": "2026-07-01",
+  "status": "연장 요청",
+  "scope": "active",
+  "docs": [
+   {
+    "id": "3d438a1c73428a7328",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP17-2(이맥스파워)계약서.pdf",
+    "stage": "당초",
+    "period": "2026-07-01",
+    "path": "3.에코에너지원 보고/남동발전 계약서 및 인보이스/KOEN.YD-WOOD PELLET-2026-SP17-2(이맥스파워)계약서.pdf",
+    "hash": "f52c35d1aec52e6a7e03024fb5758fe3a151f9c9c4667200b3e728788fa8435e",
+    "size": 955587,
+    "note": "R062600402"
+   },
+   {
+    "id": "7620a7075353c740a9",
+    "name": "이맥스파워_목재펠릿_2026-SP17-2_납품계약서.docx",
+    "stage": "공급계약",
+    "period": "",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워)/이맥스파워 계약서/이맥스파워_목재펠릿_2026-SP17-2_납품계약서.docx",
+    "hash": "e5a7290c77245fbdfd019800af12a03cd3b78c197f22cae3cf1d6d8964cd704a",
+    "size": 39559,
+    "note": "에코에너지원과의 계약 자료"
+   },
+   {
+    "id": "644003fc3ca1a9472b",
+    "name": "에코에너지원(주) -이맥스파워 공문 (목재펠릿 납기 연장 및 지체상금 면제 요청).pdf",
+    "stage": "변경요청",
+    "period": "",
+    "path": "5.이맥스시스템,이맥스파워/에코에너지원(주) 화재 복구 수리내역 공문 및 제출/에코에너지원(주) -이맥스파워 공문 (목재펠릿 납기 연장 및 지체상금 면제 요청).pdf",
+    "hash": "5f9efd19c4127cfefa155575c9822db155c7fbcd8d35347b667f87d107dd3a7b",
+    "size": 1694562,
+    "note": "연장 요청 공문"
+   },
+   {
+    "id": "f42e6ca3fc315d5fe8",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워) 인보이스 10월.pdf",
+    "stage": "기성",
+    "period": "2026-10",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워)/대금청구/10월/KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워) 인보이스 10월.pdf",
+    "hash": "ddf3368ea0afe5823655d5b05ac909bf8621553d75258b7fcb325a49144eb395",
+    "size": 78602,
+    "note": ""
+   },
+   {
+    "id": "db9acf106086a92382",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워) 인보이스 10월.xlsx",
+    "stage": "기성",
+    "period": "2026-10",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워)/대금청구/10월/KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워) 인보이스 10월.xlsx",
+    "hash": "98b6ee79e37d436896ff5e82be6f6456c2c474879b7bfc8eb2051eaa87b51fca",
+    "size": 19412,
+    "note": "KOEN 8월 D17·G17 / 인보이스 1,800t · 713,075,400원"
+   },
+   {
+    "id": "3e9842ff77c6efed83",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP17-2.xlsx",
+    "stage": "기성",
+    "period": "2026-10",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워)/대금청구/10월/대금계산표 KOEN.YD-WOOD PELLET-2026-SP17-2.xlsx",
+    "hash": "63685e16ea5fb49161c15c0971423e6b4ca2736ae3611f1277ee7aa91dc6ae9f",
+    "size": 5533,
+    "note": ""
+   },
+   {
+    "id": "f5f3b527f156b17f31",
+    "name": "영동 목재펠릿 DDP 2026년 10월 대금청구서류(SP17-2 이맥스파워).pdf",
+    "stage": "기성",
+    "period": "2026-10",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워)/대금청구/10월/영동 목재펠릿 DDP 2026년 10월 대금청구서류(SP17-2 이맥스파워).pdf",
+    "hash": "7ca2c614e7b86e8bbe0b1f2feab9510eb3b51b7c61b92e2c9ce066308a6ff457",
+    "size": 17394249,
+    "note": ""
+   },
+   {
+    "id": "74fb40ad3e5478583b",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워) 인보이스 9월.pdf",
+    "stage": "기성",
+    "period": "2026-09",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워)/대금청구/9월/KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워) 인보이스 9월.pdf",
+    "hash": "9916031f53bf78cf665a127a6dd77a999a7e0e206f90426a3f4502637914aed0",
+    "size": 76406,
+    "note": ""
+   },
+   {
+    "id": "d55563d558ad3cd43f",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워) 인보이스 9월.xlsx",
+    "stage": "기성",
+    "period": "2026-09",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워)/대금청구/9월/KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워) 인보이스 9월.xlsx",
+    "hash": "f9d0a5a1a4ee77af8880f44313e9d3a09344d8fbefb8a70b13c6e031064bcc2d",
+    "size": 21989,
+    "note": "KOEN 8월 D17·G17 / 인보이스 1,670t · 613,499,550원"
+   },
+   {
+    "id": "5ffe743ac02cc4d341",
+    "name": "대금계산표 KOEN.YD-WOOD PELLET-2026-SP17-2.xlsx",
+    "stage": "기성",
+    "period": "2026-09",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워)/대금청구/9월/대금계산표 KOEN.YD-WOOD PELLET-2026-SP17-2.xlsx",
+    "hash": "fda6013e4bbdb308636b36158be6847987ca452f7e8f161dd0e9c8e62bcbc84f",
+    "size": 11172,
+    "note": ""
+   },
+   {
+    "id": "f346e6d9fa8344e780",
+    "name": "영동 목재펠릿 DDP 2026년 9월 대금청구서류(SP17-2 이맥스파워).pdf",
+    "stage": "기성",
+    "period": "2026-09",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP17(이맥스파워)/대금청구/9월/영동 목재펠릿 DDP 2026년 9월 대금청구서류(SP17-2 이맥스파워).pdf",
+    "hash": "0906903e3bc0b4271248c628ff8633cb667762323dd77126d5630931bebc2175",
+    "size": 58943495,
+    "note": ""
+   },
+   {
+    "id": "5abe6623a95858a7f4",
+    "name": "26-SP17-2(이맥스파워_10월).xls",
+    "stage": "계량",
+    "period": "2026-10",
+    "path": "5.이맥스시스템,이맥스파워/2.이맥스시스템,파워 배차리스트/10월/26-SP17-2(이맥스파워_10월).xls",
+    "hash": "15bd0b45b52319b5b0a3bd5f1d97daec7aed477c18c4436d74a75c9b63bf94c5",
+    "size": 30208,
+    "note": ""
+   }
+  ],
+  "tons": 12000,
+  "progress": 3470,
+  "amount": 4572816000,
+  "delivery": "09.01~11.30",
+  "supplier": "이맥스파워",
+  "proof": "12.07 입고",
+  "basis": "발주서 금액",
+  "note": "발주서 268,490원/t과 총액 환산 381,068원/t 상이. 연장 요청의 부표 계약명 확인.",
+  "unit": 268490,
+  "invoices": {
+   "2026-10": [
+    1800,
+    713075400
+   ],
+   "2026-09": [
+    1670,
+    613499550
+   ]
+  }
+ },
+ {
+  "id": "SP19",
+  "company": "이맥스파워",
+  "title": "한국남동발전 · SP19-2 목재펠릿",
+  "code": "R062600536",
+  "date": "2026-09-16",
+  "status": "납품 전",
+  "scope": "active",
+  "docs": [
+   {
+    "id": "d3a2df07d63a88a3e2",
+    "name": "KOEN.YD-WOOD PELLET-2026-SP19-2(이맥스파워)_구매계약서.pdf",
+    "stage": "당초",
+    "period": "2026-09-16",
+    "path": "3.에코에너지원 보고/남동발전 계약서 및 인보이스/KOEN.YD-WOOD PELLET-2026-SP19-2(이맥스파워)_구매계약서.pdf",
+    "hash": "211168aad2bd2156a8afb8e6f6f0629700cb98ca24ce4329794e7a263bb68d83",
+    "size": 3155144,
+    "note": "R062600536"
+   },
+   {
+    "id": "94a9bdc45dbf5efe30",
+    "name": "이맥스파워_목재펠릿_2026-SP19-2_납품계약서.docx",
+    "stage": "공급계약",
+    "period": "",
+    "path": "5.이맥스시스템,이맥스파워/1.이맥스파워/KOEN.YD-WOOD PELLET-2026-SP19(이맥스파워)/이맥스파워 계약서/이맥스파워_목재펠릿_2026-SP19-2_납품계약서.docx",
+    "hash": "199d49e4b314e67ace280303b73c965bfbd83baa7c55b59e25d0fb85f4db8fe6",
+    "size": 39589,
+    "note": "에코에너지원과의 계약 자료"
+   }
+  ],
+  "tons": 20000,
+  "progress": 0,
+  "amount": 7690000000,
+  "delivery": "10.01~11.30",
+  "supplier": "이맥스파워",
+  "proof": "12.07 입고",
+  "basis": "발주서 금액",
+  "note": "4쪽 입고 0t. 연장 요청의 대상 계약에 SP19-2 표기 없음.",
+  "unit": 384500
+ },
+ {
+  "id": "SGC07",
+  "company": "에스지씨에너지",
+  "title": "에스지씨에너지 · 7월 목재펠릿",
+  "code": "SGCE-WPM-FOR20260710-1",
+  "date": "2026-07-10",
+  "status": "납품완료",
+  "scope": "active",
+  "docs": [
+   {
+    "id": "df5d150de03de66a9e",
+    "name": "SGC군산-포레스트 계약서 26.07.10.pdf",
+    "stage": "당초",
+    "period": "2026-07-10",
+    "path": "8.에스지씨에너지/26년 7월 대금청구/SGC군산-포레스트 계약서 26.07.10.pdf",
+    "hash": "317ca319a85fc04128ee855800c7aee26a951ece0979fd0c6df8d87391804a0a",
+    "size": 2798370,
+    "note": "최초 4,000t"
+   },
+   {
+    "id": "2f5169f7c49bbd9284",
+    "name": "SGC 계약변경합의서 26.07.27.pdf",
+    "stage": "변경",
+    "period": "2026-07-27",
+    "path": "8.에스지씨에너지/26년 7월 대금청구/SGC 계약변경합의서 26.07.27.pdf",
+    "hash": "34e75f3c1b4e5d2d606b5000276ea4c41ce2129027ec9a9e58462d996047081b",
+    "size": 450598,
+    "note": "변경 6,000t"
+   },
+   {
+    "id": "317eae56d733f534f1",
+    "name": "거래명세서_SGC에너지_7월 계약단가.pdf",
+    "stage": "정산자료",
+    "period": "2026-07",
+    "path": "8.에스지씨에너지/26년 7월 대금청구/거래명세서_SGC에너지_7월 계약단가.pdf",
+    "hash": "258c7143b6c61a53f1ea281eb2a18779113f7b7fc8da415d426e417ade258471",
+    "size": 111256,
+    "note": ""
+   },
+   {
+    "id": "246e477d1f41a4d59e",
+    "name": "거래명세서_SGC에너지_7월 계약단가.xlsx",
+    "stage": "정산자료",
+    "period": "2026-07",
+    "path": "8.에스지씨에너지/26년 7월 대금청구/거래명세서_SGC에너지_7월 계약단가.xlsx",
+    "hash": "aacb02687d8644ae2c37a2aac1a603d96f05bdb7837464d015dbe6dcb8a8f7d9",
+    "size": 69258,
+    "note": ""
+   },
+   {
+    "id": "6c055b790c2daf04e8",
+    "name": "거래명세서_SGC에너지_7월 품질정산단가.pdf",
+    "stage": "정산자료",
+    "period": "2026-07",
+    "path": "8.에스지씨에너지/26년 7월 대금청구/거래명세서_SGC에너지_7월 품질정산단가.pdf",
+    "hash": "c6b8ae16f6ec221113eab7a66991a368d5767d3f5f8e3f0400fdfe7c31f4771d",
+    "size": 111717,
+    "note": ""
+   },
+   {
+    "id": "95b951da48ddd4dfb1",
+    "name": "거래명세서_SGC에너지_7월 품질정산단가.xlsx",
+    "stage": "정산자료",
+    "period": "2026-07",
+    "path": "8.에스지씨에너지/26년 7월 대금청구/거래명세서_SGC에너지_7월 품질정산단가.xlsx",
+    "hash": "8886ea9d0bf09fabe9672badb75b242b9b11e84f344d7a145fbcd89cbf4f9f79",
+    "size": 69354,
+    "note": ""
+   },
+   {
+    "id": "d893e3739f822a55cb",
+    "name": "에스지씨에너지_발열량_인센티브.pdf",
+    "stage": "정산자료",
+    "period": "2026-07",
+    "path": "8.에스지씨에너지/26년 7월 대금청구/에스지씨에너지_발열량_인센티브.pdf",
+    "hash": "7aef5d13359697bed39c045c3890d6a57a303a91eaa09c77e72b2897709c30f9",
+    "size": 407997,
+    "note": ""
+   }
+  ],
+  "tons": 6000,
+  "progress": 6574.15,
+  "amount": 2046000000,
+  "delivery": "07.01~07.31",
+  "supplier": "포레스트",
+  "proof": "11.17 누계",
+  "basis": "기준 수량과 계약단가로 계산",
+  "note": "7월 10일 4,000t에서 7월 27일 6,000t으로 변경. ±10% 수량 허용.",
+  "unit": 341000
+ },
+ {
+  "id": "SGC10",
+  "company": "에스지씨에너지",
+  "title": "에스지씨에너지 · 10~12월 목재펠릿",
+  "code": "SGCE-WPM-FOR20261008",
+  "date": "2026-10-08",
+  "status": "정산 대조",
+  "scope": "active",
+  "docs": [
+   {
+    "id": "c66a1b87bcefed5169",
+    "name": "SGC에너지-포레스트 10월 계약서.pdf",
+    "stage": "당초",
+    "period": "2026-10-08",
+    "path": "8.에스지씨에너지/SGC에너지-포레스트 10월 계약서.pdf",
+    "hash": "0cee991ae44867940f66e045e70a1ed74007e4ee8e9ac6ab9343fe940230ddef",
+    "size": 3132497,
+    "note": "SGCE-WPM-FOR20261008"
+   },
+   {
+    "id": "b78bce2aeecd745e50",
+    "name": "SGC군산 26.10.01~26.10.25 계근리스트.pdf",
+    "stage": "정산자료",
+    "period": "2026-10",
+    "path": "8.에스지씨에너지/26년 10월 대금청구/SGC군산 26.10.01~26.10.25 계근리스트.pdf",
+    "hash": "e6aae0944c872325a726588f8e60546720a0aaee799515281dc8b4de1870a1ab",
+    "size": 1097964,
+    "note": ""
+   },
+   {
+    "id": "3c099aea523cf72a15",
+    "name": "거래명세서_SGC에너지_계약단가_2026.10.25.xlsx",
+    "stage": "정산자료",
+    "period": "2026-10",
+    "path": "8.에스지씨에너지/26년 10월 대금청구/거래명세서_SGC에너지_계약단가_2026.10.25.xlsx",
+    "hash": "eab25050681b1ea30ebb36f5098325abbbe1d24b724fbcba7013493300075aec",
+    "size": 66270,
+    "note": ""
+   },
+   {
+    "id": "166f2b0a5dab8d84eb",
+    "name": "에스지씨에너지 세금계산서(26.10.25발행).png",
+    "stage": "정산자료",
+    "period": "2026-10",
+    "path": "8.에스지씨에너지/26년 10월 대금청구/에스지씨에너지 세금계산서(26.10.25발행).png",
+    "hash": "aad92307978acf7b0ffc2bb88b906d35af89d180192fcaff87523d05a832edee",
+    "size": 63075,
+    "note": ""
+   },
+   {
+    "id": "aa1818492aa999f0ee",
+    "name": "거래명세서_SGC에너지_계약단가_2026.10.25.xlsx",
+    "stage": "정산자료",
+    "period": "2026-10",
+    "path": "8.에스지씨에너지/26년 10월 대금청구/청구 서류/거래명세서_SGC에너지_계약단가_2026.10.25.xlsx",
+    "hash": "6ff0f4150c0502f6f7fa372be1db6cad5dfa38f5816945bb83216eb089a20121",
+    "size": 66466,
+    "note": ""
+   },
+   {
+    "id": "46650be2dad904db7f",
+    "name": "거래명세서_SGC에너지_계약단가_2026.10.31.xlsx",
+    "stage": "정산자료",
+    "period": "2026-10",
+    "path": "8.에스지씨에너지/26년 10월 대금청구/청구 서류/거래명세서_SGC에너지_계약단가_2026.10.31.xlsx",
+    "hash": "a24bd9e75f579b54fa53620b41a0cfd95a9ae1a2fed07fdc88aba5a9c16185b6",
+    "size": 66150,
+    "note": ""
+   },
+   {
+    "id": "7e703bf4d1973270bd",
+    "name": "거래명세서_SGC에너지_품질정산단가_2026.10.31.xlsx",
+    "stage": "정산자료",
+    "period": "2026-10",
+    "path": "8.에스지씨에너지/26년 10월 대금청구/청구 서류/거래명세서_SGC에너지_품질정산단가_2026.10.31.xlsx",
+    "hash": "e88875fae1588343d0d948f9b56c10fa6d36eea22e90a9ecdb85f97212b2dddb",
+    "size": 157464,
+    "note": ""
+   },
+   {
+    "id": "e4b2cba68c261e0bde",
+    "name": "에스지씨에너지 세금계산서 10월 31일 청구.jpg",
+    "stage": "정산자료",
+    "period": "2026-10",
+    "path": "8.에스지씨에너지/26년 10월 대금청구/청구 서류/에스지씨에너지 세금계산서 10월 31일 청구.jpg",
+    "hash": "3e1181bcc44e264605d41e5805d2a96222cb3698a032159561d96f398d03be11",
+    "size": 96021,
+    "note": ""
+   },
+   {
+    "id": "3e85e99f1791fa8973",
+    "name": "에스지씨에너지 세금계산서 10월 품질정산.jpg",
+    "stage": "정산자료",
+    "period": "2026-10",
+    "path": "8.에스지씨에너지/26년 10월 대금청구/청구 서류/에스지씨에너지 세금계산서 10월 품질정산.jpg",
+    "hash": "f9e28c4915adceb72e4779f4927bf0cfd0e171448c229e434433b2739f25b391",
+    "size": 97617,
+    "note": ""
+   },
+   {
+    "id": "087d86788989f90bd1",
+    "name": "D-26-13354-포레스트(주) 성적서 1차.pdf",
+    "stage": "품질",
+    "period": "2026-11",
+    "path": "8.에스지씨에너지/26년 11월 대금청구/우드펠릿/D-26-13354-포레스트(주) 성적서 1차.pdf",
+    "hash": "d589b0ccaf6c4ccc47c1a682674729b4255577f22a0ee7fb5ad33b72d6fd1444",
+    "size": 3269419,
+    "note": ""
+   },
+   {
+    "id": "8ccfaefdba6438b016",
+    "name": "D-26-13448-포레스트(주) 성적서 2차.pdf",
+    "stage": "품질",
+    "period": "2026-11",
+    "path": "8.에스지씨에너지/26년 11월 대금청구/우드펠릿/D-26-13448-포레스트(주) 성적서 2차.pdf",
+    "hash": "23ed5d343245181e4a9ed8750d01a4d4876087c76e4ec56b4a56565f6505292d",
+    "size": 3413477,
+    "note": ""
+   }
+  ],
+  "tons": 18000,
+  "progress": 14050.12,
+  "amount": 6534000000,
+  "delivery": "10.12~12.31",
+  "supplier": "포레스트",
+  "proof": "10~11월 자료 합산",
+  "basis": "기준 수량과 계약단가로 계산",
+  "note": "계약 18,000t ±10%. 내부 관리 13,000t은 별도 기준(계약현황 A20).",
+  "unit": 363000
+ },
+ {
+  "id": "HAN11",
+  "company": "한화에너지",
+  "title": "한화에너지 · 11월 목재펠릿",
+  "code": "HEC-F-261116",
+  "date": "2026-11-16",
+  "status": "청구 발행",
+  "scope": "active",
+  "docs": [
+   {
+    "id": "98d919902eacbb8bf4",
+    "name": "한화에너지 (포레스트) 매매계약서.pdf",
+    "stage": "당초",
+    "period": "2026-11-16",
+    "path": "10.한화에너지/한화에너지 (포레스트) 매매계약서.pdf",
+    "hash": "33d33affd8b2946eabbf25dbc3ccff197e8564ad23333ea6a16ca607a78f50ac",
+    "size": 492654,
+    "note": "HEC-F-261116"
+   },
+   {
+    "id": "854b98f601e65e4d34",
+    "name": "세금계산서 11월.pdf",
+    "stage": "기성",
+    "period": "2026-11",
+    "path": "10.한화에너지/세금계산서 11월.pdf",
+    "hash": "d1ff314d6a28b670814b97055cd88bd34d6ffc7cbf3365c8e35ce972687d23f6",
+    "size": 221912,
+    "note": ""
+   },
+   {
+    "id": "31706a1b5213d02215",
+    "name": "6.입고내역서.pdf",
+    "stage": "기성",
+    "period": "2026-11",
+    "path": "10.한화에너지/한화에너지 11월 마감/6.입고내역서.pdf",
+    "hash": "bbe82f57ad34b046e10e8ef824c906bbb346965881522767e364fe2480b9f734",
+    "size": 44367,
+    "note": ""
+   },
+   {
+    "id": "96c375ef7cfb4ade88",
+    "name": "6.입고내역서.xlsx",
+    "stage": "기성",
+    "period": "2026-11",
+    "path": "10.한화에너지/한화에너지 11월 마감/6.입고내역서.xlsx",
+    "hash": "5577514409740d5474ac10e0b65fdcbdf6a015d0559b9d081e6500131db36fe3",
+    "size": 17075,
+    "note": ""
+   },
+   {
+    "id": "85623d33fed68f6138",
+    "name": "7.인보이스.pdf",
+    "stage": "기성",
+    "period": "2026-11",
+    "path": "10.한화에너지/한화에너지 11월 마감/7.인보이스.pdf",
+    "hash": "f1e469fe9e8d6deb5799827517b22faa4f841fec76fcea17626e531551b42858",
+    "size": 114299,
+    "note": ""
+   },
+   {
+    "id": "5fb69c6486422a0193",
+    "name": "7.인보이스.xlsx",
+    "stage": "기성",
+    "period": "2026-11",
+    "path": "10.한화에너지/한화에너지 11월 마감/7.인보이스.xlsx",
+    "hash": "ca569b67efde801980f99c8158aa3f0280c90808b8ac73867bb078b56c8ea076",
+    "size": 56120,
+    "note": ""
+   },
+   {
+    "id": "5dc6d4a1b3c985fa93",
+    "name": "PC261100007-1_signed.pdf",
+    "stage": "추가계약 확인",
+    "period": "2026-11-25",
+    "path": "10.한화에너지/2026-11-25_10-42-03/PC261100007-1_signed.pdf",
+    "hash": "e06413a4f55a34f0b524cbf254160bcba3daa2774578af2eae5862421f90c447",
+    "size": 688373,
+    "note": "PC261100007/1 한화에너지 전자계약 435,600,000원(VAT 포함). 매매계약 396,000,000원과 범위 확인 전 별도 합산 보류."
+   }
+  ],
+  "tons": 1000,
+  "progress": 1070.77,
+  "amount": 396000000,
+  "delivery": "11.16~11.26",
+  "supplier": "포레스트",
+  "proof": "11.18 청구량",
+  "basis": "기준 수량과 계약단가로 계산",
+  "note": "11.16 매매계약 396,000,000원과 11.25 전자계약 435,600,000원은 별도로 표시. 추가계약·변경 여부 확인 필요.",
+  "unit": 396000
+ },
+ {
+  "id": "CGN03",
+  "company": "CGN대산전력",
+  "title": "CGN대산전력 · 2027년 3월 목재펠릿",
+  "code": "번호 확인 필요",
+  "date": "2026-11-18",
+  "status": "납품 예정",
+  "scope": "active",
+  "docs": [
+   {
+    "id": "00d7a33df991941898",
+    "name": "cgn대산전력 목재펠릿 공급계약서 26.11.18.pdf",
+    "stage": "당초",
+    "period": "2026-11-18",
+    "path": "9.CGN 대산전력/cgn대산전력 목재펠릿 공급계약서 26.11.18.pdf",
+    "hash": "259e1053895a63ce9ac5f45b2a7d4e11d6d0d87ca1fadd5a66cc0e4400cb5f02",
+    "size": 2901529,
+    "note": "번호 확인 필요"
+   },
+   {
+    "id": "e621f779bcec599b44",
+    "name": "포레스트 - 계약보험증권.pdf",
+    "stage": "보증",
+    "period": "",
+    "path": "9.CGN 대산전력/포레스트 - 계약보험증권.pdf",
+    "hash": "d177a0c901fdd8af1e27811c6fffbfc0c86bd83b9f329e2038c9b42ee54c1709",
+    "size": 846184,
+    "note": ""
+   }
+  ],
+  "tons": 5000,
+  "progress": "공급 예정",
+  "amount": 1952500000,
+  "delivery": "2027.03.01~03.31",
+  "supplier": "포레스트",
+  "proof": "2027.03 공급",
+  "basis": "기준 수량과 계약단가로 계산",
+  "note": "표지 11.18, 검토문서 11.17, 보증자료 11.13. 공급량 ±10%.",
+  "unit": 390500
+ },
+ {
+  "id": "CHIP10",
+  "company": "에스지씨에너지",
+  "title": "에스지씨에너지 · 칩 10~12월 목재칩 P31",
+  "code": "SGCE-WCL-FOR20261028",
+  "date": "2026-10-28",
+  "status": "정산 대조",
+  "scope": "active",
+  "docs": [
+   {
+    "id": "8f28ca48626f63f49b",
+    "name": "SGC목재칩계약서.pdf",
+    "stage": "당초",
+    "period": "2026-10-28",
+    "path": "8.에스지씨에너지/SGC목재칩계약서.pdf",
+    "hash": "6cbc34273dc37ada1fe8ad1549d271cdf4d3c9182ea87e5692e950a474139849",
+    "size": 3759162,
+    "note": "SGCE-WCL-FOR20261028"
+   },
+   {
+    "id": "deb5010886b1849285",
+    "name": "GE-3 목재칩 월간 수분분석결과_포레스트(P31).pdf",
+    "stage": "품질",
+    "period": "2026-11",
+    "path": "8.에스지씨에너지/26년 11월 대금청구/우드칩/GE-3 목재칩 월간 수분분석결과_포레스트(P31).pdf",
+    "hash": "e8f0d29e1a15ccf15fc97fc5b04b903ee1716b0dc8794066afae35e70cf8b97f",
+    "size": 157480,
+    "note": ""
+   },
+   {
+    "id": "bd29363c08e7b3b9f9",
+    "name": "GE-3 목재칩 월간 수분분석결과_포레스트(P31).xlsx",
+    "stage": "품질",
+    "period": "2026-11",
+    "path": "8.에스지씨에너지/26년 11월 대금청구/우드칩/GE-3 목재칩 월간 수분분석결과_포레스트(P31).xlsx",
+    "hash": "211c9518692936bd672a2a5f2b7bc7eab85f4dc99595f899d9b745f230877f35",
+    "size": 55627,
+    "note": ""
+   },
+   {
+    "id": "72dcf404436e8a0809",
+    "name": "포레스트_P31_함수율_정산요약.pdf",
+    "stage": "품질",
+    "period": "2026-11",
+    "path": "8.에스지씨에너지/26년 11월 대금청구/우드칩/포레스트_P31_함수율_정산요약.pdf",
+    "hash": "421cadad367ed5fd02083d89238fa4a0b6ba863a2e73439ab20e89bb853979b4",
+    "size": 162659,
+    "note": ""
+   }
+  ],
+  "tons": 1500,
+  "progress": 169.15,
+  "amount": 288750000,
+  "delivery": "10.28~12.31",
+  "supplier": "포레스트",
+  "proof": "11.25 수금표",
+  "basis": "기준 수량과 계약단가로 계산",
+  "note": "수량 ±10%. 1쪽 148.79t과 G11 정산물량 169.15t의 범위 확인.",
+  "unit": 192500
+ },
+ {
+  "id": "REF32",
+  "company": "에스지씨에너지",
+  "title": "국내산 원계약",
+  "code": "",
+  "date": "2022.02~2031.01",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "c0a681c5276be6c28f",
+    "name": "★국내산 미이용 공급계약서_SGC에너지_80000MT_양사날인본_221108.pdf",
+    "stage": "과거 참고",
+    "period": "2022.02~2031.01",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/04.국내산 미이용 계약/211108 - SGC에너지 - 미이용 장기 8만톤/★국내산 미이용 공급계약서_SGC에너지_80000MT_양사날인본_221108.pdf",
+    "hash": "59478eaa4b9a42937296c348a07ff16f774fcc42775d956429b0cc493967f964",
+    "size": 420870,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "REF33",
+  "company": "에스지씨에너지",
+  "title": "단가 합의",
+  "code": "",
+  "date": "2022.04~2023.03",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "4fe11438f303c540a5",
+    "name": "220512_SGC에너지 국내산 미이용 합의서_양사 날인본.pdf",
+    "stage": "과거 참고",
+    "period": "2022.04~2023.03",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/04.국내산 미이용 계약/211108 - SGC에너지 - 미이용 장기 8만톤/계약_합의_공문/220512_SGC에너지 국내산 미이용 합의서_양사 날인본.pdf",
+    "hash": "fd11e46d2cd3be38ca4fa5a1cdc202c2c2f633fb31170b05c7d11296ad7f9715",
+    "size": 563332,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "REF34",
+  "company": "에스지씨에너지",
+  "title": "추가물량 합의",
+  "code": "",
+  "date": "2022.04~2023.03",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "6c62fa174ef57142f7",
+    "name": "220512_SGC에너지 국내산 미이용 합의서_양사 날인본.pdf",
+    "stage": "과거 참고",
+    "period": "2022.04~2023.03",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/04.국내산 미이용 계약/211108 - SGC에너지 - 미이용 장기 8만톤/계약_합의_공문/220512_SGC에너지 국내산 미이용 합의서_양사 날인본.pdf",
+    "hash": "fd11e46d2cd3be38ca4fa5a1cdc202c2c2f633fb31170b05c7d11296ad7f9715",
+    "size": 563332,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "REF35",
+  "company": "에스지씨에너지",
+  "title": "2023 변경",
+  "code": "",
+  "date": "2023.01~12",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "38a6bd8a143c483868",
+    "name": "SGC 목재펠릿 구매 공급계약 합의서_72000MT_230210.pdf",
+    "stage": "과거 참고",
+    "period": "2023.01~12",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/04.국내산 미이용 계약/211108 - SGC에너지 - 미이용 장기 8만톤/계약_합의_공문/SGC 목재펠릿 구매 공급계약 합의서_72000MT_230210.pdf",
+    "hash": "e3c48bbf279feed73f1427d952761a0d9943ff36915910d83ca0d94da7842993",
+    "size": 387838,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "REF36",
+  "company": "에스지씨에너지",
+  "title": "2024 변경",
+  "code": "",
+  "date": "2024.01~12",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "fe7275d2c54cbba090",
+    "name": "◆SGC에너지 국내산목재펠릿 구매공급계약서 _ 양사날인본.pdf",
+    "stage": "과거 참고",
+    "period": "2024.01~12",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/04.국내산 미이용 계약/211108 - SGC에너지 - 미이용 장기 8만톤/24년 계약 합의/◆SGC에너지 국내산목재펠릿 구매공급계약서 _ 양사날인본.pdf",
+    "hash": "9f01f6476028330801c43fe1b6d803b83778a4532dbceb5c012219f190024ea7",
+    "size": 386190,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "REF37",
+  "company": "에스지씨에너지",
+  "title": "선급금 약정",
+  "code": "",
+  "date": "2023.12~2024.11",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "9df1d026f80f38748e",
+    "name": "◆SGC에너지 국내산목재펠릿 구매공급계약서 _ 선급금 _  양사날인본.pdf",
+    "stage": "과거 참고",
+    "period": "2023.12~2024.11",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/04.국내산 미이용 계약/211108 - SGC에너지 - 미이용 장기 8만톤/24년 계약 합의/◆SGC에너지 국내산목재펠릿 구매공급계약서 _ 선급금 _  양사날인본.pdf",
+    "hash": "1208309f9441a3750ea10e61e56154c090782ee9dd4a81a3067d43a146a0d168",
+    "size": 471663,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "REF38",
+  "company": "에스지씨에너지",
+  "title": "국내산 추가",
+  "code": "",
+  "date": "2022.03",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "e7947a5a38607c4554",
+    "name": "SGC에너지 국내산 미이용 공급 계약서(SP)_220310_both signed.pdf",
+    "stage": "과거 참고",
+    "period": "2022.03",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/04.국내산 미이용 계약/211108 - SGC에너지 - 미이용 장기 8만톤/SGC에너지 국내산 미이용 공급 계약서(SP)_220310_both signed.pdf",
+    "hash": "5a62bd619fa5c485f1f4400254447d7f12db482485ce5a9d58730d563200e7ae",
+    "size": 2416232,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "REF39",
+  "company": "에스지씨에너지",
+  "title": "국내산 추가",
+  "code": "",
+  "date": "2022.03",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "7cc1d01d699f7930ec",
+    "name": "SGC에너지 국내산 미이용 공급 계약서(SP)_220329_both signed.pdf",
+    "stage": "과거 참고",
+    "period": "2022.03",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/04.국내산 미이용 계약/211108 - SGC에너지 - 미이용 장기 8만톤/SGC에너지 국내산 미이용 공급 계약서(SP)_220329_both signed.pdf",
+    "hash": "307629ad596bd333ab925728a1d6e2d6cec0d3479d2e2c7ec342261e14ead485",
+    "size": 2425908,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "REF40",
+  "company": "에스지씨에너지",
+  "title": "베트남산",
+  "code": "",
+  "date": "2023.07",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "47d777ec983b005059",
+    "name": "SGC에너지 수입산 목재펠릿 구매공급 계약서_에코에너지원_날인 스캔_230627.pdf",
+    "stage": "과거 참고",
+    "period": "2023.07",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/04-1.수입산 계약 _ 민간 발전소/SGC에너지/SGC에너지_3000MT_23년7월/SGC에너지 수입산 목재펠릿 구매공급 계약서_에코에너지원_날인 스캔_230627.pdf",
+    "hash": "9f529acfe34f90428c6b4a55a6f00c9bf997bc9dc3df99f1727f97ab8255bcee",
+    "size": 2679089,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "REF41",
+  "company": "에스지씨에너지",
+  "title": "베트남산",
+  "code": "",
+  "date": "2024.04",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "2d71d3bd19aeb07cd9",
+    "name": "SGC에너지 수입산목재펠릿 구매공급계약서_240308_양사날인본.pdf",
+    "stage": "과거 참고",
+    "period": "2024.04",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/04-1.수입산 계약 _ 민간 발전소/SGC에너지/SGC에너지_2000MT_24년4월 공급/SGC에너지 수입산목재펠릿 구매공급계약서_240308_양사날인본.pdf",
+    "hash": "32053bc1c7ffa9682b39c3b821b17686ab68da21cd347dc0431c527d66728db9",
+    "size": 3051348,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "REF42",
+  "company": "한국남동발전",
+  "title": "2022-SP10-1",
+  "code": "",
+  "date": "2022.05~12",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "df7f0ed2774d853baa",
+    "name": "220415_KOEN 2022-SP10_국내산미이용_20,000MT_계약서_양사날인본.pdf",
+    "stage": "과거 참고",
+    "period": "2022.05~12",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/04.국내산 미이용 계약/220502 - KOEN - 미이용 장기 20k 톤 (월2,500톤)_2022 SP10/220415_KOEN 2022-SP10_국내산미이용_20,000MT_계약서_양사날인본.pdf",
+    "hash": "660cfbcf8352fdc2bd097cf7b6791e37616668c90f6d624149773f2ed679f2c0",
+    "size": 13881213,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "REF43",
+  "company": "한국남동발전",
+  "title": "2022-SP16-1",
+  "code": "",
+  "date": "2022.08~12",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "da550f44192643347a",
+    "name": "220624_KOEN 2022-SP16_국내산미이용_5,000MT_계약서_양사날인본.pdf",
+    "stage": "과거 참고",
+    "period": "2022.08~12",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/04.국내산 미이용 계약/220624 - KOEN - 미이용 장기 5K 톤 (월 1,000톤)_2022 SP16/220624_KOEN 2022-SP16_국내산미이용_5,000MT_계약서_양사날인본.pdf",
+    "hash": "914b2770ed783de7243c1363e97e8834b26a24a14e0752e8932afc4585c2017f",
+    "size": 14620081,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "REF44",
+  "company": "에코에너지원",
+  "title": "2023-SP08",
+  "code": "",
+  "date": "2024.01",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "fb7963791a1b837dc7",
+    "name": "한국남동발전용 국내산 미이용 공급 계약서_SP08_양사날인완.pdf",
+    "stage": "과거 참고",
+    "period": "2024.01",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/08.발전소 입찰/01.남동발전/6.원산지통합-KOEN.YD-WOOD PELLET-2023-SP08~09/한국남동발전용 국내산 미이용 공급 계약서_SP08_양사날인완.pdf",
+    "hash": "0a5d3cfc8c77059b02a13109fc08eeea4b3a57eb26ba0da04547e09e2c3be33a",
+    "size": 806186,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "REF45",
+  "company": "에코에너지원",
+  "title": "2023-SP09",
+  "code": "",
+  "date": "2024.02",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "c7ed16a5cbfe598631",
+    "name": "한국남동발전용 국내산 미이용 공급 계약서_SP09_양사날인완.pdf",
+    "stage": "과거 참고",
+    "period": "2024.02",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/08.발전소 입찰/01.남동발전/6.원산지통합-KOEN.YD-WOOD PELLET-2023-SP08~09/한국남동발전용 국내산 미이용 공급 계약서_SP09_양사날인완.pdf",
+    "hash": "349df2fe3d9a040f8586ec3f072542b26e7f54f68548f4fbcc005e93351ee8d2",
+    "size": 775331,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "REF46",
+  "company": "에코에너지원",
+  "title": "2023-SP10",
+  "code": "",
+  "date": "2024.02",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "1cbe9f0dd287664386",
+    "name": "한국남동발전용 국내산 미이용 공급 계약서_SP10_ BOTH SIGNED.pdf",
+    "stage": "과거 참고",
+    "period": "2024.02",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/08.발전소 입찰/01.남동발전/7.원산지통합-KOEN.YD-WOOD PELLET-2023-SP10~11/한국남동발전용 국내산 미이용 공급 계약서_SP10_ BOTH SIGNED.pdf",
+    "hash": "7eb47849e21e669c2f46471c639742532bdab67534abaa613c76934cb93d57db",
+    "size": 837228,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "REF47",
+  "company": "에코에너지원",
+  "title": "2023-SP11",
+  "code": "",
+  "date": "2024.03",
+  "status": "과거 근거",
+  "scope": "reference",
+  "docs": [
+   {
+    "id": "c2c9704208d0d9e0d8",
+    "name": "한국남동발전용 국내산 미이용 공급 계약서_SP11_ BOTH SIGNED.pdf",
+    "stage": "과거 참고",
+    "period": "2024.03",
+    "path": "1.에코에너지원 자료/수입산 발전사 업무/Eco 우드펠릿/08.발전소 입찰/01.남동발전/7.원산지통합-KOEN.YD-WOOD PELLET-2023-SP10~11/한국남동발전용 국내산 미이용 공급 계약서_SP11_ BOTH SIGNED.pdf",
+    "hash": "6c8e1b9accc93d574b32e70372f7b6746201aa443e1001e489a46fb077f256d7",
+    "size": 831831,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "CMB01",
+  "company": "씨엠바이오매스코리아",
+  "title": "에코에너지원 · 산업용 펠릿 매입",
+  "code": "WP_3K_ECO_CMB_260109",
+  "date": "2026-01-09",
+  "status": "관련 계약",
+  "scope": "others",
+  "docs": [
+   {
+    "id": "eaa6df137b39f454e0",
+    "name": "산업용(연료용) 목재펠릿 공급 계약서-에코에너지원-draft_v4_CMB_날인본.pdf",
+    "stage": "당초",
+    "period": "2026-01-09",
+    "path": "11.계약서/씨엠바이오 계약서/산업용(연료용) 목재펠릿 공급 계약서-에코에너지원-draft_v4_CMB_날인본.pdf",
+    "hash": "382b42082c3ef037bdfed9c300f8d43c978a01016e9e4fbee1cd16547f80ea3a",
+    "size": 274883,
+    "note": "3,000t · 249,000원/t 부가세 별도. 2월 20일~4월 30일. 3쪽"
+   }
+  ],
+  "note": "3,000t · 249,000원/t 부가세 별도. 2월 20일~4월 30일. 3쪽"
+ },
+ {
+  "id": "CMB04",
+  "company": "씨엠바이오매스코리아",
+  "title": "에코에너지원 · 산업용 펠릿 매입",
+  "code": "WP_2.5K_ECO_CMB_260428",
+  "date": "2026-04-28",
+  "status": "관련 계약",
+  "scope": "others",
+  "docs": [
+   {
+    "id": "22272b4c1349873644",
+    "name": "씨엠바이오(연료용펠릿) 계약서.pdf",
+    "stage": "당초",
+    "period": "2026-04-28",
+    "path": "11.계약서/씨엠바이오 계약서/씨엠바이오(연료용펠릿) 계약서.pdf",
+    "hash": "ddfe33b0b2dd1a236b43ab6139daf1edce9561ef6f5ea858654aa38df8feba4d",
+    "size": 2336268,
+    "note": "2,500t · 250,000원/t 부가세 별도. 6월 3일~7월 7일. 3쪽"
+   }
+  ],
+  "note": "2,500t · 250,000원/t 부가세 별도. 6월 3일~7월 7일. 3쪽"
+ },
+ {
+  "id": "GREEN12",
+  "company": "그린숲",
+  "title": "포레스트 · 산림바이오매스 매입",
+  "code": "",
+  "date": "2026-12-09",
+  "status": "관련 계약",
+  "scope": "others",
+  "docs": [
+   {
+    "id": "512acac394094c76f1",
+    "name": "포레스트_그린숲_공급계약서__20261209.pdf",
+    "stage": "당초",
+    "period": "2026-12-09",
+    "path": "11.계약서/그린숲 계약서(울산)/포레스트_그린숲_공급계약서__20261209.pdf",
+    "hash": "8e88457fe0a52feee545ad0a92f6660a6f91a639ca3a5ce167befeeae15d7ebe",
+    "size": 1908473,
+    "note": "제4조 원목 70,500원/t · 가지목 55,500원/t 부가세 별도. 예상 8,000t"
+   }
+  ],
+  "note": "제4조 원목 70,500원/t · 가지목 55,500원/t 부가세 별도. 예상 8,000t"
+ },
+ {
+  "id": "BK02",
+  "company": "부건",
+  "title": "대한이앤이 · 운송",
+  "code": "",
+  "date": "2026-02-18",
+  "status": "관련 계약",
+  "scope": "others",
+  "docs": [
+   {
+    "id": "735bca9ae98eb2194b",
+    "name": "부건 운송계약서.pdf",
+    "stage": "당초",
+    "period": "2026-02-18",
+    "path": "11.계약서/부건 운송계약서/부건 운송계약서.pdf",
+    "hash": "d97437ba41524eff0cdf64fecb753a0ad50dc591f85e6a4015102901e3b495a3",
+    "size": 7866175,
+    "note": "운송계약서 4쪽"
+   }
+  ],
+  "note": "운송계약서 4쪽"
+ },
+ {
+  "id": "PW04",
+  "company": "피더블유그룹",
+  "title": "대한이앤이 · 운송",
+  "code": "",
+  "date": "2026-04-19",
+  "status": "관련 계약",
+  "scope": "others",
+  "docs": [
+   {
+    "id": "94cb80e604920c5778",
+    "name": "(주)피더블유 운송계약서.pdf",
+    "stage": "당초",
+    "period": "2026-04-19",
+    "path": "11.계약서/피더블유 운송계약서/(주)피더블유 운송계약서.pdf",
+    "hash": "26c7f316d28d03556cb870789ac037b27f64cfe79e2a99ceb3006fd68f5e3027",
+    "size": 151668,
+    "note": "4월 20일~7월 31일"
+   }
+  ],
+  "note": "4월 20일~7월 31일"
+ },
+ {
+  "id": "TK11",
+  "company": "티케이로지스",
+  "title": "대한이앤이 · 운송",
+  "code": "",
+  "date": "2026-11-24",
+  "status": "관련 계약",
+  "scope": "others",
+  "docs": [
+   {
+    "id": "7518d2fd5f9194650d",
+    "name": "대한-티케이물류 운송계약서.pdf",
+    "stage": "당초",
+    "period": "2026-11-24",
+    "path": "11.계약서/티케이물류/대한-티케이물류 운송계약서.pdf",
+    "hash": "926fd8b5614d85ac368176b96df6557570813ac9b87e1a7c7c9a9be7846082de",
+    "size": 114969,
+    "note": "2026년 11월 24일~2027년 11월 23일"
+   }
+  ],
+  "note": "2026년 11월 24일~2027년 11월 23일"
+ }
+]

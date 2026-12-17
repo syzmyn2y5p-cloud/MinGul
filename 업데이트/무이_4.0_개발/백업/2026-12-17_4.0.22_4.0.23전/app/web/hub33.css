@@ -1,0 +1,88 @@
+/* 월간 일정 및 업무점검 */
+.hh33{--a:#215997;--b:#116955;--c:#8a4e09;--d:#ab2c4d;--e:#6845ab;min-width:0;color:var(--ink);container-type:inline-size}
+html[data-theme=dark] .hh33{--a:#89c2ff;--b:#64e1bc;--c:#ffbe7c;--d:#ffa2b1;--e:#cab2ff}
+.hh33 .now{--ac:var(--b)}.hh33 .late{--ac:var(--d)}.hh33 .soon{--ac:var(--c)}.hh33 .plan{--ac:var(--a)}.hh33 .done{--ac:var(--mut)}
+#today33,#cal33,.content33{border-radius:15px;background:var(--surface);border:1px solid var(--line);padding:17px 20px;min-width:0;margin:0 0 16px}
+#today33{padding:14px 16px}
+.hh33 :is(.bar33,.tabs33,.ask33){display:flex;align-items:center;gap:7px;flex-wrap:wrap;width:auto;position:static;margin:0;padding:0;overflow:visible;background:none;border:none}
+.hh33 .bar33>b{font-size:17px;letter-spacing:-.03em;margin-right:auto;color:var(--ink)}
+.hh33 :is(.bar33,.tabs33,.days33,.ask33,.deadlines33,.items33,.rates33,.desk-title) button,#today33 button{appearance:none;border:1px solid var(--line);background:var(--surface2);border-radius:9px;color:var(--ink);cursor:pointer;letter-spacing:-.02em;display:inline-flex;justify-content:center;align-items:center;gap:6px;font-weight:600;font-size:14px;padding:8px 12px;line-height:1.4;height:auto;white-space:normal;text-align:left;min-width:0}
+.hh33 :is(button,input,select,textarea):focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.hh33 :is(.bar33,.ask33) :is(input,select),.hh33 textarea{background:var(--field);border:1px solid var(--field-line,var(--line));border-radius:9px;padding:9px 11px;width:auto;max-width:100%;color:var(--ink);font-size:15px}
+.hh33 textarea{width:100%;line-height:1.7;resize:vertical}
+.hh33 .bar33 button .i{width:16px;height:16px;color:var(--a)}
+.hh33 #due33,.hh33 #flow33,.fig33{display:grid;gap:9px;margin:12px 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.hh33 #due33{grid-template-columns:repeat(3,minmax(105px,1fr)) minmax(220px,2fr)}
+#today33 :is(#due33,#flow33)>button,.fig33>div{display:flex;align-items:flex-start;flex-direction:column;justify-content:center;line-height:1.35;padding:10px 14px;background:var(--surface2);border:1px solid var(--line2);border-radius:10px;overflow-wrap:anywhere}
+#today33 :is(#due33,#flow33)>button span,.fig33>div{color:var(--mut);font-size:13px}
+.hh33 :is(#due33,#flow33,.fig33) strong{font-variant-numeric:tabular-nums;font-size:clamp(17px,1.95cqw,23px);color:var(--ac,var(--a));line-height:1.2}
+#today33 #due33>button{background:color-mix(in srgb,var(--ac,var(--e)) 7%,var(--surface));border-color:color-mix(in srgb,var(--ac,var(--e)) 30%,var(--line2))}
+#today33 .lead33 b{font-size:15px;line-height:1.5;word-break:keep-all}
+#today33 .lead33 span{color:var(--e)!important}
+#today33 #flow33>button{background:var(--surface);padding:6px 13px;gap:4px}
+#today33 #flow33 strong{font-size:clamp(16px,1.6cqw,19px)}
+#today33 .ask33{border-top:1px solid var(--line2);padding-top:12px}
+#today33 .ask33 label{font-weight:700;display:flex;align-items:center;gap:8px;color:var(--e);padding-right:10px}
+#today33 .ask33 input{min-width:150px;flex:1}
+#today33 .ask33 button,.hh33 .bar33 :is(.add33,#start33,button[data-h33=add]),.hh33 .tabs33 [aria-pressed=true]{background:var(--brand-soft);color:var(--brand-ink);border-color:var(--a)}
+#today33 :is(#flow33,#due33)>small,.rates33{grid-column:1/-1}
+.rates33{display:flex;gap:6px;flex-wrap:wrap}.rates33 b{color:var(--b)}
+.hh33 small{font-size:13px;color:var(--mut);line-height:1.6;display:block}
+#hub33>.tabs33{margin:0 0 14px}.hh33 .calendar33{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(320px,1fr);gap:18px;align-items:start;margin:16px 0}
+.hh33 .days33{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;font-variant-numeric:tabular-nums}
+.days33>b{text-align:center;color:var(--mut);font-size:13px;padding:4px}
+.days33>b:first-child{color:var(--d)}.days33>b:nth-child(7){color:var(--a)}
+.manual33{padding:16px 18px 0;font-weight:700;color:var(--ink)}.manual33 small{margin-left:9px;font-weight:400;color:var(--mut)}
+#cal33 .days33 button{position:relative;background:var(--field);border:1px solid var(--line2);padding:7px 8px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;height:clamp(57px,6cqw,80px);align-content:start}
+#cal33 .days33 button:has(em){background:color-mix(in srgb,var(--ac) 9%,var(--surface))}
+#cal33 .days33 button.today b{background:var(--a);color:var(--surface);border-radius:12px;padding:0 4px}
+#cal33 .days33 button[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+.days33 span{display:block;max-width:100%;font-size:12px;color:var(--ac);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:6px}
+.days33 em{font-style:normal;position:absolute;right:5px;top:6px;font-size:12px;color:var(--ac)}
+#cal33 .tabs33 button{font-size:13px;padding:6px 9px}
+.deadlines33{margin-top:11px;max-height:380px;overflow:auto;display:grid;gap:7px}
+#cal33 .deadlines33 button{display:grid;width:100%;grid-template-columns:50px 1fr auto;gap:10px;background:var(--surface);padding:12px 10px}
+.deadlines33 strong{color:var(--ac);text-align:center;font-variant-numeric:tabular-nums}
+.deadlines33 div{min-width:0;overflow-wrap:anywhere}
+.deadlines33 b,.deadlines33 span{display:block;font-size:14px;line-height:1.6}.deadlines33 span{color:var(--a)}
+.hh33 :is(.bar33,.tabs33,.deadlines33,.items33,.days33,.desk-title) button:hover,#today33 button:hover,#today33 :is(#due33,#flow33)>button:hover,#cal33 .days33 button:hover,#cal33 .deadlines33 button:hover{border-color:var(--a);background:var(--brand-soft)}
+.hh33 .items33>div{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid var(--line);gap:4px 12px;padding:13px 0;overflow-wrap:anywhere}
+.hh33 .items33 span{color:var(--mut);grid-column:1/-1}
+.hh33 .content33>details{margin:12px 0}.hh33 .content33>details summary{cursor:pointer;color:var(--a)}
+.hh33 progress{width:100%;accent-color:var(--a)}
+@container (max-width:840px){.hh33 .calendar33{grid-template-columns:1fr}.hh33 #due33{grid-template-columns:repeat(3,minmax(0,1fr))}.hh33 #flow33,.hh33 .fig33{grid-template-columns:repeat(2,minmax(0,1fr))}.hh33 .lead33{grid-column:1/-1}}
+@container (max-width:520px){.hh33 #due33{grid-template-columns:1fr 1fr}.hh33 .lead33{grid-column:auto}.hh33 .days33 span{display:none}#cal33 .days33 em{top:30px;left:9px}.hh33 .ask33 label{width:100%}}
+@media print{#today33,#cal33 .bar33,#hub33>.tabs33{display:none}}
+
+.hh33 .items33{max-height:min(65vh,760px);overflow-y:auto;scrollbar-gutter:stable;margin-top:12px;padding-right:9px}
+.hh33 .items33 button{white-space:nowrap}
+.hh33 .items33 b{font-size:15px;line-height:1.55;word-break:keep-all}
+.hh33 .items33 span{line-height:1.65;font-size:14px}
+#today33 .bar33>button{font-size:13px;padding:7px 10px}
+#today33 .bar33>b{font-size:16px}
+#today33 .rates33 button{font-size:13px;margin:0;padding:5px 10px}
+
+/* 총액과 입금처를 같은 기준으로 표시하되 계획과 원장 청구 잔액은 섞지 않는다. */
+#cash332 .pay345,#cal33 .days33 .pay345{display:grid;gap:1px;min-width:0;width:100%;max-width:100%;margin:0;line-height:1.32;font-size:.85rem;text-overflow:clip;overflow:visible;color:var(--ink);font-weight:620;word-break:keep-all;overflow-wrap:anywhere;white-space:normal}
+#cash332 .pay345>span,#cal33 .days33 .pay345>span{display:block;overflow:visible;white-space:normal;letter-spacing:-.02em;text-overflow:clip;color:var(--ink);margin:0;font-size:inherit}
+#cash332 .pay345>strong,#cal33 .days33 .pay345>strong{display:block;color:var(--c2);font-variant-numeric:tabular-nums;font-size:.86rem;font-weight:740;letter-spacing:-.02em}
+#cash332 .pay345>small,#cal33 .days33 .pay345>small{color:var(--warn);font-weight:640;font-size:.76rem;line-height:1.35}
+#cal33 .days33 .pay345.bill345>strong{color:var(--a)}
+#cal33 .days33 .pay345+.pay345,#cash332 .pay345+.pay345{border-top:1px solid var(--line);padding-top:.32rem;margin-top:.25rem}
+#cal33 .calendar33.has-plan{grid-template-columns:minmax(0,1fr) 21rem}
+#cal33 .calendar33.has-plan .days33 button{height:auto;min-height:3.9rem;padding:6px;gap:3px}
+#cal33 .days33 button.with-plan{background:color-mix(in srgb,var(--b) 7%,var(--surface))}
+#cal33 .days33 .pay-label345{font-size:.77rem;margin:0;font-weight:650;line-height:1.32;color:var(--b)}
+#cal33 .deadlines33 .pay-value345{font-weight:740;color:var(--b)}
+#cal33 .calendar33.has-plan .deadlines33{max-height:34rem}
+#cal33 .calendar33.has-plan .deadlines33 button{align-items:start;grid-template-columns:3.4rem minmax(0,1fr) auto;gap:.45rem}
+@container (max-width:1380px){
+ #cal33 .calendar33.has-plan{grid-template-columns:minmax(0,1fr)}
+ #cal33 .calendar33.has-plan .deadlines33{grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));align-items:stretch;max-height:27rem}
+}
+@container (max-width:965px){
+ #cal33 .calendar33.has-plan .days33{overflow-x:auto;grid-template-columns:repeat(7,minmax(132px,1fr));padding-bottom:.3rem;scroll-snap-type:x proximity}
+ #cal33 .calendar33.has-plan .days33 button{scroll-snap-align:start}
+ #cal33 .calendar33.has-plan .days33 em{left:auto;right:6px;top:6px}
+ #cal33 .calendar33.has-plan .days33 button>span{display:block}
+}

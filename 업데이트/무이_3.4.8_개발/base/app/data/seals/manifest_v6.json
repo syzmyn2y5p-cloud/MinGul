@@ -1,0 +1,50 @@
+{
+  "forest": {
+    "applicant": {
+      "asset": "forest_applicant.png",
+      "sha256": "cad8f087b0af7ba530eed61f5fd777fb228e12eb914e8a752b5e037eb4e617b1",
+      "sourcePath": "13.미이용 수집신청서/포레스트/미이용 산림바이오매스 수집신고 - 김제시 포레스트/미이용산림바이오매스 수집신고 - 김제시 생활권 방제사업지 일원.xlsx",
+      "sourceSha256": "db0fe7b2569a0694f213b7f5a735f923f32db30fc4cc5c3b6806952170f6b1bc",
+      "sheet": "허가신청서",
+      "anchor": "L37",
+      "sourcePart": "xl/media/image1.png",
+      "identityCell": "D8",
+      "displayName": "포레스트 주식회사"
+    },
+    "delegate": {
+      "asset": "forest_delegate.png",
+      "sha256": "a416e737acc7daca866cfd9303b612e54bdba4c9986a5e55d4fc1a92e587f72d",
+      "sourcePath": "13.미이용 수집신청서/포레스트/미이용 산림바이오매스 수집신고 - 김제시 포레스트/미이용산림바이오매스 수집신고 - 김제시 생활권 방제사업지 일원.xlsx",
+      "sourceSha256": "db0fe7b2569a0694f213b7f5a735f923f32db30fc4cc5c3b6806952170f6b1bc",
+      "sheet": "위임장 ",
+      "anchor": "AA42",
+      "sourcePart": "xl/media/image3.png",
+      "identityCell": "J19",
+      "displayName": "포레스트 주식회사"
+    }
+  },
+  "jeonju": {
+    "applicant": {
+      "asset": "jeonju.png",
+      "sha256": "05f481c0a627a39ca8b355c12a04212d90675ce70943e0b3c2ca2463cc180b55",
+      "sourcePath": "12.미이용 수집 샘플/미이용산림바이오매스 수집신고 - AI 샘플2.xlsx",
+      "sourceSha256": "d8630dbae605c2b1f06c2f6445575705b9b4a9789c0711307545d43b9ed1e1ea",
+      "sheet": "허가신청서",
+      "anchor": "L37",
+      "sourcePart": "xl/media/image1.png",
+      "identityCell": "D8",
+      "displayName": "유한회사 전주원목"
+    },
+    "delegate": {
+      "asset": "jeonju.png",
+      "sha256": "05f481c0a627a39ca8b355c12a04212d90675ce70943e0b3c2ca2463cc180b55",
+      "sourcePath": "12.미이용 수집 샘플/미이용산림바이오매스 수집신고 - AI 샘플2.xlsx",
+      "sourceSha256": "d8630dbae605c2b1f06c2f6445575705b9b4a9789c0711307545d43b9ed1e1ea",
+      "sheet": "위임장 ",
+      "anchor": "AA42",
+      "sourcePart": "xl/media/image1.png",
+      "identityCell": "J19",
+      "displayName": "유한회사 전주원목"
+    }
+  }
+}

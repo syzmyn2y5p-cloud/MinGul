@@ -1,0 +1,2339 @@
+{
+ "collect/미이용산림바이오매스 수집신고 - [고창군] 고창읍 석정리 산102": {
+  "mode": "collect",
+  "name": "미이용산림바이오매스 수집신고 - [고창군] 고창읍 석정리 산102",
+  "sig": "bd6fc659850098b6c7b9fc17472f6c0f80d4c490640f66687cf2781c085eb664",
+  "count": 2,
+  "vendor": "전주원목",
+  "reader": "3.4.6",
+  "state": "check",
+  "id": "9ab877c26127485e920e7ba5c43b206d",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 고창군 고창읍 석정리 산102.xlsx",
+  "hash": "7ee2e1f5cf9361871ed16c775b0a6c165ad850a325d81e289896db49b2109caf",
+  "pdf": true,
+  "audit": {
+   "site": "전북 고창군 고창읍 석정리 산102",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "최초 벌채·매각 시행일"
+   ],
+   "excluded": 0,
+   "attached": 2,
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 610.77339,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림녹지과-12638",
+    "permitDate": null,
+    "fellingCount": 15300,
+    "fellingAreaM2": 80000,
+    "collectAreaM2": 80000
+   }
+  },
+  "message": "엑셀 · PDF · 입력값 확인 필요 · 첨부 근거가 서로 다른 항목 1건 · 확인 1건 · 최초 벌채·매각 시행일",
+  "output": "작성결과/수집신고/미이용산림바이오매스 수집신고 - [고창군] 고창읍 석정리 산102/20261214-155435-bd6fc659",
+  "at": "2026-12-14 15:54:35"
+ },
+ "collect/미이용산림바이오매스 수집신고 - [고창군] 아산면 남산리 산92": {
+  "mode": "collect",
+  "name": "미이용산림바이오매스 수집신고 - [고창군] 아산면 남산리 산92",
+  "sig": "3bd04b3f31d5cd03d59eacf32152bfb709f215f6bd5f4773e2dda1a058acb39f",
+  "count": 2,
+  "vendor": "전주원목",
+  "reader": "3.4.6",
+  "state": "check",
+  "id": "44b3d7e8bc8540bdae3fa1614705f484",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 고창군 아산면 남산리 산92.xlsx",
+  "hash": "66f53e67217a95d161bf4836d6c65cea40141e6d9211e2fe2e27595a5c7d2a7d",
+  "pdf": true,
+  "audit": {
+   "site": "전북 고창군 아산면 남산리 산92",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "벌채목적",
+    "수집면적(㎡)",
+    "위임인 생년월일",
+    "위임인 주소",
+    "벌채면적(㎡)",
+    "수량표 측정행",
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 2,
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": null,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림녹지과-13087",
+    "permitDate": "2026-07-14",
+    "fellingCount": 233.0,
+    "fellingAreaM2": null,
+    "collectAreaM2": null
+   }
+  },
+  "message": "엑셀 · PDF · 입력값 확인 필요 · 확인 7건 · 벌채목적, 수집면적(㎡), 위임인 생년월일",
+  "output": "작성결과/수집신고/미이용산림바이오매스 수집신고 - [고창군] 아산면 남산리 산92/20261214-155444-3bd04b3f",
+  "at": "2026-12-14 15:54:44"
+ },
+ "collect/미이용산림바이오매스 수집신고 - [고흥군] 대서면 송강리 산32, 대서면 상남리 산89-1": {
+  "mode": "collect",
+  "name": "미이용산림바이오매스 수집신고 - [고흥군] 대서면 송강리 산32, 대서면 상남리 산89-1",
+  "sig": "2bd0822e4762ed43c3f6b825caac554e609f5c769806090f466524b63f77494b",
+  "count": 1,
+  "vendor": "전주원목",
+  "reader": "3.4.6",
+  "state": "check",
+  "id": "6252ec559b3649d78af17f6a05a23550",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전남 고흥군 대서면 송강리 산32.xlsx",
+  "hash": "bb4156de0129f5af7164f9909bc57fa0668f89ebff609baee2641d25bed8329c",
+  "pdf": true,
+  "audit": {
+   "site": "전남 고흥군 대서면 송강리 산32",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "수집기간",
+    "최종 벌채기간",
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 1,
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 421.3605518,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림정원과-7635",
+    "permitDate": "2026-04-22",
+    "fellingCount": 6463.0,
+    "fellingAreaM2": 86000,
+    "collectAreaM2": 86000
+   }
+  },
+  "message": "엑셀 · PDF · 입력값 확인 필요 · 첨부 근거가 서로 다른 항목 5건 · 확인 3건 · 수집기간, 최종 벌채기간, 위임자 도장",
+  "output": "작성결과/수집신고/미이용산림바이오매스 수집신고 - [고흥군] 대서면 송강리 산32, 대서면 상남리 산89-1/20261214-155453-2bd0822e",
+  "at": "2026-12-14 15:54:53"
+ },
+ "collect/미이용산림바이오매스 수집신고 - [고흥군] 두원면 풍류리 산58-1": {
+  "mode": "collect",
+  "name": "미이용산림바이오매스 수집신고 - [고흥군] 두원면 풍류리 산58-1",
+  "sig": "064fd3792c32032db4651096c8090650cc7a1bd82d12d6479c9d6eac1a56e846",
+  "count": 1,
+  "vendor": "전주원목",
+  "reader": "3.4.6",
+  "state": "check",
+  "id": "b535879f3c7a43cca88ad96442b275b9",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전남 고흥군 두원면 풍류리 산58-1.xlsx",
+  "hash": "d551fd1eed0c3998c547b38228bb6581de4ed9c15f96413192340199b3dfd8e8",
+  "pdf": true,
+  "audit": {
+   "site": "전남 고흥군 두원면 풍류리 산58-1",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "수집기간",
+    "최종 벌채기간",
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 1,
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 120.30993600750001,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림정원과-9357",
+    "permitDate": "2026-05-19",
+    "fellingCount": 1015.0,
+    "fellingAreaM2": 14100,
+    "collectAreaM2": 14100
+   }
+  },
+  "message": "엑셀 · PDF · 입력값 확인 필요 · 첨부 근거가 서로 다른 항목 2건 · 확인 3건 · 수집기간, 최종 벌채기간, 위임자 도장",
+  "output": "작성결과/수집신고/미이용산림바이오매스 수집신고 - [고흥군] 두원면 풍류리 산58-1/20261214-155502-064fd379",
+  "at": "2026-12-14 15:55:02"
+ },
+ "collect/전주원목": {
+  "mode": "collect",
+  "name": "전주원목",
+  "sig": "1ed314d96ed6cc5226a38c3f30cc645f6a9bff544115f605b2d7e12319696983",
+  "count": 44,
+  "vendor": "전주원목",
+  "reader": "3.4.6",
+  "state": "check",
+  "id": "338ef36260fc443aab1656c98512789d",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 임실군 청웅면 옥석리 산221.xlsx",
+  "hash": "33abe9693b38e83531fe3cee86a11b9c4eb2a5745270f1120bd7bf14741d7157",
+  "pdf": true,
+  "audit": {
+   "site": "전북 임실군 청웅면 옥석리 산221",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "수리 재적(㎥)",
+    "위임자 도장",
+    "앞뒤 수량 대조"
+   ],
+   "excluded": 2,
+   "attached": 42,
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 1634.8117366549998,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림정원과-7635",
+    "permitDate": "2026-04-22",
+    "fellingCount": 735,
+    "fellingAreaM2": 30000,
+    "collectAreaM2": 30000
+   }
+  },
+  "message": "엑셀 · PDF · 판독 확인 2건 · 입력값 확인 필요 · 첨부 근거가 서로 다른 항목 16건 · 확인 3건 · 수리 재적(㎥), 위임자 도장, 앞뒤 수량 대조 · 동일 사본 2건 중복 집계 방지",
+  "output": "작성결과/수집신고/전주원목/20261214-155657-1ed314d9",
+  "at": "2026-12-14 15:56:57"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [고창군] 고창읍 석정리 산102": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [고창군] 고창읍 석정리 산102",
+  "sig": "118af9ea63f825815d58c32843da7e104431e6a721e56c10b42c3b7cec2d7e84",
+  "count": 2,
+  "vendor": "전주원목",
+  "reader": "4.0.4",
+  "inputs": "5645ebba7f3cbed053eb2dc98a44dd0c1155f464e1a0759a79d75cee2cd82378",
+  "state": "ready",
+  "id": "adcaac6edbb64fd09769c8d292f3c320",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 고창군 고창읍 석정리 산102.xlsx",
+  "hash": "fbcccc642e843d55e8b768ddeb4b89014818ce3aca6479c8ef889c068a682a39",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문 및 신고수리증 - 전북 고창군 고창읍 석정리 산102.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료 - 전북 고창군 고창읍 석정리 산102.xls",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "audit": {
+   "site": "전북 고창군 고창읍 석정리 산102",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [],
+   "excluded": 0,
+   "attached": 2,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": true,
+      "text": "빈칸 없음"
+     },
+     {
+      "name": "수량표",
+      "ok": true,
+      "text": "계산 완료"
+     },
+     {
+      "name": "도장",
+      "ok": true,
+      "text": "모두 넣음"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [],
+    "auto": [
+     "수량표 전체본수: 표준지 추계 4,248본과 공문 15,300본이 달라 공문 값을 적었습니다(자동 판단)."
+    ],
+    "scanned": 2,
+    "blanks": 0,
+    "seals": 0,
+    "stage": "done",
+    "stageLabel": "제출 준비 완료"
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 610.77339,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림녹지과-12638",
+    "permitDate": "2026-07-13",
+    "fellingCount": 15300,
+    "fellingAreaM2": 80000,
+    "collectAreaM2": 80000
+   }
+  },
+  "message": "엑셀 · PDF · 제출 준비 완료 · 자동 판단 1건",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [고창군] 고창읍 석정리 산102/20261216-100130-118af9ea",
+  "at": "2026-12-16 10:01:30"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [고창군] 아산면 남산리 산92": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [고창군] 아산면 남산리 산92",
+  "sig": "e473982523a7b3064b7443a14f3c600f99ae4423d8e8a47797f54f7468e2fe4c",
+  "count": 2,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "fe64de08645038b6679f97b9a669dbdcf9222d807e7064cc885ac6194c8e7889",
+  "letters405": "",
+  "state": "check",
+  "id": "7783c44945b84cf2bd1225a64c9fdb61",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 고창군 아산면 남산리 산92.xlsx",
+  "hash": "e04dc77c224768e4ba24ac1e6e69b4eab9340a14c64c7828fe1a2a1b2f2e4e8e",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문 및 신고수리증 - 전북 고창군 아산면 남산리 산92.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료 - 전북 고창군 아산면 남산리 산92.pdf",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "audit": {
+   "site": "전북 고창군 아산면 남산리 산92",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "수량표 측정행",
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 2,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": true,
+      "text": "빈칸 없음"
+     },
+     {
+      "name": "수량표",
+      "ok": false,
+      "text": "측정행 못 읽음"
+     },
+     {
+      "name": "도장",
+      "ok": false,
+      "text": "파일 없음 1개"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "seal",
+      "item": "위임자 도장",
+      "why": "16.원재료 업체 도장 폴더에 ‘김종남’ 이름의 도장 파일이 없습니다.",
+      "fix": "16.원재료 업체 도장 폴더에 ‘김종남’ 이름의 도장 파일(png·jpg, 파일 이름 = 이름)을 넣으면 자동으로 다시 작성합니다. 도장은 새로 만들지 않습니다."
+     },
+     {
+      "kind": "qty",
+      "item": "수량표 측정행",
+      "why": "기초자료의 매목조사표(경급·수고·본수) 또는 표준지면적을 읽지 못해 수량표를 계산하지 못했습니다.",
+      "fix": "매목조사 엑셀 파일이나 더 선명한 스캔(PDF)을 이 현장 폴더에 넣으면 자동으로 다시 작성합니다."
+     }
+    ],
+    "auto": [],
+    "scanned": 2,
+    "blanks": 0,
+    "seals": 1,
+    "stage": "qty",
+    "stageLabel": "수량표 미완성",
+    "stageNote": "",
+    "ready405": false
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": null,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림녹지과-13087",
+    "permitDate": "2026-07-14",
+    "fellingCount": 233.0,
+    "fellingAreaM2": 28200,
+    "collectAreaM2": 28200
+   }
+  },
+  "message": "엑셀 · PDF · 수량표 미완성 · 위임자 도장, 수량표 측정행",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [고창군] 아산면 남산리 산92/20261216-143837-e4739825",
+  "at": "2026-12-16 14:38:37"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [고흥군] 대서면 송강리 산32, 대서면 상남리 산89-1": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [고흥군] 대서면 송강리 산32, 대서면 상남리 산89-1",
+  "sig": "ba611bc1cad708039eca31fc43c3a4bb5f1bc378e49287ed2de2f86079761067",
+  "count": 1,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "96b050c8bdf133aee7fe044195e16333dab6b1942bfdacd59682b1c540703699",
+  "letters405": "",
+  "state": "check",
+  "id": "bfc381c139964f2884394d54052c49d3",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전남 고흥군 대서면 송강리 산32.xlsx",
+  "hash": "dc3e7b51864e28d82060255ffd7d069d66eda27a670b36bc8dfd3430f443b008",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문,신고수리증,기초자료 - 전남 고흥군 대서면 송강리 산32.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "audit": {
+   "site": "전남 고흥군 대서면 송강리 산32",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 1,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": true,
+      "text": "빈칸 없음"
+     },
+     {
+      "name": "수량표",
+      "ok": false,
+      "text": "계산 완료"
+     },
+     {
+      "name": "도장",
+      "ok": false,
+      "text": "파일 없음 1개"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "seal",
+      "item": "위임자 도장",
+      "why": "16.원재료 업체 도장 폴더에 ‘여산송씨’ 이름의 도장 파일이 없습니다.",
+      "fix": "16.원재료 업체 도장 폴더에 ‘여산송씨’ 이름의 도장 파일(png·jpg, 파일 이름 = 이름)을 넣으면 자동으로 다시 작성합니다. 도장은 새로 만들지 않습니다."
+     },
+     {
+      "kind": "check",
+      "item": "수리증 19쪽 사업면적 85,767㎡와 재적조서 9쪽 86,000㎡가 …",
+      "why": "수리증 19쪽 사업면적 85,767㎡와 재적조서 9쪽 86,000㎡가 달라 조사 면적 기준의 계산값은 검토용입니다. 수리증 19쪽 합계 재적 판독이 불분명해 조사서 21쪽 예정량 627.42㎥를 대조해야 합니다. 해송 재적조서 9쪽 130본과 매목야장 11쪽 127본이 다릅니다. 제출 전 원자료를 확인하세요.",
+      "fix": ""
+     },
+     {
+      "kind": "check",
+      "item": "수량표 재적 표준지 산출과 차이가 큽니다",
+      "why": "수량표 재적 표준지 산출과 차이가 큽니다. 면적과 측정행을 확인하세요. · 표준지 산출 832.3037㎥ · 소반·기초자료 7.42㎥ · 차이 -824.8837㎥",
+      "fix": ""
+     },
+     {
+      "kind": "check",
+      "item": "수집 예정량",
+      "why": "수집 예정량 421.36t이 공문 벌채 재적 7.42㎥의 56.8배입니다. 수량표 표준지 면적·측정행이 원본과 다르게 읽혔을 수 있습니다.",
+      "fix": "기초자료의 표준지 수·표준지 면적이 적힌 쪽을 더 선명하게 넣거나 매목조사 엑셀을 넣으면 자동으로 다시 작성합니다."
+     },
+     {
+      "kind": "check",
+      "item": "자료끼리 다른 값",
+      "why": "벌채 본수 · 공문,신고수리증,기초자료 - 전남 고흥군 대서면 송강리 산32.pdf · 9쪽 벌채 본수 등 같은 우선순위의 값이 달라 원문 확인이 필요합니다.",
+      "fix": ""
+     }
+    ],
+    "auto": [
+     "수허가자 주소: 자료마다 다르게 읽혀 신고수리증·공문 기준 ‘전남 고흥군 대서면 상남남양길 28-4’로 적었습니다.",
+     "수허가자 또는 매수자: 자료마다 다르게 읽혀 신고수리증·공문 기준 ‘여산송씨’로 적었습니다.",
+     "수허가자를 신고수리증의 신고인으로 적었습니다(앞서 다른 쪽에서 읽힌 ‘(사업자)께서는’은 쓰지 않음)."
+    ],
+    "scanned": 2,
+    "blanks": 0,
+    "seals": 1,
+    "stage": "check",
+    "stageLabel": "수량 대조 4건",
+    "stageNote": "",
+    "ready405": false
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 421.3605518,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림정원과-7635",
+    "permitDate": "2026-04-22",
+    "fellingCount": 6463.0,
+    "fellingAreaM2": 86000,
+    "collectAreaM2": 86000
+   }
+  },
+  "message": "엑셀 · PDF · 수량 대조 4건 · 위임자 도장, 수리증 19쪽 사업면적 85,767㎡와 재적조서 9쪽 86,000㎡가 …, 수량표 재적 표준지 산출과 차이가 큽니다, 수집 예정량 외 1건 · 자동 판단 3건",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [고흥군] 대서면 송강리 산32, 대서면 상남리 산89-1/20261216-143846-ba611bc1",
+  "at": "2026-12-16 14:38:46"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [고흥군] 두원면 풍류리 산58-1": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [고흥군] 두원면 풍류리 산58-1",
+  "sig": "133a88bb98855429ab32114f5b15730043a627941fcef2e2ef11a8d5ab6c6938",
+  "count": 1,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "05934b9eb5c82b5da24d6afb9a02f7dd9b43b5ca13d02508326cea40b7f3602a",
+  "letters405": "",
+  "state": "check",
+  "id": "4c694c2ca13d4ecf907ef3a328a2d92e",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전남 고흥군 두원면 풍류리 산58-1.xlsx",
+  "hash": "eb5f60f77d40caa89f1bd25b34ef50957a0d4fa3dfb04a1a8cc9fe6511e958dd",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문,신고수리증,기초자료 - 전남 고흥군 두원면 풍류리 산58-1.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "audit": {
+   "site": "전남 고흥군 두원면 풍류리 산58-1",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 1,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": true,
+      "text": "빈칸 없음"
+     },
+     {
+      "name": "수량표",
+      "ok": false,
+      "text": "계산 완료"
+     },
+     {
+      "name": "도장",
+      "ok": false,
+      "text": "파일 없음 1개"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "seal",
+      "item": "위임자 도장",
+      "why": "16.원재료 업체 도장 폴더에 ‘김태수’ 이름의 도장 파일이 없습니다.",
+      "fix": "16.원재료 업체 도장 폴더에 ‘김태수’ 이름의 도장 파일(png·jpg, 파일 이름 = 이름)을 넣으면 자동으로 다시 작성합니다. 도장은 새로 만들지 않습니다."
+     },
+     {
+      "kind": "check",
+      "item": "수리증 1쪽 사업면적 14,099㎡와 재적조서 13쪽 14,100㎡가 …",
+      "why": "수리증 1쪽 사업면적 14,099㎡와 재적조서 13쪽 14,100㎡가 달라 조사 면적 기준의 계산값은 검토용입니다. 소반 표기가 다릅니다. 수리증 1쪽은 1-0-1, 산림조사야장 12쪽은 1-0-2입니다.",
+      "fix": ""
+     },
+     {
+      "kind": "check",
+      "item": "수량표 재적 표준지 산출과 차이가 큽니다",
+      "why": "수량표 재적 표준지 산출과 차이가 큽니다. 면적과 측정행을 확인하세요. · 표준지 산출 258.9112㎥ · 소반·기초자료 204.86㎥ · 차이 -54.0512㎥",
+      "fix": ""
+     },
+     {
+      "kind": "check",
+      "item": "자료끼리 다른 값",
+      "why": "벌채 본수 · 공문,신고수리증,기초자료 - 전남 고흥군 두원면 풍류리 산58-1.pdf · 13쪽 벌채 본수 등 같은 우선순위의 값이 달라 원문 확인이 필요합니다.",
+      "fix": ""
+     }
+    ],
+    "auto": [
+     "수허가자를 신고수리증의 신고인으로 적었습니다(앞서 다른 쪽에서 읽힌 ‘(사업자)께서는’은 쓰지 않음).",
+     "허가(신고) 번호·일자는 가장 최근 벌채 공문 산림정원과-10648(2026.06.10)로 적었습니다. 앞 공문 산림정원과-9357(2026.05.19) 13번 제출본(옥석리·율천리)처럼 기간연기 공문이 있으면 그 번호를 씁니다(자동 판단)."
+    ],
+    "scanned": 2,
+    "blanks": 0,
+    "seals": 1,
+    "stage": "check",
+    "stageLabel": "수량 대조 3건",
+    "stageNote": "",
+    "ready405": false
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 120.30993600750001,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림정원과-10648",
+    "permitDate": "2026-06-10",
+    "fellingCount": 1015.0,
+    "fellingAreaM2": 14100,
+    "collectAreaM2": 14100
+   }
+  },
+  "message": "엑셀 · PDF · 수량 대조 3건 · 위임자 도장, 수리증 1쪽 사업면적 14,099㎡와 재적조서 13쪽 14,100㎡가 …, 수량표 재적 표준지 산출과 차이가 큽니다, 자료끼리 다른 값 · 자동 판단 2건",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [고흥군] 두원면 풍류리 산58-1/20261216-143854-133a88bb",
+  "at": "2026-12-16 14:38:54"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [곡성군] 오산면 율천리 산132-1": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [곡성군] 오산면 율천리 산132-1",
+  "sig": "6e67550960088086e4d28cea4d2543a3bc56a50bb6a204a273cd44820adf42df",
+  "count": 3,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "336e021aabffd351c104189ed788fb9be4ab8e15949919596baacbef6f44dce9",
+  "letters405": "",
+  "state": "ready",
+  "id": "b8b27bcc8ada4264993cab3dde77e6f0",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전남 곡성군 오산면 율천리 산132-1.xlsx",
+  "hash": "04b515b06856b84e9afe1d3d515e022e809aa5639420036839e9ee4dc3eca549",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문 및 신고수리증 - 전남 곡성군 오산면 율천리 산132-1.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "공문 및 신고수리증(연장) - 전남 곡성군 오산면 율천리 산132-1.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료 - 전남 곡성군 오산면 율천리 산132-1.xls",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "audit": {
+   "site": "전남 곡성군 오산면 율천리 산132-1",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 3,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": true,
+      "text": "빈칸 없음"
+     },
+     {
+      "name": "수량표",
+      "ok": true,
+      "text": "계산 완료"
+     },
+     {
+      "name": "도장",
+      "ok": false,
+      "text": "파일 없음 1개"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "seal",
+      "item": "위임자 도장",
+      "why": "16.원재료 업체 도장 폴더에 ‘정훈으’ 이름의 도장 파일이 없습니다.",
+      "fix": "16.원재료 업체 도장 폴더에 ‘정훈으’ 이름의 도장 파일(png·jpg, 파일 이름 = 이름)을 넣으면 자동으로 다시 작성합니다. 도장은 새로 만들지 않습니다."
+     }
+    ],
+    "auto": [
+     "허가(신고) 번호·일자는 가장 최근 벌채 공문 산림과-73(2026.07.03)로 적었습니다. 13번 제출본(옥석리·율천리)처럼 기간연기 공문이 있으면 그 번호를 씁니다(자동 판단)."
+    ],
+    "scanned": 1,
+    "blanks": 0,
+    "seals": 1,
+    "stage": "seal",
+    "stageLabel": "제출 준비 완료",
+    "stageNote": "도장 파일 1개 남음",
+    "ready405": true
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 717.444188125,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림과-73",
+    "permitDate": "2026-07-03",
+    "fellingCount": 9776.0,
+    "fellingAreaM2": 98000,
+    "collectAreaM2": 98000
+   }
+  },
+  "message": "엑셀 · PDF · 제출 준비 완료 · 도장 파일 1개 남음 · 위임자 도장 · 자동 판단 1건",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [곡성군] 오산면 율천리 산132-1/20261216-143902-6e675509",
+  "at": "2026-12-16 14:39:02"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [남원시] 대강면 수홍리 산113": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [남원시] 대강면 수홍리 산113",
+  "sig": "1ba602e7e4e950ad288cba3811f8b0c95569b29dfe5101b4ebd035dabbc1917b",
+  "count": 2,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "773f834c88272899644500a7e271fbbad30652ec286b02d34073f1d55f4f4c9a",
+  "letters405": "",
+  "state": "check",
+  "id": "ec25cdf56ab345ffb5d7466479f27e92",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 남원시 대강면 수홍리 산113.xlsx",
+  "hash": "9103036aa8d71024985adedf63071094d1acb00c5d0891242ed43cf9fed4aa6b",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문 및 신고수리증 - 전북 남원시 대강면 수홍리 산113.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료 - 전북 남원시 대강면 수홍리 산113.pdf",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "audit": {
+   "site": "전북 남원시 대강면 수홍리 산113",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "허가(신고) 일자",
+    "수량표 측정행",
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 2,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": false,
+      "text": "빈칸 1칸"
+     },
+     {
+      "name": "수량표",
+      "ok": false,
+      "text": "측정행 못 읽음"
+     },
+     {
+      "name": "도장",
+      "ok": false,
+      "text": "파일 없음 1개"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "blank",
+      "item": "허가(신고) 일자",
+      "why": "공문의 시행일이 직인·도장에 가려 읽히지 않았습니다. 함께 철된 산림녹지과-2869(2026.02.03)는 사업기간보다 넉 달가량 앞선 다른 공문이라 쓰지 않았습니다.",
+      "fix": "이 값이 적힌 공문·신고수리증·허가증을 현장 폴더에 넣으면 자동으로 채웁니다."
+     },
+     {
+      "kind": "seal",
+      "item": "위임자 도장",
+      "why": "16.원재료 업체 도장 폴더에 ‘박채성’ 이름의 도장 파일이 없습니다.",
+      "fix": "16.원재료 업체 도장 폴더에 ‘박채성’ 이름의 도장 파일(png·jpg, 파일 이름 = 이름)을 넣으면 자동으로 다시 작성합니다. 도장은 새로 만들지 않습니다."
+     },
+     {
+      "kind": "qty",
+      "item": "수량표 측정행",
+      "why": "기초자료의 매목조사표(경급·수고·본수) 또는 표준지면적을 읽지 못해 수량표를 계산하지 못했습니다.",
+      "fix": "매목조사 엑셀 파일이나 더 선명한 스캔(PDF)을 이 현장 폴더에 넣으면 자동으로 다시 작성합니다."
+     },
+     {
+      "kind": "check",
+      "item": "자료끼리 다른 값",
+      "why": "공문 및 신고수리증 - 전북 남원시 대강면 수홍리 산113.pdf 2쪽 문서관리카드 산림녹지과-15249와 3쪽 시행란 산림녹지과-2869가 다릅니다. 접수 전 발급기관에 번호를 확인하세요.",
+      "fix": ""
+     }
+    ],
+    "auto": [
+     "수허가자 성명: 스캔 판독이 갈려 신고수리증 신고인 칸의 ‘박채성’로 정했습니다(자동 판단).",
+     "허가(신고) 번호는 신고수리 공문의 문서관리카드 번호 산림녹지과-15249로 적었습니다(함께 철된 산림녹지과-2869는 사업기간보다 90일 넘게 앞선 다른 공문, 13번 제출본 수홍리 방식). (자동 판단)"
+    ],
+    "scanned": 6,
+    "blanks": 1,
+    "seals": 1,
+    "stage": "check",
+    "stageLabel": "수량 대조 1건",
+    "stageNote": "",
+    "ready405": false
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": null,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림녹지과-15249",
+    "permitDate": null,
+    "fellingCount": 1425.0,
+    "fellingAreaM2": 30000,
+    "collectAreaM2": 30000
+   }
+  },
+  "message": "엑셀 · PDF · 수량 대조 1건 · 허가(신고) 일자, 위임자 도장, 수량표 측정행, 자료끼리 다른 값 · 자동 판단 2건",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [남원시] 대강면 수홍리 산113/20261216-143917-1ba602e7",
+  "at": "2026-12-16 14:39:17"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [무주군] 적상면 사산리 산35": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [무주군] 적상면 사산리 산35",
+  "sig": "943cc46a93cb4c8e700c3f6ceaec9d7d929308124f90b894d69dc96ee7cceb8e",
+  "count": 5,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "e056fb80d0c02cb6d6d582523dccfef1354bc49a0992aec8798405acc1c23ca8",
+  "letters405": "",
+  "state": "check",
+  "id": "c5271acd76c94148992e55bda1a5b92d",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 무주군 적상면 사산리 산35.xlsx",
+  "hash": "b902ef0188d95a09805b5ed004a9c8aa348bc102d74f08980c6f857edcc2280a",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문 및 신고수리증 - 전북 무주군 적상면 사산리 산35.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료(1) - 전북 무주군 적상면 사산리 산35.xlsx",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료(2) - 전북 무주군 적상면 사산리 산35.xlsx",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료(3) - 전북 무주군 적상면 사산리 산35.xlsx",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료(4) - 전북 무주군 적상면 사산리 산35.xlsx",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "audit": {
+   "site": "전북 무주군 적상면 사산리 산35",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "위임인 생년월일",
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 5,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": false,
+      "text": "빈칸 1칸"
+     },
+     {
+      "name": "수량표",
+      "ok": true,
+      "text": "계산 완료"
+     },
+     {
+      "name": "도장",
+      "ok": false,
+      "text": "파일 없음 1개"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "blank",
+      "item": "위임인 생년월일",
+      "why": "위임인 생년월일을 이번 공문·신고수리증에서 찾지 못했습니다. 위임인 신분증으로 채우세요.",
+      "fix": "이번 신고수리증·공문에 생년월일이 없습니다. 생년월일이 적힌 신고수리증(또는 위임장)을 현장 폴더에 넣으면 자동으로 채웁니다."
+     },
+     {
+      "kind": "seal",
+      "item": "위임자 도장",
+      "why": "16.원재료 업체 도장 폴더에 ‘최윤구’ 이름의 도장 파일이 없습니다.",
+      "fix": "16.원재료 업체 도장 폴더에 ‘최윤구’ 이름의 도장 파일(png·jpg, 파일 이름 = 이름)을 넣으면 자동으로 다시 작성합니다. 도장은 새로 만들지 않습니다."
+     }
+    ],
+    "auto": [
+     "작업종: 원본에서 글자를 못 읽어 벌채목적 ‘수확’ 기준으로 ‘모두베기’로 정했습니다(자동 판단)."
+    ],
+    "scanned": 2,
+    "blanks": 1,
+    "seals": 1,
+    "stage": "blank",
+    "stageLabel": "빈칸 1칸",
+    "stageNote": "",
+    "ready405": false
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 310.34915552999996,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림녹지과-8111",
+    "permitDate": "2026-06-05",
+    "fellingCount": 2382.0,
+    "fellingAreaM2": 49000,
+    "collectAreaM2": 49000
+   }
+  },
+  "message": "엑셀 · PDF · 빈칸 1칸 · 위임인 생년월일, 위임자 도장 · 자동 판단 1건",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [무주군] 적상면 사산리 산35/20261216-143927-943cc46a",
+  "at": "2026-12-16 14:39:27"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [무주군] 적상면 삼가리 산173": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [무주군] 적상면 삼가리 산173",
+  "sig": "21743de4ceb3fd2bef65eccb60e1af064c6534a8fbf8b64a7463c9d67139b1f6",
+  "count": 4,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "2e3bf68e4a56f37c31e4d41bc631bbe8515abd2e56bb1eaf7c50f7c7c88df5c3",
+  "letters405": "",
+  "state": "check",
+  "id": "9b64efd4ed9340ab826664789f3d5cff",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 무주군 적상면 삼가리 산173.xlsx",
+  "hash": "1920bcb4101902e5d55bf96e2aa41b8801e2ad8c17842328781bf21015be1cd4",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문 및 신고수리증 - 전북 무주군 적상면 삼가리 산173.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료(1) - 전북 무주군 적상면 삼가리 산173.xlsx",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료(2) - 전북 무주군 적상면 삼가리 산173.xlsx",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료(3) - 전북 무주군 적상면 삼가리 산173.xlsx",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "audit": {
+   "site": "전북 무주군 적상면 삼가리 산173",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "위임인 생년월일",
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 4,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": false,
+      "text": "빈칸 1칸"
+     },
+     {
+      "name": "수량표",
+      "ok": true,
+      "text": "계산 완료"
+     },
+     {
+      "name": "도장",
+      "ok": false,
+      "text": "파일 없음 1개"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "blank",
+      "item": "위임인 생년월일",
+      "why": "위임인 생년월일을 이번 공문·신고수리증에서 찾지 못했습니다. 위임인 신분증으로 채우세요.",
+      "fix": "이번 신고수리증·공문에 생년월일이 없습니다. 생년월일이 적힌 신고수리증(또는 위임장)을 현장 폴더에 넣으면 자동으로 채웁니다."
+     },
+     {
+      "kind": "seal",
+      "item": "위임자 도장",
+      "why": "16.원재료 업체 도장 폴더에 ‘최윤구’ 이름의 도장 파일이 없습니다.",
+      "fix": "16.원재료 업체 도장 폴더에 ‘최윤구’ 이름의 도장 파일(png·jpg, 파일 이름 = 이름)을 넣으면 자동으로 다시 작성합니다. 도장은 새로 만들지 않습니다."
+     }
+    ],
+    "auto": [
+     "작업종: 원본에서 글자를 못 읽어 벌채목적 ‘수확’ 기준으로 ‘모두베기’로 정했습니다(자동 판단)."
+    ],
+    "scanned": 3,
+    "blanks": 1,
+    "seals": 1,
+    "stage": "blank",
+    "stageLabel": "빈칸 1칸",
+    "stageNote": "",
+    "ready405": false
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 144.07188496,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림녹지과-9659",
+    "permitDate": "2026-07-08",
+    "fellingCount": 1200.0,
+    "fellingAreaM2": 24000,
+    "collectAreaM2": 24000
+   }
+  },
+  "message": "엑셀 · PDF · 빈칸 1칸 · 위임인 생년월일, 위임자 도장 · 자동 판단 1건",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [무주군] 적상면 삼가리 산173/20261216-143934-21743de4",
+  "at": "2026-12-16 14:39:34"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [부안군] 변산면 마포리 산59-4번지 외30필지": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [부안군] 변산면 마포리 산59-4번지 외30필지",
+  "sig": "62e8805a63bd06458c5e36589fae0b09620d597abd083bdee7ec610d193a301c",
+  "count": 4,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "8213df229c60396a4cc501ebcef2f49a6e9347d19c99d7bdd1c294b101914364",
+  "letters405": "",
+  "state": "check",
+  "id": "1340e6aff2a6454da1aae557d6bfc9dd",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 부안군 변산면 마포리 산59-4 외 30필지.xlsx",
+  "hash": "6047a3b0c155bd0045b8ca101546fe0b10bd3d4b16130e6a4a21bbc85f55e6b0",
+  "pdf": true,
+  "files": [
+   {
+    "name": "계약서 - 전북 부안군 변산면 마포리 산59-4번지 외30필지.pdf",
+    "role": "계약·위임",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "공문 - 전북 부안군 변산면 마포리 산59-4번지 외30필지.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "부안 변산면 기초자료(이준민 부장님).xlsx",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "산림조사서(표준지,세부필지) - 전북 부안군 변산면 마포리 산59-4번지 외30필지.pdf",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": "사용 · 2쪽 글자 없음(지도·사진·빈 쪽)"
+   }
+  ],
+  "audit": {
+   "site": "전북 부안군 변산면 마포리 산59-4 외 30필지",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "수집기간",
+    "위임인 생년월일",
+    "위임인 주소",
+    "최종 벌채기간",
+    "수허가자 또는 매수자",
+    "벌채 재적(㎥)",
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 4,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": false,
+      "text": "빈칸 7칸"
+     },
+     {
+      "name": "수량표",
+      "ok": true,
+      "text": "계산 완료"
+     },
+     {
+      "name": "도장",
+      "ok": true,
+      "text": "모두 넣음"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "blank",
+      "item": "수집기간",
+      "why": "벌채(허가)기간 종료일을 원본에서 찾지 못했습니다. 공문·신고수리증의 기간을 확인하세요.",
+      "fix": "이 값이 적힌 공문·신고수리증·허가증을 현장 폴더에 넣으면 자동으로 채웁니다."
+     },
+     {
+      "kind": "blank",
+      "item": "위임인 생년월일",
+      "why": "위임인 생년월일을 이번 공문·신고수리증에서 찾지 못했습니다. 위임인 신분증으로 채우세요.",
+      "fix": "이번 신고수리증·공문에 생년월일이 없습니다. 생년월일이 적힌 신고수리증(또는 위임장)을 현장 폴더에 넣으면 자동으로 채웁니다."
+     },
+     {
+      "kind": "blank",
+      "item": "위임인 주소",
+      "why": "신고인 또는 위임인의 주소가 적힌 신고수리증·위임장을 확인하세요.",
+      "fix": "신고인 주소가 적힌 신고수리증(또는 위임장)을 넣으면 자동으로 채웁니다."
+     },
+     {
+      "kind": "blank",
+      "item": "최종 벌채기간",
+      "why": "허가신청서 D16 · 최종 벌채기간을 공문·신고수리증·허가증 원문에서 확인하세요.",
+      "fix": "이 값이 적힌 공문·신고수리증·허가증을 현장 폴더에 넣으면 자동으로 채웁니다."
+     },
+     {
+      "kind": "blank",
+      "item": "수허가자 또는 매수자",
+      "why": "허가신청서 D17 · 수허가자 또는 매수자을 공문·신고수리증·허가증 원문에서 확인하세요.",
+      "fix": "이 값이 적힌 공문·신고수리증·허가증을 현장 폴더에 넣으면 자동으로 채웁니다."
+     },
+     {
+      "kind": "blank",
+      "item": "벌채 재적(㎥)",
+      "why": "미이용예정수량조사서 · 벌채 재적(㎥)을 공문·신고수리증·허가증 원문에서 확인하세요.",
+      "fix": "이 값이 적힌 공문·신고수리증·허가증을 현장 폴더에 넣으면 자동으로 채웁니다."
+     },
+     {
+      "kind": "blank",
+      "item": "위임자 도장",
+      "why": "위임인 이름을 자료에서 찾지 못해 도장도 넣지 못했습니다.",
+      "fix": "위임인(신고인) 이름이 적힌 신고수리증을 넣으면 자동으로 다시 작성합니다."
+     }
+    ],
+    "auto": [
+     "허가(신고) 일자를 공문 시행일 2026.02.09로 적었습니다(신고수리증의 수리일 2026-02-25은 쓰지 않음).",
+     "작업종: 원본에서 글자를 못 읽어 벌채목적 ‘산지개발’ 기준으로 ‘모두베기’로 정했습니다(자동 판단)."
+    ],
+    "scanned": 1,
+    "blanks": 7,
+    "seals": 0,
+    "stage": "blank",
+    "stageLabel": "빈칸 7칸",
+    "stageNote": "",
+    "ready405": false
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 5775.138362524433,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림자원과-4368",
+    "permitDate": "2026-02-09",
+    "fellingCount": 88739.0,
+    "fellingAreaM2": 824017,
+    "collectAreaM2": 824017
+   }
+  },
+  "message": "엑셀 · PDF · 빈칸 7칸 · 수집기간, 위임인 생년월일, 위임인 주소, 최종 벌채기간 외 3건 · 자동 판단 2건",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [부안군] 변산면 마포리 산59-4번지 외30필지/20261216-143951-62e8805a",
+  "at": "2026-12-16 14:39:51"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [완주군] 화산면 운곡리 산3": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [완주군] 화산면 운곡리 산3",
+  "sig": "50c0e458f629a963b49a1038fd5e5eeef7edacfde531cdea5bd7008d9ab32f65",
+  "count": 2,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "3183d5f06d42a87f9b5bf9329c1084a01adf49994d55fb9db457fbd4a76e98c0",
+  "letters405": "69b971da5f10",
+  "state": "check",
+  "id": "76d1921ed65c4104bf3094469b338037",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 완주군 화산면 운곡리 산3.xlsx",
+  "hash": "0bf240172050d185872b226d32101b705a03b5a6d1d95d62ef9ab658fed3a1b1",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문 및 신고수리증 - 전북 완주군 화산면 운곡리 산3.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료 - 전북 완주군 화산면 운곡리 산3.pdf",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "audit": {
+   "site": "전북 완주군 화산면 운곡리 산3",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "벌채·매각 시행번호",
+    "벌채·매각 시행일",
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 2,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": false,
+      "text": "빈칸 2칸"
+     },
+     {
+      "name": "수량표",
+      "ok": true,
+      "text": "계산 완료"
+     },
+     {
+      "name": "도장",
+      "ok": false,
+      "text": "파일 없음 1개"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "blank",
+      "item": "벌채·매각 시행번호",
+      "why": "허가신청서 D13 · 벌채·매각 시행번호을 공문·신고수리증·허가증 원문에서 확인하세요.",
+      "fix": "벌채(신고) 공문의 시행번호·시행일 부분이 스캔에서 깨지거나 직인에 가려 읽히지 않았습니다. 그 공문을 더 선명하게 넣으면 자동으로 채웁니다."
+     },
+     {
+      "kind": "blank",
+      "item": "벌채·매각 시행일",
+      "why": "허가신청서 J13 · 벌채·매각 시행일을 공문·신고수리증·허가증 원문에서 확인하세요.",
+      "fix": "벌채(신고) 공문의 시행번호·시행일 부분이 스캔에서 깨지거나 직인에 가려 읽히지 않았습니다. 그 공문을 더 선명하게 넣으면 자동으로 채웁니다."
+     },
+     {
+      "kind": "seal",
+      "item": "위임자 도장",
+      "why": "16.원재료 업체 도장 폴더에 ‘김한식’ 이름의 도장 파일이 없습니다.",
+      "fix": "16.원재료 업체 도장 폴더에 ‘김한식’ 이름의 도장 파일(png·jpg, 파일 이름 = 이름)을 넣으면 자동으로 다시 작성합니다. 도장은 새로 만들지 않습니다."
+     }
+    ],
+    "auto": [],
+    "scanned": 2,
+    "blanks": 2,
+    "seals": 1,
+    "stage": "blank",
+    "stageLabel": "빈칸 2칸",
+    "stageNote": "",
+    "ready405": false
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 377.3375355137499,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": null,
+    "permitDate": null,
+    "fellingCount": 2893,
+    "fellingAreaM2": 49700,
+    "collectAreaM2": 49700
+   }
+  },
+  "message": "엑셀 · PDF · 빈칸 2칸 · 벌채·매각 시행번호, 벌채·매각 시행일, 위임자 도장",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [완주군] 화산면 운곡리 산3/20261216-144251-50c0e458",
+  "at": "2026-12-16 14:42:51"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [임실군] 삼계면 학정리 산160": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [임실군] 삼계면 학정리 산160",
+  "sig": "883b90f4a31bad95f6016001c1c189aae653f36115dcf324c78ffa7602be14d8",
+  "count": 2,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "9953b4b4cbdcff670eae4cf21bd582d4e0d1a56d912ae51ae444eb2bbdb5cbed",
+  "letters405": "",
+  "state": "ready",
+  "id": "2aa98855f8054c528b864cdac06f668f",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 임실군 삼계면 학정리 산160.xlsx",
+  "hash": "3d5a15d3d8ffc8c3bf184f4ba521d96d9cac2c56df41230b85d061bf85746f70",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문 및 신고수리증 - 전북 임실군 삼계면 학정리 산160.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료 - 전북 임실군 삼계면 학정리 산160.pdf",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "audit": {
+   "site": "전북 임실군 삼계면 학정리 산160",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 2,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": true,
+      "text": "빈칸 없음"
+     },
+     {
+      "name": "수량표",
+      "ok": true,
+      "text": "계산 완료"
+     },
+     {
+      "name": "도장",
+      "ok": false,
+      "text": "파일 없음 1개"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "seal",
+      "item": "위임자 도장",
+      "why": "16.원재료 업체 도장 폴더에 ‘조영웅’ 이름의 도장 파일이 없습니다.",
+      "fix": "16.원재료 업체 도장 폴더에 ‘조영웅’ 이름의 도장 파일(png·jpg, 파일 이름 = 이름)을 넣으면 자동으로 다시 작성합니다. 도장은 새로 만들지 않습니다."
+     }
+    ],
+    "auto": [
+     "소반 1-0-1 수종별 표준지 면적이 달라 수량표 표준지면적을 800㎡로 두고 본수를 환산했습니다 · 소나무 400㎡ 5본(3쪽), 굴참 800㎡ 40본(6쪽), 기활 800㎡ 18본(9쪽) (ha당 본수·재적은 같음, 자동 판단). 원본 기초자료 - 전북 임실군 삼계면 학정리 산160.pdf",
+     "수허가자 성명: 스캔 판독이 갈려 기초자료에 직접 입력된 글자와 같은 ‘조영웅’로 정했습니다(자동 판단)."
+    ],
+    "scanned": 3,
+    "blanks": 0,
+    "seals": 1,
+    "stage": "seal",
+    "stageLabel": "제출 준비 완료",
+    "stageNote": "도장 파일 1개 남음",
+    "ready405": true
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 247.468397,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림녹지과-10548",
+    "permitDate": "2026-07-14",
+    "fellingCount": 2466.0,
+    "fellingAreaM2": 29000,
+    "collectAreaM2": 29000
+   }
+  },
+  "message": "엑셀 · PDF · 제출 준비 완료 · 도장 파일 1개 남음 · 위임자 도장 · 자동 판단 2건",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [임실군] 삼계면 학정리 산160/20261216-144009-883b90f4",
+  "at": "2026-12-16 14:40:09"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [임실군] 임실읍 이인리 372-3": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [임실군] 임실읍 이인리 372-3",
+  "sig": "308d1ad3d60ed0d7467bef7de3404df5eb595b81c15097950a6db464e99931cc",
+  "count": 2,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "ac73e31a30ca7eb873ee5b5ae627fd5b1dbb8a8878a9fba12773a5761d299367",
+  "letters405": "69b971da5f10",
+  "state": "ready",
+  "id": "7567ca31aca24cc69a381328abf352b4",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 임실군 임실읍 이인리 372-3.xlsx",
+  "hash": "a20ecd73a296851c1a92235286dc60b41ddb74ee55ddcc9c8313c95d8f81f939",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문 및 신고수리증 - 전북 임실군 임실읍 이인리 372-3.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료 - 전북 임실군 임실읍 이인리 372-3.pdf",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "audit": {
+   "site": "전북 임실군 임실읍 이인리 372-3",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 2,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": true,
+      "text": "빈칸 없음"
+     },
+     {
+      "name": "수량표",
+      "ok": true,
+      "text": "계산 완료"
+     },
+     {
+      "name": "도장",
+      "ok": false,
+      "text": "파일 없음 1개"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "seal",
+      "item": "위임자 도장",
+      "why": "16.원재료 업체 도장 폴더에 ‘김한’ 이름의 도장 파일이 없습니다.",
+      "fix": "16.원재료 업체 도장 폴더에 ‘김한’ 이름의 도장 파일(png·jpg, 파일 이름 = 이름)을 넣으면 자동으로 다시 작성합니다. 도장은 새로 만들지 않습니다."
+     }
+    ],
+    "auto": [
+     "수허가자를 신고수리증의 신고인으로 적었습니다(앞서 다른 쪽에서 읽힌 ‘김한식’은 쓰지 않음).",
+     "이 현장 공문의 시행번호가 흐려 읽히지 않아, 같은 공문(같은 기관·제목 지번·날짜)을 다른 현장 폴더에서 읽은 산림녹지과-10548(2026.07.14)로 적었습니다(자동 판단)."
+    ],
+    "scanned": 2,
+    "blanks": 0,
+    "seals": 1,
+    "stage": "seal",
+    "stageLabel": "제출 준비 완료",
+    "stageNote": "도장 파일 1개 남음",
+    "ready405": true
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 82.03575000000002,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림녹지과-10548",
+    "permitDate": "2026-07-14",
+    "fellingCount": 316,
+    "fellingAreaM2": 5000,
+    "collectAreaM2": 5000
+   }
+  },
+  "message": "엑셀 · PDF · 제출 준비 완료 · 도장 파일 1개 남음 · 위임자 도장 · 자동 판단 2건",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [임실군] 임실읍 이인리 372-3/20261216-144023-308d1ad3",
+  "at": "2026-12-16 14:40:23"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [임실군] 청웅면 옥석리 산221": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [임실군] 청웅면 옥석리 산221",
+  "sig": "3136c49dd8c7fd53815836fdf6c8e6d4faa46c2a01038d3cb0c89c73ddfb2ff4",
+  "count": 4,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "a72c0a852eb846c048588e4c49c55157562f8ae73119d4c91c5ddc09489ff5f0",
+  "letters405": "69b971da5f10",
+  "state": "ready",
+  "id": "862ddf3ea1fc43cd80a4734a9a58cbbc",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 임실군 청웅면 옥석리 산221.xlsx",
+  "hash": "66bbdf0b032a7f348a530aa8e8c24e96d00e5c23b3b4f76423d1b42e8a23fd55",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문 및 신고수리증 - 전북 임실군 청웅면 옥석리 산221.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "공문(기간연장) - 전북 임실군 청웅면 옥석리 산221.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료 - 전북 임실군 청웅면 옥석리 산221.pdf",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": "사용 · 19, 20, 21쪽 글자 없음(지도·사진·빈 쪽)"
+   },
+   {
+    "name": "기초자료 - 전북 임실군 청웅면 옥석리 산221.xlsx",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "audit": {
+   "site": "전북 임실군 청웅면 옥석리 산221",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [],
+   "excluded": 0,
+   "attached": 4,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": true,
+      "text": "빈칸 없음"
+     },
+     {
+      "name": "수량표",
+      "ok": true,
+      "text": "계산 완료"
+     },
+     {
+      "name": "도장",
+      "ok": true,
+      "text": "모두 넣음"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [],
+    "auto": [
+     "수허가자 성명: 스캔 판독이 갈려 업체 도장 폴더에 같은 이름의 도장 파일이 있는 ‘홍경진’로 정했습니다(자동 판단).",
+     "허가(신고) 번호·일자는 가장 최근 벌채 공문 산림녹지과-9417(2026.06.23)로 적었습니다. 앞 공문 산림녹지과-6230(2026.04.21) 13번 제출본(옥석리·율천리)처럼 기간연기 공문이 있으면 그 번호를 씁니다(자동 판단)."
+    ],
+    "scanned": 6,
+    "blanks": 0,
+    "seals": 0,
+    "stage": "done",
+    "stageLabel": "제출 준비 완료",
+    "stageNote": "",
+    "ready405": true
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 457.4622211708334,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림녹지과-9417",
+    "permitDate": "2026-06-23",
+    "fellingCount": 3518.0,
+    "fellingAreaM2": 49000,
+    "collectAreaM2": 49000
+   }
+  },
+  "message": "엑셀 · PDF · 제출 준비 완료 · 자동 판단 2건",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [임실군] 청웅면 옥석리 산221/20261216-144038-3136c49d",
+  "at": "2026-12-16 14:40:38"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [장수군] 천천면 삼고리 산113-1": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [장수군] 천천면 삼고리 산113-1",
+  "sig": "cc94e46d4ab02046175d9d910b18d39c27a6cc855036d3caf4c39ca7e2e29a39",
+  "count": 3,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "42b8a2d3048af6de848b37e89e89679a8cc09430f1bed55b440e8f2c71a55f2e",
+  "letters405": "69b971da5f10",
+  "state": "ready",
+  "id": "78a96d09016a426aa87bfd93f07d403e",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 장수군 천천면 삼고리 산113-1.xlsx",
+  "hash": "63ef67413536c90853abeea51df10ca5f8b113f5c9be37a1eccb40a613f6b3b1",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문 및 신고수리증 - 전북 장수군 천천면 삼고리 산113-1.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료 - 전북 장수군 천천면 삼고리 산113-1.pdf",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "이부장님 지원 - [장수군] 천천면 삼고리 산113-1.xlsx",
+    "role": "기존 작성자료",
+    "used": false,
+    "note": "함께 넣은 작성자료 · 작성 뒤 비교에 사용"
+   }
+  ],
+  "audit": {
+   "site": "전북 장수군 천천면 삼고리 산113-1",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "위임자 도장"
+   ],
+   "excluded": 1,
+   "attached": 2,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": true,
+      "text": "빈칸 없음"
+     },
+     {
+      "name": "수량표",
+      "ok": true,
+      "text": "계산 완료"
+     },
+     {
+      "name": "도장",
+      "ok": false,
+      "text": "파일 없음 1개"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "seal",
+      "item": "위임자 도장",
+      "why": "16.원재료 업체 도장 폴더에 ‘서길수’ 이름의 도장 파일이 없습니다.",
+      "fix": "16.원재료 업체 도장 폴더에 ‘서길수’ 이름의 도장 파일(png·jpg, 파일 이름 = 이름)을 넣으면 자동으로 다시 작성합니다. 도장은 새로 만들지 않습니다."
+     }
+    ],
+    "auto": [
+     "수허가자 또는 매수자: 자료마다 다르게 읽혀 신고수리증·공문 기준 ‘서길수’로 적었습니다.",
+     "벌채 본수: 자료마다 다르게 읽혀 벌채예정수량조사서(일반현황과 계가 같음) 기준 ‘2,464’로 적었습니다."
+    ],
+    "scanned": 2,
+    "blanks": 0,
+    "seals": 1,
+    "stage": "seal",
+    "stageLabel": "제출 준비 완료",
+    "stageNote": "도장 파일 1개 남음",
+    "ready405": true
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 302.650079,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림과-12222",
+    "permitDate": "2026-06-26",
+    "fellingCount": 2464.0,
+    "fellingAreaM2": 32000,
+    "collectAreaM2": 32000
+   }
+  },
+  "message": "엑셀 · PDF · 제출 준비 완료 · 도장 파일 1개 남음 · 위임자 도장 · 자동 판단 2건 · 동일 사본 1건 중복 집계 방지",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [장수군] 천천면 삼고리 산113-1/20261216-144049-cc94e46d",
+  "at": "2026-12-16 14:40:49"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [장수군] 천천면 삼고리 산50": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [장수군] 천천면 삼고리 산50",
+  "sig": "939d5a8ed162753e57c1e5e0e550686e61546119f632d95ef51c3f1ba175df67",
+  "count": 2,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "60882027a8fbe6afb84c975f666a10fc259078457ec2ea560f30fe2320cfe558",
+  "letters405": "69b971da5f10",
+  "state": "ready",
+  "id": "9470ee9f7988435ea7fab8470976e4f9",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 장수군 천천면 삼고리 산50.xlsx",
+  "hash": "fe73091e3c390406b2f8d1d8a3b2c7c415b13d17ae2883c7a492087a18b883c8",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문 및 신고수리증 - 전북 장수군 천천면 삼고리 산50.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료 - 전북 장수군 천천면 삼고리 산50.pdf",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "audit": {
+   "site": "전북 장수군 천천면 삼고리 산50",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 2,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": true,
+      "text": "빈칸 없음"
+     },
+     {
+      "name": "수량표",
+      "ok": true,
+      "text": "계산 완료"
+     },
+     {
+      "name": "도장",
+      "ok": false,
+      "text": "파일 없음 1개"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "seal",
+      "item": "위임자 도장",
+      "why": "16.원재료 업체 도장 폴더에 ‘서길수’ 이름의 도장 파일이 없습니다.",
+      "fix": "16.원재료 업체 도장 폴더에 ‘서길수’ 이름의 도장 파일(png·jpg, 파일 이름 = 이름)을 넣으면 자동으로 다시 작성합니다. 도장은 새로 만들지 않습니다."
+     }
+    ],
+    "auto": [
+     "수허가자 또는 매수자: 자료마다 다르게 읽혀 신고수리증·공문 기준 ‘서길수’로 적었습니다.",
+     "벌채 본수: 자료마다 다르게 읽혀 벌채예정수량조사서(일반현황과 계가 같음) 기준 ‘290’로 적었습니다."
+    ],
+    "scanned": 2,
+    "blanks": 0,
+    "seals": 1,
+    "stage": "seal",
+    "stageLabel": "제출 준비 완료",
+    "stageNote": "도장 파일 1개 남음",
+    "ready405": true
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 26.953299350000005,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림과-12220",
+    "permitDate": "2026-06-26",
+    "fellingCount": 290.0,
+    "fellingAreaM2": 4000,
+    "collectAreaM2": 4000
+   }
+  },
+  "message": "엑셀 · PDF · 제출 준비 완료 · 도장 파일 1개 남음 · 위임자 도장 · 자동 판단 2건",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [장수군] 천천면 삼고리 산50/20261216-144101-939d5a8e",
+  "at": "2026-12-16 14:41:01"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [장수군] 천천면 삼고리 산93-1 외 5필지": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [장수군] 천천면 삼고리 산93-1 외 5필지",
+  "sig": "1e9649fb6dfcfd1f4cee82fcab360ead0b354053ec4080f6fdf6e91adf91fc48",
+  "count": 3,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "2c42fdbcc69bb200b086bf4b55c29505622686bfc60093977aa15a22bfa32065",
+  "letters405": "69b971da5f10",
+  "state": "check",
+  "id": "d38f13a244b0457a9672b19aa7e73f94",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 장수군 천천면 삼고리 산93-1 외 5필지.xlsx",
+  "hash": "eeeeceb9c7df2e86dcfe15262b33134c82f7b60e8aef848f48873df104597caa",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문 및 신고수리증 - 전북 장수군 천천면 삼고리 산93-1외 5필지.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "기초자료 - 전북 장수군 천천면 삼고리 산93-1, 산93-8, 산93-9, 944-1, 944-2, 944-3.pdf",
+    "role": "재적·소반·조사서",
+    "used": true,
+    "note": ""
+   },
+   {
+    "name": "이부장님 지원 - 미이용 수집신청 및 수량산출(장수 삼고리 산93-1).xlsx",
+    "role": "기존 작성자료",
+    "used": false,
+    "note": "함께 넣은 작성자료 · 작성 뒤 비교에 사용"
+   }
+  ],
+  "audit": {
+   "site": "전북 장수군 천천면 삼고리 산93-1 외 5필지",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "위임자 도장"
+   ],
+   "excluded": 1,
+   "attached": 2,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": true,
+      "text": "빈칸 없음"
+     },
+     {
+      "name": "수량표",
+      "ok": false,
+      "text": "계산 완료"
+     },
+     {
+      "name": "도장",
+      "ok": false,
+      "text": "파일 없음 1개"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "seal",
+      "item": "위임자 도장",
+      "why": "16.원재료 업체 도장 폴더에 ‘서길수’ 이름의 도장 파일이 없습니다.",
+      "fix": "16.원재료 업체 도장 폴더에 ‘서길수’ 이름의 도장 파일(png·jpg, 파일 이름 = 이름)을 넣으면 자동으로 다시 작성합니다. 도장은 새로 만들지 않습니다."
+     },
+     {
+      "kind": "check",
+      "item": "수량표 재적",
+      "why": "표준지 조사로 계산한 재적 3,171.94㎥가 공문 벌채 재적 283.86㎥와 91% 다릅니다. 수량표 총 재적은 공문 값으로 맞췄지만 표준지 면적(표준지 수)이 원본과 다르게 읽혔을 수 있습니다. 그래서 수집 예정량 1,624.27t이 공문 벌채 재적 283.86㎥의 5.7배입니다.",
+      "fix": "기초자료의 표준지 수·표준지 면적이 적힌 쪽을 더 선명하게 넣거나 매목조사 엑셀을 넣으면 자동으로 다시 작성합니다."
+     }
+    ],
+    "auto": [
+     "수허가자 또는 매수자: 자료마다 다르게 읽혀 신고수리증·공문 기준 ‘서길수’로 적었습니다."
+    ],
+    "scanned": 2,
+    "blanks": 0,
+    "seals": 1,
+    "stage": "check",
+    "stageLabel": "수량 대조 1건",
+    "stageNote": "",
+    "ready405": false
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 1624.27363574875,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림과-12221",
+    "permitDate": "2026-06-26",
+    "fellingCount": 851.0,
+    "fellingAreaM2": 49700,
+    "collectAreaM2": 49700
+   }
+  },
+  "message": "엑셀 · PDF · 수량 대조 1건 · 위임자 도장, 수량표 재적 · 자동 판단 1건 · 동일 사본 1건 중복 집계 방지",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [장수군] 천천면 삼고리 산93-1 외 5필지/20261216-144111-1e9649fb",
+  "at": "2026-12-16 14:41:11"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [진안군] 백운면 노촌리 산143-1": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [진안군] 백운면 노촌리 산143-1",
+  "sig": "eceb29fe2e2abef1827a1c8515dc03c1e104b3126d778ec54c7c24042ac600ab",
+  "count": 1,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "f15fdecd0b6c0a67a1cb56e3c88330324cd6d0d5d72fd9d0c2dde4d48712fd28",
+  "letters405": "69b971da5f10",
+  "state": "ready",
+  "id": "cb7a2333c7474deaa6f77dd4bcba4f5e",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 진안군 백운면 노촌리 산143-1.xlsx",
+  "hash": "ba89827061b9232e878a7073c70f2edffddee46761da542bcdde6d050a4ec9f9",
+  "pdf": true,
+  "files": [
+   {
+    "name": "공문, 신고수리증, 기초자료 - 전북 진안군 백운면 노촌리 산143-1.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "audit": {
+   "site": "전북 진안군 백운면 노촌리 산143-1",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "위임자 도장"
+   ],
+   "excluded": 0,
+   "attached": 1,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": true,
+      "text": "빈칸 없음"
+     },
+     {
+      "name": "수량표",
+      "ok": true,
+      "text": "계산 완료"
+     },
+     {
+      "name": "도장",
+      "ok": false,
+      "text": "파일 없음 1개"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "seal",
+      "item": "위임자 도장",
+      "why": "16.원재료 업체 도장 폴더에 ‘강덕만’ 이름의 도장 파일이 없습니다.",
+      "fix": "16.원재료 업체 도장 폴더에 ‘강덕만’ 이름의 도장 파일(png·jpg, 파일 이름 = 이름)을 넣으면 자동으로 다시 작성합니다. 도장은 새로 만들지 않습니다."
+     }
+    ],
+    "auto": [
+     "수허가자 또는 매수자: 자료마다 다르게 읽혀 신고수리증·공문 기준 ‘강덕만’로 적었습니다."
+    ],
+    "scanned": 2,
+    "blanks": 0,
+    "seals": 1,
+    "stage": "seal",
+    "stageLabel": "제출 준비 완료",
+    "stageNote": "도장 파일 1개 남음",
+    "ready405": true
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": 111.06190725,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림과-9843",
+    "permitDate": "2026-06-22",
+    "fellingCount": 735,
+    "fellingAreaM2": 14000,
+    "collectAreaM2": 14000
+   }
+  },
+  "message": "엑셀 · PDF · 제출 준비 완료 · 도장 파일 1개 남음 · 위임자 도장 · 자동 판단 1건",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [진안군] 백운면 노촌리 산143-1/20261216-144119-eceb29fe",
+  "at": "2026-12-16 14:41:19"
+ },
+ "collect/전주원목/미이용산림바이오매스 수집신고 - [진안군] 안천면 삼락리 산239 외 1필지": {
+  "mode": "collect",
+  "name": "전주원목/미이용산림바이오매스 수집신고 - [진안군] 안천면 삼락리 산239 외 1필지",
+  "sig": "afe5525611e2e984dd59c9641bedb777b520c45edb1d303021b46050bcc8a9b2",
+  "count": 1,
+  "vendor": "전주원목",
+  "reader": "4.0.5",
+  "inputs": "19da05ed7eb555dce75c5a2002094e37f69c6a40d9826d34484db42f1dad1c70",
+  "letters405": "69b971da5f10",
+  "state": "check",
+  "id": "b1110dcd39714bae8f75356c3b995f2a",
+  "file": "미이용 산림바이오매스 수집허가 신청 - 전북 진안군 안천면 삼락리 산201, 산239, 산239-4.xlsx",
+  "hash": "7bb6a57c646784b3b751b4afb10fe1c37f4d828147d46fd64647fc68876076b7",
+  "pdf": true,
+  "files": [
+   {
+    "name": "진안군 안천면 삼락리 산239, 산239-4.pdf",
+    "role": "허가·승인 공문",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "audit": {
+   "site": "전북 진안군 안천면 삼락리 산201, 산239, 산239-4",
+   "vendor": "전주원목",
+   "batch": "",
+   "needs": [
+    "수량표 측정행"
+   ],
+   "excluded": 0,
+   "attached": 1,
+   "progress": {
+    "steps": [
+     {
+      "name": "자료 읽기",
+      "ok": true,
+      "text": "읽기 완료"
+     },
+     {
+      "name": "칸 채움",
+      "ok": true,
+      "text": "빈칸 없음"
+     },
+     {
+      "name": "수량표",
+      "ok": false,
+      "text": "측정행 못 읽음"
+     },
+     {
+      "name": "도장",
+      "ok": true,
+      "text": "모두 넣음"
+     },
+     {
+      "name": "엑셀",
+      "ok": true,
+      "text": "작성 완료"
+     },
+     {
+      "name": "PDF",
+      "ok": true,
+      "text": "완료"
+     }
+    ],
+    "todo": [
+     {
+      "kind": "qty",
+      "item": "수량표 측정행",
+      "why": "기초자료의 매목조사표(경급·수고·본수) 또는 표준지면적을 읽지 못해 수량표를 계산하지 못했습니다.",
+      "fix": "매목조사 엑셀 파일이나 더 선명한 스캔(PDF)을 이 현장 폴더에 넣으면 자동으로 다시 작성합니다."
+     }
+    ],
+    "auto": [
+     "벌채면적(ha): 자료마다 다르게 읽혀 신고수리증·공문 기준 ‘3.3’로 적었습니다.",
+     "벌채 본수: 자료마다 다르게 읽혀 신고수리증·공문 기준 ‘572’로 적었습니다.",
+     "공문 시행번호가 ‘산림과의 8302’로 읽혔습니다. ‘-1’이 ‘의’로 읽힌 것으로 보고 ‘산림과-18302’로 적었습니다. 원본과 대조하세요.",
+     "허가(신고) 일자를 공문 시행일 2025.12.01로 적었습니다(신고수리증의 수리일 2025-11-28은 쓰지 않음)."
+    ],
+    "scanned": 1,
+    "blanks": 0,
+    "seals": 0,
+    "stage": "qty",
+    "stageLabel": "수량표 미완성",
+    "stageNote": "",
+    "ready405": false
+   },
+   "stats": {
+    "approvedTotalT": null,
+    "weighTotalT": null,
+    "weighCount": null,
+    "collectTotalT": null,
+    "permitSplitDeltaT": null,
+    "plannedSplitTotalT": null,
+    "approvalNo": null,
+    "permitNo": "산림과-18302",
+    "permitDate": "2025-12-01",
+    "fellingCount": 572.0,
+    "fellingAreaM2": 33000,
+    "collectAreaM2": 33000
+   }
+  },
+  "message": "엑셀 · PDF · 수량표 미완성 · 수량표 측정행 · 자동 판단 4건",
+  "output": "작성결과/수집신고/전주원목/미이용산림바이오매스 수집신고 - [진안군] 안천면 삼락리 산239 외 1필지/20261216-144141-afe55256",
+  "at": "2026-12-16 14:41:41"
+ }
+}

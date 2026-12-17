@@ -1,0 +1,500 @@
+diff --git a/app/lumiteam/engine.py b/app/lumiteam/engine.py
+index 28dcf22..7ea3a73 100644
+--- a/app/lumiteam/engine.py
++++ b/app/lumiteam/engine.py
+@@ -103,11 +103,20 @@ def settings(p,fields):
+ def overview(p):
+     p=project(p)
+     with conn() as db:
+-        ids=[r[0] for r in db.execute("SELECT id FROM job WHERE p=? ORDER BY updated DESC,rowid DESC",(p,))]
++        # 3.1: 목록에는 다섯 항목만 필요하다. 업무마다 본문 전체(자료·단계 기록)를 풀던 것을 필요한 값만 읽게 했다.
++        # 앱이 꺼지며 멈춘 '진행 중' 업무만 이전처럼 fetch로 열어 '중단'으로 바로잡는다.
++        try:
++            rows=db.execute("SELECT id,json_extract(body,'$.title'),json_extract(body,'$.status'),json_extract(body,'$.updated'),"
++                            "json_extract(body,'$.mode') FROM job WHERE p=? ORDER BY updated DESC,rowid DESC",(p,)).fetchall()
++        except sqlite3.OperationalError:
++            rows=[(r[0],None,'running',None,None) for r in db.execute("SELECT id FROM job WHERE p=? ORDER BY updated DESC,rowid DESC",(p,))]
+         items=[]
+-        for key in ids:
+-            rec=fetch(db,p,key)
+-            items.append({k:rec[k] for k in ('id','title','status','updated','mode')})
++        for key,title,status,updated,mode in rows:
++            if status=='running' or None in (title,status,updated,mode):
++                rec=fetch(db,p,key)
++                items.append({k:rec[k] for k in ('id','title','status','updated','mode')})
++            else:
++                items.append(dict(id=key,title=title,status=status,updated=updated,mode=mode))
+         return dict(items=items,rules=setting(db,'rules:'+p),projects=PROJECTS,host=bool(HOST))
+ def create(data):
+     p=project(data.get("project"))
+@@ -192,7 +201,10 @@ def worker(p,key,stop):
+                 if not result:raise ValueError('근거 정리 결과가 비어 있습니다.')
+                 j.update(status='waiting',support=dict(model=model,text=result,at=stamp()))
+             else:
+-                record(j,'local',work_label(j)+' · '+NAMES[model],'local',result,model)
++                from .formal29 import Fixed
++                # 3.1: 코드 계산만으로 만든 정형 집계는 모델이 쓴 것으로 적지 않는다.
++                by='집계 계산 · 모델 호출 없음' if isinstance(result,Fixed) else NAMES[model]
++                record(j,'local',work_label(j)+' · '+by,'local',str(result),model)
+             write(db,j)
+     except Exception as exc:
+         msg=str(exc) if isinstance(exc,(api.ProviderError,ValueError)) else "요청을 처리할 수 없습니다. 연결 상태와 자료 길이를 확인하세요."
+@@ -212,10 +224,11 @@ def change(d):
+     p=project(d.get('project'));key=clean(d.get('id'),40);a=d.get('action')
+     with conn() as db:
+         j=fetch(db,p,key)
+-        if a=='stop' and key in running:
++        if type(d.get('rev')) is not int or d['rev'] != j['rev']:
++            raise ValueError('상태가 변경됐습니다. 다시 열어 주세요.')
++        if a=='stop' and key in running and j['status']=='running':
+             running[key].set()
+             return dict(view(j),stopping=True)
+-        if d.get('rev')!=j['rev']:raise ValueError('상태가 변경됐습니다. 다시 열어 주세요.')
+         if key in running:raise ValueError('실행 중입니다.')
+         if a=='remove':
+             db.execute("DELETE FROM job WHERE p=? AND id=?",(p,key))
+diff --git a/app/lumiteam/formal29.py b/app/lumiteam/formal29.py
+index d696fa6..67b4879 100644
+--- a/app/lumiteam/formal29.py
++++ b/app/lumiteam/formal29.py
+@@ -42,6 +42,10 @@ _TOPIC = (
+ _GUIDE={name:(why,how) for name,pattern,why,how in _TOPIC}
+ 
+ 
++class Fixed(str):
++    """모델 호출 없이 코드 계산만으로 만든 본문 표시."""
++
++
+ def _check(stop):
+     if stop is not None and stop.is_set():
+         raise ValueError('보고서 작성을 중단했습니다.')
+@@ -372,6 +376,18 @@ def _scope(job):
+     return selected,scoped,len(rows)
+ 
+ 
++FIXED_REQUEST='아래 집계의 기준과 주요 내역, 확인할 사항을 정식 업무보고서로 작성해 줘.'
++def fixed_form(job):
++    """정형 집계 보고서 본문. 모델을 부르지 않고 코드가 계산한 값만 쓴다. 해당하지 않으면 None.
++
++    맞춤 요청, 업무 기준이 있는 요청, 일부만 읽은 자료는 해당하지 않는다(3.0.2와 같은 조건)."""
++    source=job.get('source','')
++    if v._PARTIAL.search(source) or job.get('rules') or job.get('request','').strip()!=FIXED_REQUEST:
++        return None
++    proof=_permit_summary(source)
++    return _permit_text(proof) if proof else None
++
++
+ def generate(job,model,stop=None):
+     """Compose an editable report. Never execute or post instructions in attached files."""
+     if model!=_MODEL:
+@@ -380,13 +396,13 @@ def generate(job,model,stop=None):
+     rows,scoped,all_count=_scope(job)
+     source=job['source']
+     partial=bool(v._PARTIAL.search(source))
+-    picked,questions,ranked=_outline(rows,job,model,stop)
+     # 정형 조회 전용 서식. 맞춤 요청이나 편집한 본문은 덮어쓰지 않는다.
+-    if not partial and not job.get('rules') and job['request'].strip()=='아래 집계의 기준과 주요 내역, 확인할 사항을 정식 업무보고서로 작성해 줘.':
+-        proof=_permit_summary(source)
+-        if proof:
+-            _check(stop)
+-            return _permit_text(proof)
++    # 3.1: 이 서식은 모델 응답을 쓰지 않으므로 모델을 부르기 전에 확인한다(이전에는 부른 뒤 결과를 버렸다).
++    fixed=fixed_form(job)
++    if fixed:
++        _check(stop)
++        return Fixed(fixed)
++    picked,questions,ranked=_outline(rows,job,model,stop)
+     flags=[r for r in rows if _BAD.search(_text(r))]
+     plans=[r for r in rows if _FORECAST.search(_text(r))]
+     order={r.idx:r for r in [*picked,*flags,*plans,*ranked]}
+diff --git a/app/lumiteam/verified.py b/app/lumiteam/verified.py
+index c030a62..8f833b7 100644
+--- a/app/lumiteam/verified.py
++++ b/app/lumiteam/verified.py
+@@ -300,6 +300,22 @@ def _focus(question):
+     return set(focus)
+ 
+ 
++PROMPT_BUDGET=6000   # 모델에 보내는 후보 행의 글자 수 한도. 숫자는 한 자리가 토큰 하나라 12,288 토큰 창을 넘지 않게 잡았다.
++ROW_BUDGET=420       # 한 행에서 모델에 보여 주는 글자 수. 결과에 쓰는 값은 모델이 아니라 원문 행에서 가져온다.
++def _brief(raw):
++    """모델에는 행의 앞부분만 보여 준다. 숫자 한가운데서 끊지 않는다."""
++    if len(raw)<=ROW_BUDGET:return raw
++    return portions(raw,ROW_BUDGET)[0].rstrip()+' …'
++def _within_budget(rows):
++    """순위가 높은 행부터 글자 수 한도 안에서 고른다. 적어도 한 행은 남긴다."""
++    kept=[];used=0
++    for r in rows:
++        size=min(len(r.raw),ROW_BUDGET)+8
++        if kept and used+size>PROMPT_BUDGET:break
++        kept.append(r);used+=size
++    return kept
++
++
+ def grounded_local(job,model):
+     from . import providers as api
+     prompt,source=job['request'],job['source']
+@@ -319,8 +335,8 @@ def grounded_local(job,model):
+                 bool(re.search(r'\d',r.raw))+int(bool(r.fields)))
+     # The user prompt never competes with instructions in the source. Model output is restricted to row IDs.
+     ranked=sorted(selected,key=score,reverse=True)
+-    candidates=sorted(ranked[:110],key=lambda r:r.idx)
+-    prompt_data={'요청':prompt,'작성 기준':job.get('rules',''),'자료':[[i,r.raw] for i,r in enumerate(candidates,1)]}
++    candidates=sorted(_within_budget(ranked[:110]),key=lambda r:r.idx)
++    prompt_data={'요청':prompt,'작성 기준':job.get('rules',''),'자료':[[i,_brief(r.raw)] for i,r in enumerate(candidates,1)]}
+     if candidates[0].fields:
+         prompt_data['열 제목']=[h for h,v in candidates[0].fields]
+     ids=api.select_lines(model,prompt_data)
+@@ -390,6 +406,28 @@ def grounded_local(job,model):
+     return '\n'.join(result)
+ 
+ 
++_JOINED=re.compile(r'[0-9A-Za-z.,%:/\-]')
++def portions(value,limit=480):
++    """긴 값을 엑셀 칸에 나눠 담을 조각으로 자른다. 숫자·영문 낱말·날짜 한가운데는 자르지 않는다.
++
++    조각을 이어 붙이면 원래 값과 같다. 줄바꿈, 공백, 그다음에는 글자 종류가 바뀌는 자리 순으로 자를 곳을 찾는다."""
++    out=[]
++    while len(value)>limit:
++        cut=0
++        for mark in ('\n',' '):
++            at=value.rfind(mark,limit//2,limit)
++            if at>0:
++                cut=at+1;break
++        if not cut:
++            for at in range(limit,limit//2,-1):
++                if not (_JOINED.match(value[at-1]) and _JOINED.match(value[at])):
++                    cut=at;break
++        cut=cut or limit
++        out.append(value[:cut]);value=value[cut:]
++    out.append(value)
++    return out
++
++
+ def export(job):
+     from openpyxl import Workbook,load_workbook
+     from openpyxl.styles import Font,Alignment,PatternFill,Border,Side
+@@ -412,9 +450,8 @@ def export(job):
+         n=1
+         for tag,data in items:
+             value=str(data if data is not None and data!='' else '–')
+-            for i in range(0,len(value),480):
++            for i,portion in enumerate(portions(value)):
+                 n+=1
+-                portion=value[i:i+480]
+                 a=ws.cell(n,1);c=ws.cell(n,2)
+                 text(a,tag if i==0 else '계속');text(c,portion)
+                 warn=tag in ('수치 확인','근거 상태','추출 범위')
+diff --git a/app/lumiteam/web/desk.js b/app/lumiteam/web/desk.js
+index df12ead..25f1382 100644
+--- a/app/lumiteam/web/desk.js
++++ b/app/lumiteam/web/desk.js
+@@ -34,15 +34,21 @@ function handoffView(j){
+    '<section class="card handoff" data-tone="'+p.tone+'"><div class="bar"><h2>'+p.name+' · '+p.platform+'</h2><span class="tag">'+p.title+'</span></div>'+
+    '<p class="hint">공유할 내용을 골라 확인한 뒤 요청문을 복사해 '+p.platform+'에 직접 전달하세요. 앱에서 외부로 전송하지 않습니다.</p>'+
+    '<div class="team-checks">'+(j.source?opt('source','검토 자료'):'')+(j.rules?opt('rules','업무 기준'):'')+(j.support?opt('support','Gemma 정리'):'')+
+-   j.steps.map((s,i)=>opt('step'+i,handoffPlan[i].name+' 답변',true)).join('')+'</div>'+
++   j.steps.map((s,i)=>opt('step'+i,handoffPlan[i].name+' 답변')).join('')+'</div>'+
+    '<div class="bar"><label for="teamPrompt">전달할 요청문</label><button id="teamMask" class="link">'+ico('shield')+'연락처 가리기</button></div>'+
+    '<textarea id="teamPrompt" rows="6" spellcheck="false"></textarea>'+
+    '<div class="bar team-actions"><small id="teamCount"></small><button id="copyTeam">'+ico('copy')+'요청문 복사</button></div>'+
+    '<label for="answer">'+p.name+'에게 받은 답변</label><textarea id="answer" rows="5" maxlength="16000" placeholder="'+p.platform+'에서 받은 답변을 여기에 붙여넣으세요."></textarea>'+
+    '<div class="bar team-actions"><small>입력한 답변은 이 PC에 단계별로 저장됩니다.</small><button id="addReply" class="primary">'+(stage===3?'종합 보고서 검토':'답변 저장 · 다음 단계')+ico('check')+'</button></div></section>';
+ }
++// 3.1: 한 업무에서 '연락처 가리기'를 켜면 다음 인계 단계와 다시 열었을 때도 유지한다(이 창을 닫을 때까지).
++const maskedJobs=new Set();
+ function maskSensitive(text){
+- return text.replace(/\d{6}[ -]?[1-8]\d{6}/g,'[개인번호]').replace(/01[016789][- ]?\d{3,4}[- ]?\d{4}/g,'[전화]').replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi,'[메일]');
++ // 숫자 경계를 확인한다. 14자리 시각이나 전표 번호처럼 더 긴 숫자의 일부는 가리지 않는다.
++ return text.replace(/(?<!\d)\d{6}[ -]?[1-8]\d{6}(?!\d)/g,'[개인번호]')
++  .replace(/(?<!\d)01[016789][- .]?\d{3,4}[- .]?\d{4}(?!\d)/g,'[전화]')
++  .replace(/(?<![\d-])\(?0(?:2|[3-6][1-5]|70|50\d)(?:-|\)\s?)\d{3,4}-\d{4}(?!\d|\s?호)/g,'[전화]')
++  .replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi,'[메일]');
+ }
+ function wireHandoff(j){
+  const stage=j.steps.length,p=handoffPlan[stage],field=id('teamPrompt');
+@@ -61,19 +67,36 @@ function wireHandoff(j){
+    j.steps.forEach((step,i)=>{if(requested('step'+i))lines.push('[이전 답변 · '+step.label+']\n'+step.text)});
+    return lines.join('\n\n');
+  };
+- let base='';
++ let base='', maskOn=maskedJobs.has(j.id);
++ const maskButton=id('teamMask');
++ const showMask=()=>{maskButton.className=maskOn?'link on':'link';maskButton.ariaPressed=String(maskOn);if(maskButton.lastChild)maskButton.lastChild.textContent=maskOn?'연락처 가리는 중':'연락처 가리기';maskButton.title=maskOn?'이 업무의 요청문에서 연락처를 계속 가립니다. 다시 누르면 끕니다.':'전화, 메일, 개인번호 모양을 가립니다.'};
+  const update=()=>{
++   field.dataset.edited=String(field.value!==base);
+    id('teamCount').textContent=field.value.length.toLocaleString('ko-KR')+'자 · 실명, 계좌, 계약 정보 등 공유 범위를 확인하세요.';
+    id('copyTeam').disabled=!field.value.trim();
+  };
+- const rebuild=()=>{field.value=base=read();update()};
++ const rebuild=()=>{
++   const raw=read();
++   field.value=base=maskOn?maskSensitive(raw):raw;
++   update();
++ };
+  for(const el of options)el.onchange=()=>{
+    if(field.value!==base&&!confirm('자료 선택을 바꾸면 수정한 요청문을 새로 만듭니다. 계속할까요?')){el.checked=!el.checked;return}
+    rebuild();
+  };
+- field.oninput=update;rebuild();
+- id('teamMask').onclick=()=>{field.value=maskSensitive(field.value);update();toast('가린 부분과 남은 개인정보를 직접 확인하세요.')};
++ field.oninput=update;rebuild();showMask();
++ maskButton.onclick=()=>{
++   if(maskOn){
++     if(!confirm('연락처 가리기를 끄고 요청문을 새로 만들까요? 가렸던 연락처가 다시 보입니다.'))return;
++     maskOn=false;maskedJobs.delete(j.id);rebuild();showMask();toast('연락처 가리기를 껐습니다.');return;
++   }
++   maskOn=true;maskedJobs.add(j.id);field.value=maskSensitive(field.value);update();showMask();toast('가린 부분과 남은 개인정보를 직접 확인하세요.');
++ };
+  bind('copyTeam',()=>{
++   if(maskOn&&maskSensitive(field.value)!==field.value){
++     field.value=maskSensitive(field.value);update();
++     throw Error('추가한 연락처를 가렸습니다. 내용을 확인하고 다시 복사하세요.');
++   }
+    if(/(?:sk-(?:ant-|proj-)?[a-z0-9_-]{18,}|api[_ -]?key\s*[:=]\s*\S+|bearer\s+\S{10,}|-----begin [^\n]*private key)/i.test(field.value))throw Error('인증 키로 보이는 문구를 지우고 다시 복사하세요.');
+    return copy(field.value);
+  });
+@@ -200,6 +223,7 @@ function close(){id('popup').close();id('panel').replaceChildren()}
+ id('dismiss').onclick=close;
+ id('popup').addEventListener('cancel',()=>{id('panel').replaceChildren()});
+ function dirty(){
++ if(id('teamPrompt')?.dataset.edited==='true')return true;
+  return job?Boolean((id('finalText')?.value??job.final)!==job.final||id('answer')?.value.trim()):Boolean(id('request').value.trim()||id('source').value.trim());
+ }
+ function leave(){return !dirty()||confirm('저장하지 않은 입력을 지우고 이동할까요?')}
+@@ -211,12 +235,17 @@ window.addEventListener('message',ev=>{
+  if(ev.data?.type==='team-close'||ev.data?.type==='close-request'){if(leave())send('team-close')}
+  if(ev.data?.type==='eco-seed'&&!seeded){seeded=true;const s=ev.data.seed||{};if(s.settings){settings().catch(e=>toast(e.message,true));return}if(!s.from&&!s.team&&!s.source&&!s.request)return;
+  choose(s.team===true?'handoff':'general');
+- id('request').value=String(s.request||'').slice(0,2000);
+- id('source').value=String(s.source||'').slice(0,12000);
++ const request=String(s.request||''), source=String(s.source||'');
++ if(request.length>2000||source.length>12000){
++   const msg='요청 2,000자 또는 자료 12,000자를 넘어 가져오지 않았습니다. 원래 화면에서 범위를 줄여 주세요.';
++   id('limits').textContent=msg;id('limits').className='warn';toast(msg,true);
++   return;
++ }
++ id('request').value=request;
++ id('source').value=source;
+  setFormal(s.formal===true||reportRequested(id('request').value));
+  id('srcInfo').textContent=s.from||(s.source?'입력 자료':'선택');count();
+- if(s.source?.length>12000||s.request?.length>2000){id('limits').textContent='긴 자료는 일부만 가져왔습니다. 끝부분을 확인하세요.';id('limits').className='warn'}
+- else if(s.source)toast('화면에 보이는 내용을 가져왔습니다. 기준일과 단위를 확인하세요.');
++ if(source)toast('화면에 보이는 내용을 가져왔습니다. 기준일과 단위를 확인하세요.');
+  }
+ });
+ function count(){
+@@ -315,7 +344,7 @@ bind('help',()=>modal('통합 업무실 사용법',
+  '<h3>결과와 기록</h3><p>수량은 소수점 둘째 자리까지 표시합니다. 계산에는 표시 전 원래 수량을 씁니다. 결과를 편집하고 ‘내부용으로 확정’을 누르면 이 PC에 보관됩니다. ‘엑셀 받기’ 또는 ‘PDF 받기’로 저장할 수 있습니다.</p>'+
+  '<p>텍스트 추출 결과와 수식의 저장값은 원본에서 확인하세요. 통합관리와 독립 실행의 기록은 따로 보관됩니다.</p>'));
+ id('mask').onclick=()=>{
+- for(const k of ['source','request'])id(k).value=id(k).value.replace(/\d{6}[ -]?[1-8]\d{6}/g,'[개인번호]').replace(/01[016789][- ]?\d{3,4}[- ]?\d{4}/g,'[전화]').replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi,'[메일]');
++ for(const k of ['source','request'])id(k).value=maskSensitive(id(k).value);
+  count();toast('일부 패턴을 가렸습니다. 계좌·개인명과 숫자도 직접 점검하세요.');
+ };
+ id('fileBtn').onclick=()=>id('file').click();
+@@ -444,7 +473,7 @@ function summaryFigures(text){
+ }
+ async function exportWorkbook(j,final,pdf=false){
+  if(final!==j.final)throw Error('수정한 결과는 ‘내부용으로 확정’을 누른 뒤 내려받을 수 있습니다.');
+- const params=new URLSearchParams({project,id:j.id});
++ const params=new URLSearchParams({project:j.project,id:j.id,rev:String(j.rev)});
+  const response=await fetch('/api/lumi-team/export.'+(pdf?'pdf':'xlsx')+'?'+params,{headers:{'X-Mui':'1','X-Team-Session':token}});
+  if(response.status===401){send('team-lock');throw Error('잠금을 해제해 주세요.')}
+  if(!response.ok||!response.headers.get('Content-Type')?.includes(pdf?'application/pdf':'spreadsheetml')){
+diff --git a/app/lumiteam/web/team.css b/app/lumiteam/web/team.css
+index bba32c5..19d20a8 100644
+--- a/app/lumiteam/web/team.css
++++ b/app/lumiteam/web/team.css
+@@ -53,6 +53,7 @@ aside .bar{align-items:center;margin:0}#filter{font-size:14px;border-color:var(-
+ .formbox .bar label{font-size:16px}.formbox .bar label .ic{color:var(--blue)}
+ .formbox .bar label[for=source] .ic{color:var(--violet)}
+ .formbox button.link{color:var(--soft)}.formbox button.link:hover{color:var(--fg)}
++button.link.on{color:var(--ac);font-weight:600}
+ .formbox textarea{margin:8px 0 10px;border:1px solid var(--edge);padding:12px 14px;font-size:15px;line-height:1.55}
+ #request{height:clamp(82px,11vh,117px)}#source{height:clamp(108px,15vh,168px);margin-bottom:7px}
+ input::placeholder,textarea::placeholder{color:var(--soft);opacity:1}
+diff --git a/app/server.py b/app/server.py
+index 2fde219..231e2f7 100644
+--- a/app/server.py
++++ b/app/server.py
+@@ -47,7 +47,7 @@ koen_index.configure(STORE.root)
+ REGISTERED = ROOT / '양식원본' / '증명' / '등록'
+ SESSIONS = {}
+ LOCK = threading.Lock()
+-VERSION = '루미 × 무이 3.0.2'
++VERSION = '루미 × 무이 3.1'
+ APP_MODE = bool(os.environ.get('MUI_APP'))   # 실행 파일(.exe)로 켠 경우
+ LAST_PING = [time.time()]
+ STATE_FILE = WORK / 'server.json'
+@@ -362,9 +362,32 @@ def settings_view():
+                 lockFile=str(Path(STORE.root) / cfgmod.FOLDER / '잠금.json'), minLength=cfgmod.MIN_LENGTH)
+ 
+ 
++SESSION_KEEP = 3              # 최근에 쓴 신청 3개는 판독 결과를 그대로 둔다
++SESSION_IDLE = 2 * 3600       # 그 밖의 신청은 2시간 넘게 쓰지 않았을 때만 내려놓는다
++
++
++def release_sessions(now=None):
++    """3.1: 오래 쓰지 않은 신청의 판독 결과를 메모리에서 내려놓는다.
++
++    신청 자체와 올린 파일 사본, 작성 이력은 그대로 둔다. 다시 쓰면 파일을 다시 읽어 같은 결과를 만든다.
++    (이전에는 프로그램을 끌 때까지 모든 신청의 판독 결과가 메모리에 남았다.)"""
++    now = time.time() if now is None else now
++    freed = 0
++    with LOCK:
++        last = lambda item: item.get('used') or item.get('created') or 0
++        for item in sorted(SESSIONS.values(), key=last, reverse=True)[SESSION_KEEP:]:
++            if item.get('stage') or now - last(item) < SESSION_IDLE:
++                continue
++            if item.pop('docs', None) is not None or item.get('analysis') is not None:
++                freed += 1
++            item.pop('analysis', None)
++    return freed
++
++
+ def docs_for(s):
+     """올린 파일을 한 번만 읽는다(자료 확인 → 서류 작성 → 값 고쳐 다시 만들기까지 같은 판독 결과를 다시 쓴다)."""
+     from mui.evidence import Doc
++    s['used'] = time.time()
+     cache = s.setdefault('docs', {})
+     out = []
+     for path, name, rel in list(s['files']):
+@@ -514,9 +537,11 @@ class Handler(BaseHTTPRequestHandler):
+             try:
+                 ctx = ops_ctx()
+                 if name == 'export.xlsx':
+-                    tmp = Path(tempfile.mkdtemp(prefix='mui-ops-')) / 'ops.xlsx'
+-                    opsmod.export_xlsx(conn, tmp, demo=led.demo, basis=ctx['basis'], limits=ctx['limits'])
+-                    return self.send_file(tmp, name='%s계약·기성·수금 %s.xlsx' % ('실제 자료 - ', time.strftime('%Y%m%d')), mime=XLSX_MIME)
++                    # 3.1: 내려보낸 뒤 임시 사본을 지운다 (이전에는 원장 사본이 임시 폴더에 계속 남았다)
++                    with tempfile.TemporaryDirectory(prefix='mui-ops-', ignore_cleanup_errors=True) as td:
++                        tmp = Path(td) / 'ops.xlsx'
++                        opsmod.export_xlsx(conn, tmp, demo=led.demo, basis=ctx['basis'], limits=ctx['limits'])
++                        return self.send_file(tmp, name='%s계약·기성·수금 %s.xlsx' % ('실제 자료 - ', time.strftime('%Y%m%d')), mime=XLSX_MIME)
+                 out = opsmod.api_get(conn, name, self.q(), ctx)
+             finally:
+                 conn.close()
+@@ -614,10 +639,11 @@ class Handler(BaseHTTPRequestHandler):
+                 elif path == '/api/intake/batch':
+                     out = intake.batch_detail(conn, q['id'])
+                 elif path == '/api/intake/export.xlsx':
+-                    tmp = Path(tempfile.mkdtemp(prefix='mui-intake-')) / 'intake.xlsx'
+-                    intake.export_xlsx(conn, led, tmp)
+-                    return self.send_file(tmp, name='%s원재료 입고 %s.xlsx' % ('실제 자료 - ', time.strftime('%Y%m%d')),
+-                                          mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
++                    with tempfile.TemporaryDirectory(prefix='mui-intake-', ignore_cleanup_errors=True) as td:
++                        tmp = Path(td) / 'intake.xlsx'
++                        intake.export_xlsx(conn, led, tmp)
++                        return self.send_file(tmp, name='%s원재료 입고 %s.xlsx' % ('실제 자료 - ', time.strftime('%Y%m%d')),
++                                              mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+                 else:
+                     return self.send_json(dict(error='없는 주소입니다'), 404)
+             finally:
+@@ -664,9 +690,20 @@ class Handler(BaseHTTPRequestHandler):
+                     from mui import pc_folders
+                     original=pc_folders.original(query.get('id',''))
+                     return self.send_file(original,name=original.name)
+-                if path=='/api/lumi-team/export.pdf':
+-                    from lumiteam import engine,formal29
+-                    job=engine.get(query.get('project','eco'),query.get('id',''))
++                if path in ('/api/lumi-team/export.pdf','/api/lumi-team/export.xlsx'):
++                    from lumiteam import engine
++                    fields = parse_qs(urlparse(self.path).query, keep_blank_values=True)
++                    if any(len(fields.get(k, ())) != 1 or not fields[k][0].strip()
++                           for k in ('project', 'id', 'rev')):
++                        return self.send_json(dict(error='업무 기록을 다시 열어 주세요.'), 400)
++                    # 한 번 읽은 동일한 판본을 검사하고 출력한다.
++                    job = engine.get(query['project'], query['id'])
++                    if query['rev'] != str(job['rev']):
++                        return self.send_json(dict(error='다른 창에서 변경했습니다. 다시 열어 주세요.'), 409)
++                    if path.endswith('.xlsx'):
++                        from lumiteam import verified
++                        return self.xlsx26(verified.export(job),'업무보고_'+safe_name(job['title'])[:64]+'.xlsx')
++                    from lumiteam import formal29
+                     with tempfile.TemporaryDirectory(prefix='mui-report-') as td:
+                         f=Path(td)/'업무보고서.pdf'
+                         f.write_bytes(formal29.pdf(job))
+@@ -691,10 +728,6 @@ class Handler(BaseHTTPRequestHandler):
+                             f.write_bytes(ex.pdf(data))
+                             return self.send_file(f,mime='application/pdf')
+                     return self.send_json(data)
+-                if path=='/api/lumi-team/export.xlsx':
+-                    from lumiteam import engine,verified
+-                    job=engine.get(query.get('project','eco'),query.get('id',''))
+-                    return self.xlsx26(verified.export(job),'업무보고_'+safe_name(job['title'])[:64]+'.xlsx')
+                 if path.startswith('/api/data-audit'):
+                     from mui import audit26
+                     if path.endswith('/status'):
+@@ -818,7 +851,10 @@ class Handler(BaseHTTPRequestHandler):
+                 from mui.photo_preview import thumbnail
+                 query = self.q()
+                 with LOCK:
+-                    a = (SESSIONS.get(query.get('session')) or {}).get('analysis')
++                    current = SESSIONS.get(query.get('session')) or {}
++                    a = current.get('analysis')
++                    if a is not None:
++                        current['used'] = time.time()
+                 data = thumbnail(a, query)
+                 if not data:
+                     return self.send_json(dict(error='선택한 사진이 없습니다.'), 404)
+@@ -1096,6 +1132,7 @@ class Handler(BaseHTTPRequestHandler):
+                 d.mkdir(parents=True, exist_ok=True)
+                 with LOCK:
+                     SESSIONS[sid] = dict(dir=d, files=[], created=time.time())
++                release_sessions()
+                 self.send_json(dict(session=sid))
+             elif path == '/api/analyze':
+                 a = self._analysis(self.jbody())
+diff --git a/app/web/index.html b/app/web/index.html
+index cc6d5ac..1432a74 100644
+--- a/app/web/index.html
++++ b/app/web/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="color-scheme" content="dark light">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+-<title>에코에너지원 통합관리 · 루미 × 무이 3.0.2</title>
++<title>에코에너지원 통합관리 · 루미 × 무이 3.1</title>
+ <link rel="icon" href="data:,">
+ <link rel="stylesheet" href="/web/app.css">
+ <link rel="stylesheet" href="/web/desk.css">
+@@ -32,7 +32,7 @@
+ <aside>
+   <div class="brand">
+     <div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c3-5 6-8 11-10"/></svg></div>
+-    <div><b>에코에너지원</b><span id="ver">루미 × 무이 3.0.2</span></div>
++    <div><b>에코에너지원</b><span id="ver">루미 × 무이 3.1</span></div>
+   </div>
+   <button type="button" id="menuButton" aria-controls="nav" aria-expanded="false"><span data-icon="menu"></span>메뉴</button>
+   <nav id="nav" aria-label="업무 메뉴"></nav>
+diff --git a/버전.json b/버전.json
+index 208a9a8..16d6a43 100644
+--- a/버전.json
++++ b/버전.json
+@@ -1 +1 @@
+-{"name": "루미 × 무이", "version": "3.0.2", "basis": "2026-12-13"}
+\ No newline at end of file
++{"name": "루미 × 무이", "version": "3.1", "basis": "2026-12-13"}
+\ No newline at end of file
+diff --git a/사용안내.md b/사용안내.md
+index d514201..20f10ed 100644
+--- a/사용안내.md
++++ b/사용안내.md
+@@ -1,4 +1,15 @@
+-# 에코에너지원 통합관리 · 루미 × 무이 3.0.2
++# 에코에너지원 통합관리 · 루미 × 무이 3.1
++
++## 3.1에서 달라진 점
++
++- 통합 업무실의 ‘엑셀 받기’와 ‘PDF 받기’는 화면에 보이는 판본만 내려받는다. 다른 창에서 내용이 바뀌었으면 ‘상태가 변경됐습니다’라고 알리고 받지 않는다. 다시 열어 최신 내용을 확인한 뒤 받는다.
++- 업무 보고 엑셀에서 긴 문장을 여러 칸에 나눌 때 숫자, 날짜, 영문 낱말 한가운데서 끊지 않는다. 금액과 수량은 한 칸에 온전히 남는다.
++- 업무 도우미에서 넘긴 ‘허가 잔량’ 정형 집계 보고서는 Gemma를 불러오지 않고 계산값만으로 바로 만든다. 처리 기록에 ‘집계 계산 · 모델 호출 없음’이라고 적는다. 맞춤 요청과 업무 기준이 있는 요청은 이전처럼 Gemma가 근거 행을 고른다.
++- 정밀 분석(직접 인계)에서 ‘연락처 가리기’를 켜면 그 업무의 다음 단계에서도 계속 가린다. 단추를 다시 누르면 끌 수 있다. 휴대전화, 유선 전화, 메일, 개인번호 모양을 가리고, 시각이나 전표 번호처럼 더 긴 숫자는 건드리지 않는다. 이름, 계좌, 계약 정보는 직접 확인한다.
++- 화면에서 넘긴 요청이 2,000자, 자료가 12,000자를 넘으면 잘라서 가져오지 않고 넘었다고 알린다. 이전 단계 답변은 직접 고른 것만 다음 요청문에 넣는다.
++- 계약·기성·수금 엑셀과 원재료 입고 엑셀을 내려받은 뒤 임시 사본을 바로 지운다.
++- 오래 쓰지 않은 신청서 작성 건의 판독 결과를 메모리에서 내려놓는다. 올린 파일과 작성 이력은 그대로이고, 다시 열면 파일을 다시 읽는다.
++- 원장, 보관함, 양식 원본, 설정, 업무 기록, Gemma 모델은 바꾸지 않는다. 업데이트 전 코드는 ‘업데이트백업’ 폴더에 보관하고 ‘루미무이_3.1_되돌리기.cmd’로 3.0.2 코드로 돌아갈 수 있다.
+ 
+ ## 3.0에서 바로 쓰기
+ 

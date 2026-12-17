@@ -1,0 +1,20 @@
+{
+ "sample2": {
+  "file": "미이용산림바이오매스 수집신고 - AI 샘플2.xlsx",
+  "sourceName": "미이용산림바이오매스 수집신고 - AI 샘플2(1).xlsx",
+  "original": "d8630dbae605c2b1f06c2f6445575705b9b4a9789c0711307545d43b9ed1e1ea",
+  "portable": "70c751bdd7f48706b6e0b50afaf96d9897e3800df8e4e6795493142ca8377162"
+ },
+ "collect-jeonju": {
+  "file": "미이용산림바이오매스 수집신고 - 전주원목 샘플.xlsx",
+  "sourceName": "미이용산림바이오매스 수집신고 - 전주원목 샘플.xlsx",
+  "original": "7759b60090df4c7902fcf15995f2fd836ba28ffe2858a5112290851646052a4a",
+  "portable": "a9b136c6497fca2e95045bf0f58ade93152c9f562b560c0567ef2562837bd897"
+ },
+ "sample1": {
+  "file": "미이용산림바이오매스 수집신고 - AI 샘플.xlsx",
+  "sourceName": "미이용산림바이오매스 수집신고 - AI 샘플.xlsx",
+  "original": "79fbd52bd01833d4414de4a043c6da4e2cd96503c0f15e53381828d87d64585e",
+  "portable": "b89c45cdab67f496c58791eb1cedcfac9f9215fa355613e99382e27198f2b783"
+ }
+}

@@ -1,0 +1,43 @@
+/* 원장 점검과 계약 이행률은 앱의 블랙·라이트 색상을 함께 사용한다. */
+.v33{min-width:0;width:100%;max-width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem;color:var(--ink);line-height:1.5;word-break:keep-all}
+.v33 :is(.v33bar,.v33actions,.v33filters,.v33picks){display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;min-width:0}
+.v33 .v33bar{justify-content:space-between;gap:.6rem 1.25rem}
+.v33 .v33bar>div:first-child{flex:1 1 24rem;min-width:0}
+.v33 h3{font-size:1.16rem;margin:0 0 .22rem;letter-spacing:-.03em;color:var(--ink)}
+.v33 small,.v33 .v33count{display:block;color:var(--mut);font-size:.86rem;line-height:1.52;overflow-wrap:anywhere}
+.v33 .v33picks{gap:.25rem}
+.v33 .v33picks .btn{color:var(--mut);background:var(--surface);border-color:var(--line);font-variant-numeric:tabular-nums}
+.v33 .v33picks [aria-pressed=true]{color:var(--brand-ink);background:var(--brand-soft);border-color:var(--c1);box-shadow:inset 0 0 0 1px var(--c1)}
+.v33 .v33filters input{flex:1 1 12rem;min-width:0;max-width:28rem}
+.v33 .v33filters select{width:auto;max-width:100%}
+.v33 .v33filters :is(input,select){font:inherit;font-size:.92rem;padding:.35rem .7rem;min-height:2.4rem}
+.v33 .v33count{margin-left:auto;white-space:nowrap}
+.v33 .v33scroll{border:1px solid var(--line);border-radius:12px;max-height:min(65vh,54rem);overflow:auto;background:var(--surface);scroll-padding-top:3.1rem}
+.v33 .v33scroll table{border-collapse:separate;border-spacing:0;width:100%;min-width:44rem;table-layout:auto;color:var(--ink);font-size:.93rem;line-height:1.55}
+.v33.v33contracts table{min-width:58rem}
+.v33 .v33scroll :is(td,th){text-align:center;vertical-align:middle;border:0;border-bottom:1px solid var(--line2);padding:.72rem .67rem;white-space:nowrap}
+.v33 .v33scroll th{position:sticky;top:0;z-index:1;background:var(--th);font-size:.88rem;color:var(--ink)}
+.v33 .v33scroll tr:last-child td{border-bottom:0}
+.v33 .v33scroll tr:hover td{background:var(--hover)}
+.v33 .v33scroll :is(td,th).n{text-align:right;font-variant-numeric:tabular-nums}
+.v33 .v33scroll td.v33left{text-align:left;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;min-width:11rem}
+.v33.v33alerts td.v33left:nth-child(3){width:32%}
+.v33.v33alerts td.v33left:nth-child(4){width:43%}
+.v33.v33contracts td.v33left{width:28%}
+.v33.v33contracts td small{margin-top:.16rem}
+.v33 .v33scroll td.v33daily{color:var(--c1);font-weight:700}
+.v33 .v33scroll td .btn{color:var(--brand-ink);padding:.34rem .6rem}
+.v33 .v33track{display:block;width:100%;min-width:4.3rem;margin-top:.24rem;background:var(--c-track);height:.35rem;border-radius:1rem;overflow:hidden}
+.v33 .v33track i{display:block;height:100%;border-radius:inherit;background:var(--c2)}
+.v33 .v33tag{display:inline-flex;padding:.18rem .54rem;border-radius:.42rem;font-size:.84rem;font-weight:700}
+.v33 .v33diff,.v33 .v33warn{background:var(--warn-soft);color:var(--warn)}
+.v33 .v33maybe{background:var(--amber-soft);color:var(--amber)}
+.v33 .v33check{background:var(--brand-soft);color:var(--brand-ink)}
+.v33 .v33warn{padding:.6rem .9rem;border-radius:.6rem}
+.v33 details{font-size:.86rem;line-height:1.6;color:var(--mut);overflow-wrap:anywhere}
+.v33 td details{margin-top:.25rem}
+.v33 summary{cursor:pointer;color:var(--brand-ink);font-weight:600;width:fit-content}
+.v33 summary:hover{text-decoration:underline}
+.v33 .v33notes ul{margin:.55rem 0 0;padding-left:1.25rem}
+.v33 .v33notes li+li{margin-top:.28rem}
+.v33 :focus-visible{outline:2px solid var(--c1);outline-offset:2px}

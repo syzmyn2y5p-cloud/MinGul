@@ -1,0 +1,1980 @@
+--- 3.1/app/mui/cert.py
++++ 3.2/app/mui/cert.py
+@@ -650,8 +650,12 @@
+         entered = weigh._date(self.options.get('receiptDate'))
+         if entered:
+             year, month, day = entered.split('-')
+-            L.put('writtenDate', f'{year} 년      {month}월     {day}일', '신청서 작성일',
+-                  Source('접수일', entered), status='직접입력')
++            # 3.2: 실제 제출본(15번 폴더 258건)은 모두 일(日)을 비워 두고 제출 때 손으로 적는다.
++            if self.options.get('writtenDay', 'blank') == 'full':
++                text = f'{year} 년      {month}월     {day}일'
++            else:
++                text = f'{year} 년      {month}월       일'
++            L.put('writtenDate', text, '신청서 작성일', Source('접수일', entered), status='직접입력')
+         elif self.baseline.get('writtenDate'):
+             b('writtenDate', '신청서 작성일')
+         if not L.get('approvedTotal') or L.get('plannedConifer') is None or L.get('plannedBroadleaf') is None:
+@@ -668,6 +672,35 @@
+                    f'{"이내" if t <= total * 1.3 + 1e-9 else "초과"}이며, 발급 여부와 인정량은 기관이 정합니다(이 프로그램은 발급을 확정하지 않습니다).', '검산')
+         self.checks.append(('계근 건수', str(L.get('weighCount') or 0), '같은 날짜·차량·시간·실중량·전표번호는 한 번만'))
+ 
++    def site_text(self, value=None):
++        """임산물 소재지 표기. 실제 제출본(7월 이후 161건 중 153건)처럼 시·도를 줄여 쓴다(전북 임실군 …).
++        siteStyle=full 이면 정식 명칭(전북특별자치도 …)."""
++        full = parcel.full_address(value) if value else self.full_site
++        if not full or self.options.get('siteStyle', 'province') == 'full':
++            return full
++        return parcel.short_province(full)
++
++    @staticmethod
++    def _date_cell(book, sheet, ref, value):
++        """양식의 날짜 칸이 ‘260917’ 같은 여섯 자리 숫자에 표시 형식(2026-09-17)을 입힌 칸이면 숫자로 넣는다.
++        실제 제출본(7월 이후)의 허가일·승인일·계약일이 이 방식이다. 그런 칸이 아니면 글자 그대로 둔다."""
++        cell = sheet.cells().get(ref)
++        iso = weigh._date(value)
++        if cell is None or not iso:
++            return value
++        st = book._styles()
++        xf = st.find(Q('cellXfs')).findall(Q('xf'))[int(cell.get('s') or 0)]
++        code = ''
++        formats = st.find(Q('numFmts'))
++        if formats is not None:
++            code = next((f.get('formatCode') or '' for f in formats.findall(Q('numFmt'))
++                         if f.get('numFmtId') == xf.get('numFmtId')), '')
++        bare = re.sub(r'"[^"]*"|\\.', '·', code)
++        if re.search(r'#{2}·+#{2}·+#{2}', bare) and not re.search(r'[ymdhs]', bare, re.I):
++            year, month, day = iso.split('-')
++            return int(year[2:] + month + day)
++        return value
++
+     # ------------------------------------------------------------ write
+     def write(self, out_path):
+         L = self.L
+@@ -724,6 +757,8 @@
+             v = L.get(key)
+             if v is None:
+                 a.set(f'{col}{r}', None)
++            elif key == 'permitDate':
++                put(a, f'{col}{r}', self._date_cell(book, a, f'{col}{r}', v), key)
+             else:
+                 put(a, f'{col}{r}', tf(v) if tf else v, key)
+         r = rows.get('purpose')
+@@ -754,18 +789,20 @@
+                 v = L.get(key)
+                 if v is None:
+                     a.set(f'S{hr[hk]}', None)
++                elif key == 'approvalDate':
++                    put(a, f'S{hr[hk]}', self._date_cell(book, a, f'S{hr[hk]}', v), key)
+                 else:
+                     put(a, f'S{hr[hk]}', v, key)
+         if hr.get('site'):
+             ref = f'U{hr["site"]}'
+             # 전표의 소재지와 선택한 현장이 같으면 원본의 연결 수식을 유지한다.
+             # 전표가 없거나 여러 필지를 한 건으로 신청한 경우에는 선택한 소재지를 우선한다.
+-            first_site = parcel.full_address(self.rows[0].get('site')) if self.rows else ''
+-            if first_site and first_site == self.full_site and a.read(ref)[1] == "'6.계측증명서'!$K$3":
++            first_site = self.site_text(self.rows[0].get('site')) if self.rows else ''
++            if first_site and first_site == self.site_text() and a.read(ref)[1] == "'6.계측증명서'!$K$3":
+                 if L.get('site'):
+                     L.target('site', f'{a.name}!{ref}')
+             else:
+-                put(a, ref, self.full_site or L.get('site'), 'site')
++                put(a, ref, self.site_text() or L.get('site'), 'site')
+         if hr.get('area'):
+             v = L.get('collectAreaM2')
+             if v is None:
+@@ -949,7 +986,7 @@
+             for k, f in enumerate(cols):
+                 v = rec.get(f)
+                 if f == 'site' and v:
+-                    v = parcel.full_address(v)
++                    v = self.site_text(v)
+                 if isinstance(v, float) and v.is_integer():
+                     v = int(v)
+                 # 계량 원본의 실중량과 산식 결과가 일치할 때에만 실중량을 계산식으로 둔다.
+@@ -1030,7 +1067,7 @@
+             if self.helper_rows(book['1.발급신청서']).get('site') == 7:
+                 c.set('P5', None, formula="'1.발급신청서'!$U$7")
+             else:
+-                c.set('P5', self.full_site)
++                c.set('P5', self.site_text())
+         if not L.get('collectAreaM2'):
+             for ref in ('F5', 'F7'):
+                 formula = c.read(ref)[1]
+--- 3.1/app/mui/cert_media.py
++++ 3.2/app/mui/cert_media.py
+@@ -225,6 +225,15 @@
+     items.sort(key=order)
+ 
+ 
++PRINT_SIDE = 3200   # 사진대지 한 칸(약 15cm)에 500dpi가 넘는 크기
++DOC_PAD = 57150     # 문서 그림과 칸 테두리 사이 여백(4.5pt). 표의 바깥 테두리를 그림이 덮지 않게 한다.
++
++
++def _photo_limit(options):
++    """photoSize: print(기본, 긴 변 3200픽셀까지) / original(크기를 줄이지 않음)."""
++    return 0 if (options or {}).get('photoSize') == 'original' else PRINT_SIDE
++
++
+ def _images(case, kind, pdf_photos):
+     seen = set()
+     for doc in case.scoped(kind):
+@@ -265,12 +274,30 @@
+                     for frame in range(frames):
+                         if frames > 1:
+                             im.seek(frame)
+-                        # 원본 JPEG·PNG는 축소/재압축하지 않는다. 회전 정보가 있는 경우만
+-                        # 화면과 그림의 방향이 동일하도록 변환한 무손실 PNG를 삽입한다.
+-                        if (im.format in ('JPEG', 'PNG') and im.getexif().get(274, 1) == 1
+-                                and im.mode not in ('CMYK', 'I', 'I;16')):
++                        limit = _photo_limit(case.options)
++                        # 드론 사진(MPO)은 여러 장이 든 JPEG다. 첫 장을 JPEG로 다룬다.
++                        photo_jpeg = im.format in ('JPEG', 'MPO')
++                        plain = (im.format in ('JPEG', 'PNG') and im.getexif().get(274, 1) == 1
++                                 and im.mode not in ('CMYK', 'I', 'I;16'))
++                        # 인쇄 크기 안의 원본 JPEG·PNG는 축소/재압축하지 않는다.
++                        if plain and (not limit or max(im.size) <= limit):
+                             im.load()
+                             picture = (doc.path.read_bytes(), im.size, im.format.lower())
++                        elif photo_jpeg and im.mode in ('L', 'RGB', 'CMYK'):
++                            # 3.2: 사진(JPEG)을 무손실 PNG로 바꾸면 한 장이 수십 MB가 된다.
++                            # 방향만 바로잡고 인쇄에 충분한 크기의 JPEG로 넣는다. 원본 파일은 건드리지 않는다.
++                            if info and info['type'] == 'satellite':
++                                upright = im.copy()
++                                upright.info.pop('exif', None)
++                                upright.info.pop('xmp', None)
++                            else:
++                                upright = ImageOps.exif_transpose(im)
++                            before = max(upright.size)
++                            picture = (*readers.image_bytes(upright, quality=92 if limit else 95,
++                                                            max_side=limit or before), 'jpeg')
++                            if limit and before > limit:
++                                case.L.note(f'{doc.name} 사진을 인쇄 크기(긴 변 {limit}픽셀)로 줄여 넣었습니다. '
++                                            '원본 파일은 그대로입니다.', '사진')
+                         else:
+                             # 과거 지도 캡처는 픽셀 속 글자가 바른 방향이어도 EXIF에
+                             # 90·180·270도 회전이 남아 있다. 회전 태그만 제거한다.
+@@ -282,7 +309,8 @@
+                                 upright = ImageOps.exif_transpose(im)
+                             if upright.mode not in ('L','LA','P','RGB','RGBA'):
+                                 upright = upright.convert('RGB')
+-                            picture = (*readers.image_bytes(upright, fmt='PNG', max_side=max(upright.size)), 'png')
++                            picture = (*readers.image_bytes(upright, fmt='PNG',
++                                                            max_side=min(limit or max(upright.size), max(upright.size))), 'png')
+                         yield doc, frame if frames > 1 else None, picture, info
+             else:
+                 case.blocking.append(doc.name + ' · 사진 또는 PDF로 첨부해 주세요.')
+@@ -304,7 +332,9 @@
+     dx = dy = 0
+     width, height = w, h
+     if not photo:
+-        ratio = min(w / iw, h / ih)
++        # 3.2: 칸을 꽉 채운 그림이 표의 바깥 테두리를 덮어 모서리만 남았다. 테두리 안쪽으로 넣는다.
++        pad = DOC_PAD if w > 8 * DOC_PAD and h > 8 * DOC_PAD else 0
++        ratio = min((w - 2 * pad) / iw, (h - 2 * pad) / ih)
+         width, height = max(1, round(iw * ratio)), max(1, round(ih * ratio))
+         dx, dy = (w - width) // 2, (h - height) // 2
+         while col < right - 1 and dx >= page.col_emu(col + 1):
+@@ -388,7 +418,7 @@
+             for row in slots[:used]:
+                 addr = f'B{row + 1}'
+                 if not sheet.read(addr)[1]:
+-                    sheet.set(addr, case.full_site)
++                    sheet.set(addr, case.site_text())
+         else:
+             addr = f'B{slots[used-1]+1}'
+             if not sheet.read(addr)[1]:
+--- 3.1/app/mui/collect.py
++++ 3.2/app/mui/collect.py
+@@ -129,8 +129,11 @@
+ OVERRIDE_EARLY = ('permitNo', 'permitDate', 'permitPeriod', 'holder', 'authority', 'workType')
+ 
+ 
+-def korean_date(iso):
++def korean_date(iso, blank_day=False):
++    """‘2026 년   12 월   13 일’. blank_day면 실제 제출본처럼 일(日)을 비운다(접수하는 날 손으로 적는 칸)."""
+     d = _dt.date.fromisoformat(iso)
++    if blank_day:
++        return f'{d.year} 년   {d.month} 월      일'
+     return f'{d.year} 년   {d.month} 월   {d.day} 일'
+ 
+ 
+@@ -168,6 +171,7 @@
+         self.blocking = []        # 이대로는 제출할 수 없는 문제(수량 미계산 등)
+         self.name_doubt = None    # 신고인 성명 판독이 둘 이상으로 갈린 경우: dict(chosen, others, text)
+         self.adjusts = []         # 수량표 원산식과 근거자료 값을 검토표에서 대조
++        self.fits = {}            # 수량표 이름 → 공식 벌채 수량에 맞춘 내용(원산출·보정값)
+         self.measure_linked = False
+         self.species_extra = 0
+         self.measure_extra = {}    # 각 수량표에서 원본 53행 앞에 삽입한 줄 수
+@@ -302,7 +306,7 @@
+                 continue
+             seen.add(d.sha256)
+             if d.suffix in ('.xlsx', '.xlsm', '.xls'):
+-                self.comps.extend(ce.read_design_workbook(d, L, self.parcel))      # 엑셀 기초자료: 산림조사야장·재적조서·신고조서
++                self.comps.extend(ce.read_design_workbook(d, L, self.parcel, plot_use=self.options.get('plotUse') or 'one'))      # 엑셀 기초자료: 산림조사야장·재적조서·신고조서
+             else:
+                 rows, _ = ce.read_design(d, L)
+                 for row in rows:
+@@ -315,6 +319,9 @@
+         else:
+             self.comps = ce.merge_quantity_parts(self.comps, L, self.blocking)
+             self._reconcile_designs(pdf_rows)
++            if len(self.comps) > 1:
++                if self._scope_by_permit(self._permit_areas(permits)) is None:
++                    self._scope_by_plan(designs + combined)      # 공문에서 면적을 못 읽었으면 기초자료의 임목생산 계획으로 본다
+         self._design_comps(pdf_rows)
+         permits.sort(key=lambda d: getattr(d, 'subtype', '') == 'holder_fragment')
+         for d in permits:
+@@ -796,6 +803,131 @@
+             f.value = v
+             f.sources = [s_ for a, s_ in [first[best]] if s_] + f.sources[:0]
+ 
++    def _permit_areas(self, permits):
++        """신고수리증·공문에 적힌 수리 면적(ha) 후보. 소반 범위를 정하는 데만 쓰고 원장에는 올리지 않는다."""
++        scratch = Ledger()
++        for d in permits:
++            try:
++                d.run_ocr()
++                ce.read_permit(d, scratch, None)
++            except Exception:
++                return []
++        out = []
++        for v in [scratch.get('acceptAreaHa')] + list(scratch.get('acceptAreaCandidates') or []):
++            try:
++                if v and float(v) > 0 and float(v) not in out:
++                    out.append(float(v))
++            except (TypeError, ValueError):
++                continue
++        return out
++
++    def _scope_by_permit(self, accepted):
++        """기초자료에 소반이 여럿인데 수리 면적이 그중 일부의 합과 같으면 그 소반들만 이번 신고 대상으로 본다.
++
++        (예: 기초자료 1.2ha + 3.7ha, 신고수리증 3.7ha → 3.7ha 소반만.) 전체 합과 같거나, 맞는 조합이 없거나 둘 이상이면 그대로 둔다.
++        돌려주는 값: True(좁혔음) / False(수리 면적이 전체 합과 같아 그대로 둠) / None(판단할 근거가 없음).
++        """
++        areas = [cp.get('areaHa') for cp in self.comps]
++        if not accepted or not all(areas) or len(self.comps) > 10:
++            return None
++        near = lambda x: any(abs(float(a) - x) < 0.0051 for a in accepted)
++        if near(sum(areas)):
++            return False
++        import itertools
++        hits = [combo for n in range(1, len(self.comps)) for combo in itertools.combinations(range(len(self.comps)), n)
++                if near(sum(areas[i] for i in combo))]
++        if len(hits) != 1:
++            return None
++        keep = [self.comps[i] for i in hits[0]]
++        drop = [cp for cp in self.comps if not any(cp is k for k in keep)]
++        self.L.note('신고수리증의 수리 면적 %gha가 기초자료 소반 %s(%s)의 면적 합과 같아 이 소반만 이번 신고 대상으로 보았습니다. 넣지 않은 소반: %s. '
++                    '수리증의 벌채 구역과 한 번 대조하세요.' % (
++                        sum(cp['areaHa'] for cp in keep), ', '.join(cp['label'] for cp in keep),
++                        ' + '.join(f'{cp["areaHa"]:g}ha' for cp in keep),
++                        ', '.join(f'{cp["label"]}({cp["areaHa"]:g}ha)' for cp in drop)), '범위')
++        self.comps = keep
++        return True
++
++    def _scope_by_plan(self, docs):
++        """기초자료에 소반이 여럿인데 경영계획의 임목생산 계획(주벌·간벌)이 그중 일부에만 잡혀 있으면 그 소반만 이번 신고 대상으로 본다.
++
++        (예: 1-0-1 1.2ha는 숲가꾸기 계획만, 1-0-2 3.7ha는 주벌 모두베기 계획 → 1-0-2만.) 공문에서 수리 면적을 읽지 못했을 때만 쓴다.
++        계획 줄마다 소반 표시와 면적이 한 소반에 맞아야 하고, 맞는 소반이 전부이거나 없으면 그대로 둔다.
++        """
++        plans = []
++        for d in docs:
++            for p in getattr(d, 'production_plan', None) or []:
++                if p.get('areaHa') and p not in plans:
++                    plans.append(p)
++        if not plans or len(self.comps) > 10:
++            return None
++        picked = []
++        for p in plans:
++            same_area = [cp for cp in self.comps if cp.get('areaHa') and abs(float(cp['areaHa']) - p['areaHa']) < 0.0051]
++            hits = [cp for cp in same_area if p.get('label') and cp.get('label') == p['label']] or same_area
++            if len(hits) != 1:
++                return None
++            if not any(hits[0] is k for k in picked):
++                picked.append(hits[0])
++        if not picked or len(picked) == len(self.comps):
++            return None
++        keep = [cp for cp in self.comps if any(cp is k for k in picked)]
++        drop = [cp for cp in self.comps if not any(cp is k for k in picked)]
++        kinds = '·'.join(dict.fromkeys(x for p in plans for x in (p.get('kind'), {'모두': '모두베기', '솎아': '솎아베기'}.get(p.get('work'), p.get('work'))) if x))
++        self.L.note('기초자료의 경영계획(임목생산 계획%s)에 벌채가 잡힌 소반은 %s뿐이라 이 소반만 이번 신고 대상으로 보았습니다. 넣지 않은 소반: %s. '
++                    '공문의 벌채 구역과 한 번 대조하세요.' % (
++                        ' · ' + kinds if kinds else '',
++                        ', '.join(f'{cp["label"]}({cp["areaHa"]:g}ha)' for cp in keep),
++                        ', '.join(f'{cp["label"]}({cp["areaHa"]:g}ha)' for cp in drop)), '범위')
++        self.comps = keep
++        return True
++
++    def _merge_species_books(self, prev, cp, addr):
++        """한 소반의 재적조서를 수종마다 다른 엑셀 파일로 받은 경우(1-1(리).xlsx, 1-2(소).xlsx …) 한 소반으로 합친다.
++
++        조건: 임소반이 같고, 전체 면적·표준지면적이 서로 어긋나지 않으며, 수종이 겹치지 않는다(겹치면 같은 표의 사본이거나 다른 판이다).
++        합친 뒤 표본 본수·본수 추계·재적 합계를 다시 계산한다.
++        """
++        def names(c):
++            return {yield_rules.canonical(r['speciesRaw'], addr)[0] or r['speciesRaw'] or '' for r in c.get('rows') or []}
++
++        if cp.get('part') or prev.get('part') or cp.get('fullCount') or prev.get('fullCount'):
++            return False
++        a, b = names(prev), names(cp)
++        if not a or not b or a & b:
++            return False
++        for k in ('areaHa', 'plotM2'):
++            if prev.get(k) and cp.get(k) and abs(float(prev[k]) - float(cp[k])) > 1e-6:
++                return False
++        plan = prev if prev.get('fell') else (cp if cp.get('fell') else None)       # 벌채 계획(야장)이 있는 쪽
++        stand = [c.get('standVolume') for c in (prev, cp)]
++        vols = [c.get('volume') for c in (prev, cp)]
++        prev['rows'] = list(prev['rows']) + list(cp['rows'])
++        prev['species'] = list(prev.get('species') or []) + list(cp.get('species') or [])
++        prev['sheets'] = list(prev.get('sheets') or []) + [x for x in cp.get('sheets') or [] if x not in (prev.get('sheets') or [])]
++        for k in ('areaHa', 'plotM2', 'age', 'dbh', 'height', 'forestType', 'standHa', 'surveySheet', 'workType', 'purpose',
++                  'fellKind', 'fellCount', 'stockTotal', 'fell', 'jimok'):
++            if not prev.get(k) and cp.get(k):
++                prev[k] = cp[k]
++        prev['sampleCount'] = sum(r['count'] for r in prev['rows'])
++        if prev.get('areaHa') and prev.get('plotM2'):
++            prev['countEstimate'] = round(prev['sampleCount'] * prev['areaHa'] * 10000 / prev['plotM2'], 2)
++            prev['standCount'] = prev['countEstimate']
++        prev['standVolume'] = round(sum(stand), 4) if all(v is not None for v in stand) else (prev.get('stockTotal') or None)
++        if plan and (plan['fell'] or {}).get('volume'):
++            prev['volume'] = plan['fell']['volume']
++        elif all(v is not None for v in vols):
++            prev['volume'] = round(sum(vols), 4)
++        prev['mergedBooks'] = prev.get('mergedBooks', 1) + 1
++        key = prev['label']
++        fact = self.L.facts.get(f'comp.{key}')
++        if fact is not None and fact.sources:
++            text = (f'면적 {prev.get("areaHa") or 0:g}ha · 표준지 {prev.get("plotM2") or 0:,.0f}㎡ · 측정 {len(prev["rows"])}행 {prev["sampleCount"]:g}본'
++                    + (f' · 재적 {prev["volume"]:,.2f}㎥' if prev.get('volume') else '') + f' · 수종별 파일 {prev["mergedBooks"]}개 합침')
++            self.L.put(f'comp.{key}', text, fact.label or f'소반 {key} 조사 내용', fact.sources[0], override=True)
++        self.L.note(f'소반 {key}: 수종별로 나뉜 재적조서 파일 {prev["mergedBooks"]}개(수종 {", ".join(sorted(names(prev)))})를 한 소반으로 합쳤습니다.', '범위')
++        return True
++
+     def _reconcile_designs(self, pdf_rows):
+         """첨부한 원표와 같은 표의 PDF 사본을 중복 합산하지 않는다."""
+         addr = self.parcel.display() if self.parcel else ''
+@@ -811,6 +943,8 @@
+                 labels[key] = cp
+                 continue
+             prev = labels[key]
++            if self._merge_species_books(prev, cp, addr):
++                continue
+             if signature(prev['rows']) != signature(cp['rows']) or any(
+                     prev.get(k) and cp.get(k) and prev[k] != cp[k] for k in ('areaHa', 'plotM2', 'volume')):
+                 msg = f'소반 {key}의 서로 다른 재적조서가 함께 들어왔습니다. 같은 소반의 원표를 한 건만 선택하세요.'
+@@ -851,12 +985,23 @@
+         for cp in self.comps:
+             crows = []
+             said = set()
++            shown = 0
++            whole = self.options.get('heightStyle', 'display') != 'raw'
+             for r in cp['rows']:
+                 nm, note = yield_rules.canonical(r['speciesRaw'], addr)
+                 if note and note not in said:
+                     said.add(note)
+                     L.note(f'수종 적용: {note} (기초자료 소반 {cp["label"]})', '수종')
+-                crows.append(dict(species=nm or r['speciesRaw'], dbh=r['dbh'], height=r['height'], count=r['count'], unitVol=r['unitVol'], measured=r.get('measured'), src=f'기초자료 {r["src"]}'))
++                height, unit = r['height'], r['unitVol']
++                if (whole and isinstance(height, float) and abs(height - round(height)) > 1e-9 and not r.get('measured')
++                        and not cp.get('volumeByRow') and not cp.get('planMeasured')):
++                    # 재적조서의 수고는 평균값(예: 9.6)이고 인쇄본에는 정수(10)로 보인다. 제출본도 보이는 정수로 적는다.
++                    height, unit = float(math.floor(height + 0.5)), None
++                    r['height'], r['unitVol'] = height, None
++                    shown += 1
++                crows.append(dict(species=nm or r['speciesRaw'], dbh=r['dbh'], height=height, count=r['count'], unitVol=unit, measured=r.get('measured'), src=f'기초자료 {r["src"]}'))
++            if shown:
++                L.note(f'소반 {cp["label"]}: 재적조서의 평균 수고가 소수인 {shown}줄은 인쇄본에 보이는 정수 수고로 적었습니다(제출본 방식, 단재적은 양식의 수간재적표 기준).', '산식')
+             cp['crows'] = crows
+             names = []
+             for r in crows:
+@@ -892,6 +1037,12 @@
+                 L.put('plotAreaM2', cp['plotM2'], '표준지면적(㎡)', src0)
+             if cp.get('areaHa'):
+                 L.put('surveyAreaHa', cp['areaHa'], '전체 면적(ha)', src0)
++            if cp.get('standHa') and cp.get('areaHa') and cp['standHa'] > cp['areaHa'] + 0.005:
++                # 벌채가 소반의 일부: 조사서 일반현황은 소반 전체(면적·총축적), 벌채예정 수량과 수량표는 벌채 면적 기준
++                where = Source(src0.file, f'시트 [{cp.get("surveySheet", "")}] 소반 면적·총축적', sha256=src0.sha256)
++                L.put('standAreaHa', cp['standHa'], '소반 면적(ha)', where, note='일반현황은 소반 전체, 벌채예정 수량은 벌채 면적 기준')
++                if cp.get('stockTotal'):
++                    L.put('standVolume', round(cp['stockTotal'], 2), '소반 전체 재적(㎥)', where)
+             for k, key, lab in [('age', 'ageText', '임령'), ('dbh', 'avgDbh', '평균가슴높이지름(㎝)'), ('height', 'avgHeight', '평균수고(m)')]:
+                 if cp.get(k):
+                     L.put(key, cp[k], lab, Source(src0.file, f'시트 [{cp.get("surveySheet", "")}]', sha256=src0.sha256))
+@@ -1010,12 +1161,26 @@
+         ext = L.get('extPeriod')
+         if not ext:
+             return
+-        before = L.get('permitPeriod') or L.get('extPeriodBefore')
+-        L.put('permitPeriod', ext, '허가기간', L.facts['extPeriod'].sources[0], note=f'기간연기 수리 공문의 변경 기간 (당초 {before or "미확인"})', override=True)
+-        L.note(f'허가기간: 기간연기 수리 공문에 따라 {before or "당초 기간"} → {ext}로 적었습니다.', '확인')
++        before = L.get('extPeriodBefore') or L.get('permitPeriod')
++        rx = r'(20\d\d)[.\-/년]\s*(\d{1,2})[.\-/월]\s*(\d{1,2})'
++        iso = lambda t: ['%s.%02d.%02d' % (y, int(m), int(d)) for y, m, d in re.findall(rx, str(t or ''))]
++        ext_d, before_d = iso(ext), iso(before)
++        period = ext
++        if ext_d and before_d and before_d[0] < ext_d[0] <= ext_d[-1]:
++            # 실제 제출본 방식: 허가기간 = 당초 시작일 ~ 연기된 종료일 (연기 기간만 적지 않는다)
++            period = f'{before_d[0]} ~ {ext_d[-1]}'
++        L.put('permitPeriod', period, '허가기간', L.facts['extPeriod'].sources[0],
++              note=f'당초 시작일 ~ 기간연기 수리 공문의 연기 종료일 (당초 {before or "미확인"}, 연기 {ext})', override=True)
++        L.note(f'허가기간: 기간연기 수리 공문에 따라 {before or "당초 기간"} → {period}로 적었습니다(연기 기간 {ext}).', '확인')
+         no, dt = L.get('extPermitNo'), L.get('extPermitDate')
+         if no:
+             old_no, old_dt = L.get('permitNo'), L.get('permitDate')
++            # 같은 기관의 공문인데 부서명 앞 글자가 판독에서 떨어진 경우(‘녹지과-9417’ ← ‘산림녹지과’): 당초 공문의 부서명을 쓴다
++            od, nd = str(old_no or '').split('-')[0], str(no).split('-')[0]
++            if od and nd and od != nd and od.endswith(nd) and re.fullmatch(r'[가-힣]{2,10}과', od):
++                fixed = od + '-' + str(no).split('-', 1)[1]
++                L.note(f'기간연기 공문 번호의 부서명이 ‘{nd}’로 판독돼 당초 공문의 부서명에 맞춰 ‘{fixed}’로 적었습니다. 원본과 한 번 대조하세요.', '판독')
++                no = fixed
+             L.put('permitNo', no, '벌채 허가(신고)번호', L.facts['extPermitNo'].sources[0],
+                   note='최근 공문(기간연기 수리) 번호' + (f'. 당초 신고수리일 {ymd_dot(old_dt)}' if old_dt else ''), override=True)
+             if 'permitNo' in L.facts:
+@@ -1159,6 +1324,14 @@
+                 site += f' 외 {extra[1]}필지'
+         return site
+ 
++    def site_cell(self):
++        """허가신청서 임산물 소재지 칸의 글. 실제 제출본처럼 시·도 약칭을 앞에 붙인다(전북 임실군 …)."""
++        site = self.L.get('site')
++        if not site or self.options.get('siteStyle', 'province') in ('plain', 'full'):
++            return site
++        full = parcel.full_address(site, getattr(self.parcel, 'province', ''))
++        return parcel.short_province(full)
++
+     def decide(self):
+         L = self.L
+         get = L.get
+@@ -1173,6 +1346,16 @@
+         site = self.site_text()
+         if site:
+             L.put('site', site, '임산물 소재지', Source('이번 첨부 파일', '필지 판정'))
++        if not get('authority') and getattr(self.parcel, 'sigun', ''):
++            # 공문의 발신기관이 판독되지 않아도 관할 자치단체는 임산물 소재지의 시·군이다
++            L.put('authority', self.parcel.sigun, '자치단체/국유림관리소', Source('임산물 소재지', '소재지의 시·군(공문 발신기관 판독 안 됨)'), status='계산')
++        if not get('workType') and len({cp.get('fellKind') for cp in self.comps if cp.get('fellKind')}) == 1:
++            # 야장의 벌채 계획이 ‘주벌·수종갱신’이면 모두베기, ‘간벌’이면 솎아베기(공문·기초자료에 작업종 글자가 없을 때만)
++            kind_ = next(cp['fellKind'] for cp in self.comps if cp.get('fellKind'))
++            guess = {'주벌': '모두베기', '수종갱신': '모두베기', '간벌': '솎아베기'}.get(kind_)
++            if guess:
++                L.put('workType', guess, '작업종', Source('기초자료', f'산림조사야장 벌채 계획 ‘{kind_}’'), status='판단',
++                      note=f'작업종 글자가 원본에서 읽히지 않아 벌채 계획 ‘{kind_}’ 기준으로 적었습니다. 공문과 대조하세요.')
+         # authority / permit
+         if self.linked:
+             for key, fk, lab, tgt, tf in [
+@@ -1307,13 +1490,18 @@
+         if not get('collectAreaM2'):
+             L.missing('collectAreaM2', '수집면적(㎡)', '벌채면적을 원본에서 찾지 못했습니다. 공문·기초자료의 벌채면적을 확인하세요.')
+         end = self._permit_end()
+-        term = self.options.get('collectTerm') or (f"{int(self.options['collectMonths'])}m" if self.options.get('collectMonths') else '60d')
++        term = self.options.get('collectTerm') or (f"{int(self.options['collectMonths'])}m" if self.options.get('collectMonths') else 'recent')
+         matched_contract = get('projectContract') and get('projectContract') == self.lv('permitNo') == get('permitNo')
+         if matched_contract and get('collectPeriod') and not get('extPeriod'):
+             L.note('공사계약번호가 기존 신청서와 일치하여 작성본의 수집기간을 적용했습니다. '
+                    '공사기간과 수집기간은 별도입니다.', '연결')
++        elif term == 'recent' and self._recent_collect_until():
++            pr = self._recent_collect_until()
++            L.put('collectPeriod', f"수집승인일로부터 {ymd_dot(pr['until'])}", '수집기간',
++                  Source(f"최근 제출본 {pr['support']}건의 수집기간", pr.get('file') or ''), status='서식근거',
++                  note=f"최근에 작성한 수집신청 {pr['sample']}건 가운데 {pr['support']}건이 쓴 기준일 (새 제출본이 쌓이면 따라 바뀜, 설정에서 계산식으로 바꿀 수 있음)", override=True)
+         elif end:
+-            until, term_label = add_term(end, term)
++            until, term_label = add_term(end, '60d' if term == 'recent' else term)
+             L.put('collectPeriod', f'수집승인일로부터 {ymd_dot(until)}', '수집기간', L.facts['permitPeriod'].sources[0], status='계산',
+                   note=f'벌채 종료일 {ymd_dot(end)} + {term_label} (설정에서 바꿀 수 있음)', override=True)
+         if not get('collectPeriod'):
+@@ -1324,8 +1512,10 @@
+         receipt = self.options.get('receiptDate') or _dt.date.today().isoformat()
+         self.receipt = receipt
+         rsrc = Source('접수일 입력' if self.options.get('receiptDate') else '접수일(오늘 날짜)', ymd_dot(receipt))
+-        L.put('writtenDate', korean_date(receipt), '신청서 작성일', rsrc, status='확인', note='접수일 기준', override=True)
+-        L.put('surveyDate', korean_date(receipt), '조사서 작성일', rsrc, status='확인', note='접수일 기준', override=True)
++        blank_day = str(self.options.get('writtenDay') or 'blank') != 'full'
++        day_note = '접수일 기준 · 일(日)은 실제 제출본처럼 비움' if blank_day else '접수일 기준'
++        L.put('writtenDate', korean_date(receipt, blank_day), '신청서 작성일', rsrc, status='확인', note=day_note, override=True)
++        L.put('surveyDate', korean_date(receipt, blank_day), '조사서 작성일', rsrc, status='확인', note=day_note, override=True)
+         if not get('author'):
+             ak = self.options.get('author') or AUTHORS['default']
+             au = AUTHORS['authors'].get(ak)
+@@ -1368,6 +1558,17 @@
+         # delegation
+         self.delegator()
+         self._overrides()
++
++    def _recent_collect_until(self):
++        """최근에 작성한 수집신청 작성본들이 쓴 수집기간 기준일(자료 폴더 색인). 접수일보다 앞선 날짜는 쓰지 않는다."""
++        if not hasattr(self, '_recent_until'):
++            try:
++                found = library.recent_collect_until(self.store_root)
++            except Exception:
++                found = None
++            receipt = self.options.get('receiptDate') or _dt.date.today().isoformat()
++            self._recent_until = found if found and found['until'] > receipt else None
++        return self._recent_until
+ 
+     def _permit_end(self):
+         """판독한 날짜가 달력에 없으면 해당 칸만 보류하고 다른 자료는 계속 작성한다."""
+@@ -1599,7 +1800,7 @@
+             put(a, 'J13', ymd_dot(L.get('permitDate')), 'permitDate')
+         put(a, 'D16', L.get('permitPeriod'), 'permitPeriod')
+         put(a, 'D17', spaced(L.get('holder')) if L.get('holder') else None, 'holder')
+-        put(a, 'D18', L.get('site'), 'site')
++        put(a, 'D18', self.site_cell(), 'site')
+         # the form's two closing phrases stay as printed on the official form
+         put(a, 'F35', '허가(변경허가)를 신청합니다.')
+         put(a, 'F36', '변경신고 합니다.')
+@@ -1638,12 +1839,17 @@
+                 else:
+                     put(s, 'U6', selected, 'purpose')
+         if not self.multi:
+-            put(s, 'F12', L.get('jimok'), 'jimok')
+-            put(s, 'H12', L.get('surveyAreaHaGeneral') or L.get('fellingAreaHa'), 'surveyAreaHaGeneral')
++            put(s, 'F12', L.get('jimok') or ('임' if self.parcel and self.parcel.san else None), 'jimok')
++            put(s, 'H12', L.get('standAreaHa') or L.get('surveyAreaHaGeneral') or L.get('fellingAreaHa'), 'surveyAreaHaGeneral')
+             put(s, 'J12', L.get('ageText'), 'ageText')
+             put(s, 'M12', L.get('avgDbh'), 'avgDbh')
+             put(s, 'Q12', L.get('avgHeight'), 'avgHeight')
+-            put(s, 'C17', self._species_short(), 'speciesShort')
++            if a.read('J23')[0]:
++                s.set('C17', None, formula='=허가신청서!J23')          # 실제 제출본처럼 신청서 수종란을 그대로 따른다
++                L.put('speciesShort', a.read('J23')[0], '조사서 벌채 수종', Source('양식 작성 규칙', '미이용예정수량조사서!C17 = 허가신청서!J23'), status='계산')
++                L.target('speciesShort', '미이용예정수량조사서!C17')
++            else:
++                put(s, 'C17', self._species_short(), 'speciesShort')
+             put(s, 'E17', L.get('fellingAreaM2'), 'fellingAreaM2')
+             rem = L.get('fellingSpeciesRows')
+             if rem is not None or L.get('fellingCount'):
+@@ -1668,22 +1874,21 @@
+         if self.multi or self.species_extra:
+             self._write_summary(book)
+         self._summary_selection(book)
+-        if not self.multi and L.get('fellingVolume') is not None:
+-            # 벌채예정 재적은 수리증·기초자료의 원값, 일반현황과 수량표는 표준지 실측 산식이다.
+-            put(s, 'K17', L.get('fellingVolume'), 'fellingVolume')
++        if not self.multi:
++            self._survey_general(s, q)
+ 
+         # delegation
+         put(w, 'J7', spaced(L.get('delegatorName')) if L.get('delegatorName') else None, 'delegatorName')
+         if L.get('delegatorName'):
+             w.set('J10', None, formula='=J7')
+         put(w, 'J16', parcel.full_address(L.get('delegatorAddress')), 'delegatorAddress')
+-        site_address = parcel.full_address(L.get('site'), getattr(self.parcel, 'province', ''))
++        site_address = self.site_cell()
+         if site_address:
+             targets = [(w, 'J31')]
+             if not self.multi:
+                 targets.extend([(s, 'B12'), (q, self._qref(q, 'I65'))])
+             for sheet, cell in targets:
+-                sheet.set(cell, site_address)
++                sheet.set(cell, None, formula='=허가신청서!D18')       # 소재지는 신청서 한 칸만 고치면 모두 따라온다(제출본 방식)
+         same_delegate = (self.linked and companies.find(str(self.lv('delegateCompany') or '')) == [ak]
+                          and companies.find(str(self.lv('applicantName') or '')) == [ak])
+         for key, lab, field, ref in [('delegateCompany', '수임인 업체명', 'delegateCompany', 'J19'), ('delegateRep', '수임인 대표자', 'delegateRep', 'J22'),
+@@ -2081,11 +2286,193 @@
+                 biomass.set_products(q, i, self.species_class.get(sp, species.conifer(sp)))
+         return unknown
+ 
++    # ------------------------------------------------------------ 공식 수량 맞춤
++    @staticmethod
++    def _formula_tail(formula, text='', wrap=None):
++        """수식의 계산식 끝에 text를 붙이고(wrap이 있으면 ROUND(…,wrap)으로 감싼다) 돌려준다.
++
++        양식 수식이 =IF(조건, 계산식, "") 꼴이면 조건과 빈칸 처리는 그대로 두고 계산식만 바꾼다.
++        """
++        f = str(formula or '').lstrip('=').strip()
++        if not f:
++            return None
++
++        def change(expr):
++            expr = expr.strip() + text
++            return f'ROUND({expr},{wrap})' if wrap is not None else expr
++
++        if f.upper().startswith('IF(') and f.endswith(')'):
++            depth, quote, parts, start = 0, False, [], 3
++            for i in range(3, len(f) - 1):
++                ch = f[i]
++                if ch == '"':
++                    quote = not quote
++                elif not quote and ch == '(':
++                    depth += 1
++                elif not quote and ch == ')':
++                    depth -= 1
++                    if depth < 0:
++                        parts = None
++                        break
++                elif not quote and ch == ',' and depth == 0:
++                    parts.append(f[start:i])
++                    start = i + 1
++            if parts is not None and len(parts) == 2 and depth == 0:
++                return f'=IF({parts[0]},{change(parts[1])},{f[start:-1]})'
++        return '=' + change(f)
++
++    @staticmethod
++    def _signed(value, digits):
++        text = f'{value:+.{digits}f}'
++        if '.' in text:
++            text = text.rstrip('0').rstrip('.')
++        return text
++
++    @staticmethod
++    def _source_units_match(rows, area, plot, official):
++        """기초자료에 적힌 단재적만으로 낸 총 재적이 공식 재적과 같은가(공식 수치가 적힌 소수 자리에서 비교).
++
++        예: 단재적 합 × 10000 ÷ 표준지면적 × 면적 = 315.5312, 공식 315.5 → 같음. 353.3994와 353.32 → 다름.
++        """
++        try:
++            if not rows or not area or not plot or not official:
++                return False
++            if any(isinstance(r.get('unitVol'), bool) or not isinstance(r.get('unitVol'), (int, float)) or r['unitVol'] <= 0 for r in rows):
++                return False
++            total = sum(float(r['count']) * float(r['unitVol']) for r in rows) * 10000 / float(plot) * float(area)
++            target = round(float(official), 2)
++            digits = next((d for d in (0, 1) if abs(round(target, d) - target) < 1e-9), 2)
++            return abs(round(total, digits) - target) < 1e-9
++        except (TypeError, ValueError, ZeroDivisionError, KeyError):
++            return False
++
++    def _fit_official(self, book, q, official_vol, official_cnt, label, rate=None):
++        """수량표의 총 재적·전체본수를 공식 벌채 재적·본수에 맞춘다(밍굴의 실제 제출 방식).
++
++        제출본은 ha당 재적·ha당 본수 수식 끝에 보정값을 붙인다
++        (예: =$J$23/($G$28/10000)+8, =ROUND($H$23/$G$28*10000,0)-177, 총 재적 =$G$29*$G$27+0.06).
++        표준지 원산출과 공식 수치, 붙인 보정값은 작성 기록과 검토표에 함께 남긴다. 주·부산물은 표준지 원산식 그대로다.
++        돌려주는 값: dict(volume=bool, count=bool, …)
++        """
++        L = self.L
++        done = dict(volume=False, count=False)
++        if self.options.get('officialFit', 'fit') == 'raw':
++            return done
++        from . import formula as fx
++        ctx = fx.Context(book)
++        g58, g60, g61 = (self._qref(q, x) for x in ('G58', 'G60', 'G61'))
++        k58, k59 = self._qref(q, 'K58'), self._qref(q, 'K59')
++
++        def val(ref):
++            r, c = parse_ref(ref)
++            try:
++                v = ctx.value(q.name, r, c)
++            except Exception:
++                return None
++            return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
++
++        area, raw_vha, raw_nha = val(g58), val(g60), val(g61)
++        if not area or area <= 0:
++            return done
++        if official_vol and raw_vha and raw_vha > 0 and q.read(g60)[1] and q.read(k58)[1]:
++            target = round(float(official_vol), 2)
++            raw_total = raw_vha * area
++            adj, res, digits = 0.0, 0.0, 2
++            # 공식 수치가 소수 첫째 자리까지만 적혀 있고(예: 315.5) 원산출이 그 자리에서 같은 값이면(315.53) 보정하지 않는다(삼가리 산173 제출본 방식)
++            one_place = abs(round(target, 1) - target) < 1e-9 and abs(round(target) - target) > 1e-9
++            within = one_place and abs(round(raw_total, 1) - target) < 1e-9 and abs(raw_total - target) >= 0.004
++            if within:
++                done.update(volume=True, rawVolume=raw_total, officialVolume=target, volumeAdj=0.0, volumeRes=0.0,
++                            volumePct=abs(target - raw_total) / raw_total * 100, withinRounding=True)
++                L.note(f'{label} 총 재적 {raw_total:,.2f}㎥는 공식 벌채 재적 {target:,.1f}㎥와 소수 첫째 자리에서 같은 값이라 보정값을 붙이지 않았습니다 '
++                       '(실제 제출본과 같은 방식).', '산식')
++                self.checks.append((f'{label} 재적 맞춤', f'{target:,.1f}㎥', f'표준지 원산출 {raw_total:,.2f}㎥ · 소수 첫째 자리에서 같음, 보정 없음'))
++            else:
++                if abs(raw_total - target) >= 0.004:
++                    for digits in (2, 3, 4):
++                        adj = round(target / area - raw_vha, digits)
++                        if abs((raw_vha + adj) * area - target) < 0.004:
++                            break
++                    else:
++                        digits = 2
++                        adj = round(target / area - raw_vha, 2)
++                        res = round(target - (raw_vha + adj) * area, 2)
++                if adj:
++                    q.set(g60, None, formula=self._formula_tail(q.read(g60)[1], self._signed(adj, digits)), exact=True)
++                if adj or res:
++                    q.set(k58, None, formula=self._formula_tail(q.read(k58)[1], self._signed(res, 2) if res else '', wrap=2), exact=True)
++                pct = abs(target - raw_total) / raw_total * 100
++                done.update(volume=True, rawVolume=raw_total, officialVolume=target, volumeAdj=adj, volumeRes=res, volumePct=pct)
++                how = (f'ha당 재적 수식 끝에 {self._signed(adj, digits)}' + (f', 총 재적 수식 끝에 {self._signed(res, 2)}' if res else '')) if adj or res else '보정 없이 같음'
++                same_rate = rate and abs(raw_total * rate - target) <= max(0.5, target * 0.002)
++                msg = (f'{label} 총 재적을 공식 벌채 재적 {target:,.2f}㎥에 맞췄습니다. 표준지 원산출 {raw_total:,.2f}㎥'
++                       f'(차이 {target - raw_total:+,.2f}㎥, {pct:.1f}%) · {how}'
++                       + (f' · 원산출 × 벌채율 {rate * 100:g}%와 같은 값' if same_rate else '') + ' (실제 제출본과 같은 방식).')
++                L.note(msg, '산식')
++                self.checks.append((f'{label} 재적 맞춤', f'{target:,.2f}㎥', f'표준지 원산출 {raw_total:,.2f}㎥ · {how}'))
++                self.adjusts.append(dict(item=f'{label} 총재적', raw=raw_total, official=target, cell=f'{q.name}!{k58}', note=how, unit='㎥'))
++                if pct > 20 and not same_rate:
++                    warn = (f'{label}: 표준지 원산출 {raw_total:,.2f}㎥와 공식 벌채 재적 {target:,.2f}㎥가 {pct:.0f}% 다릅니다. '
++                            '표준지면적(표준지 수)과 측정행을 원본과 대조하세요.')
++                    L.note(warn, '확인')
++                    if pct > 50:
++                        self.blocking.append(warn)
++        if official_cnt and raw_nha and raw_nha > 0 and q.read(g61)[1]:
++            target = float(math.floor(float(official_cnt) + 0.5))
++            raw_total = raw_nha * area
++            adj = float(round(target / area - raw_nha))
++            res = round(target - (raw_nha + adj) * area, 2)
++            if adj:
++                q.set(g61, None, formula=self._formula_tail(q.read(g61)[1], self._signed(adj, 0)), exact=True)
++            base = q.read(k59)[1] or f'{g61}*{g58}'
++            q.set(k59, None, formula=self._formula_tail(base, self._signed(res, 2) if res else '', wrap=0), exact=True)
++            pct = abs(target - raw_total) / raw_total * 100
++            done.update(count=True, rawCount=raw_total, officialCount=target, countAdj=adj, countRes=res, countPct=pct)
++            how = (f'ha당 본수 수식 끝에 {self._signed(adj, 0)}' if adj else 'ha당 본수 그대로') + (f', 전체본수 수식 끝에 {self._signed(res, 2)}' if res else '')
++            L.note(f'{label} 전체본수를 공식 벌채 본수 {target:,.0f}본에 맞췄습니다. 표준지 원산출 {raw_total:,.0f}본'
++                   f'(차이 {target - raw_total:+,.0f}본, {pct:.1f}%) · {how}.', '산식')
++            self.checks.append((f'{label} 본수 맞춤', f'{target:,.0f}본', f'표준지 원산출 {raw_total:,.0f}본 · {how}'))
++            self.adjusts.append(dict(item=f'{label} 전체본수', raw=raw_total, official=target, cell=f'{q.name}!{k59}', note=how, unit='본'))
++        self.fits[q.name] = done
++        return done
++
++    def _survey_general(self, s, q):
++        """소반 한 개일 때 조사서 일반현황(본수·재적)과 벌채예정 수량을 수량표와 수식으로 잇는다.
++
++        수량표의 총 재적·전체본수가 공식 벌채 수량에 맞춰졌으면 조사서는 그 칸을 따른다(제출본 방식).
++        벌채가 소반의 일부면 일반현황 재적에는 소반 전체(총축적)를 적고 벌채예정 수량은 수량표를 바로 따른다.
++        """
++        L = self.L
++        fit = self.fits.get(q.name) or {}
++        sr = self._sref(q.name)
++        k58, k59 = self._qref(q, 'K58'), self._qref(q, 'K59')
++        stand_vol = L.get('standVolume') if L.get('standAreaHa') else None
++        if fit.get('volume'):
++            if stand_vol:
++                s.set('V12', stand_vol)
++                L.target('standVolume', '미이용예정수량조사서!V12')
++                s.set('K17', None, formula=f'={sr}{k58}')
++            else:
++                s.set('V12', None, formula=f'={sr}{k58}')
++                s.set('K17', None, formula='=V12')
++            L.target('fellingVolume', '미이용예정수량조사서!K17')
++        elif L.get('fellingVolume') is not None:
++            # 맞춤 수식을 쓰지 않았으면 벌채예정 재적은 수리증·기초자료의 원값을 적는다(일반현황·수량표는 표준지 산식).
++            s.set('K17', L.get('fellingVolume'))
++            L.target('fellingVolume', '미이용예정수량조사서!K17')
++        if fit.get('count'):
++            s.set('T12', None, formula=f'={sr}{k59}')
++            s.set('H17', None, formula=f'={sr}{k59}' if stand_vol else '=T12')
++
+     def _write_quantity(self, book, q, s):
+         L = self.L
+         rows = self.measure
+         full = bool(self.comps and self.comps[0].get('fullCount'))
+-        unknown = self._fill_measure(book, q, rows, prefer_raw=full and self.options.get('unitVolume') != 'template')
++        # 수종별로 나뉜 재적조서 파일을 합친 소반: 기초자료에 적힌 단재적만으로 공식 재적이 그대로 나오면 제출본처럼 그 단재적을 쓴다
++        # (삼가리 산173 제출본. 그대로 나오지 않는 물곡리 산40 제출본은 양식 재적표 수식 + 보정값이다)
++        books = bool(len(self.comps) == 1 and self.comps[0].get('mergedBooks')
++                     and self._source_units_match(rows, L.get('surveyAreaHa'), L.get('plotAreaM2'), L.get('fellingVolume')))
++        unknown = self._fill_measure(book, q, rows, prefer_raw=(full or books) and self.options.get('unitVolume') != 'template')
+         self._flag_unknown('수량표', unknown)
+         if not any(r.get('legacy') for r in rows):
+             L.note('수량표는 양식의 수종별 비중·전환계수·조재율을 적용했습니다. 외부 엑셀 연결은 갱신하지 않았습니다.', '산식')
+@@ -2113,8 +2500,13 @@
+         official = self.L.get('fellingCount')
+         if self.linked and not official and self.lv('totalCountQty'):
+             official = self.use_linked('totalCountQty', 'fellingCount', '벌채 본수', f"수량표!{self._qref(q, 'K59')}") or official
++        fit = {}
++        if rows and area and plot and not unknown and not self.pending_quantity.get(q.name) and not any(r.get('legacy') for r in rows):
++            fit = self._fit_official(book, q, L.get('fellingVolume'), official, '수량표',
++                                     rate=((self.comps[0].get('fell') or {}).get('rate') if self.comps else None))
++        if official and not fit.get('count'):
++            q.set(self._qref(q, 'K59'), official, exact=True)
+         if official:
+-            q.set(self._qref(q, 'K59'), official, exact=True)
+             L.target('fellingCount', f"수량표!{self._qref(q, 'K59')}")
+         self._write_species_names(q)
+         self._write_species_rows(s, self.species_names)
+@@ -2152,12 +2544,13 @@
+         """
+         L = self.L
+         comps = [cp for cp in self.comps if cp.get('sheet')]
+-        site = parcel.full_address(L.get('site'), getattr(self.parcel, 'province', ''))
++        site = self.site_cell()
+         for cp in comps:
+             q = book[cp['sheet']]
+             # 숲가꾸기 설계 원장은 재적표의 단재적과 행별 환산 순서를 함께 보존한다.
+             use_raw = cp.get('volumeByRow') and self.options.get('unitVolume') != 'template'
+-            plan_raw = (cp.get('planMeasured') or cp.get('fullCount')) and self.options.get('unitVolume') != 'template'
++            books = cp.get('mergedBooks') and self._source_units_match(cp['crows'], cp.get('areaHa'), cp.get('plotM2'), cp.get('officialVolume'))
++            plan_raw = (cp.get('planMeasured') or cp.get('fullCount') or books) and self.options.get('unitVolume') != 'template'
+             unknown = self._fill_measure(book, q, cp['crows'], prefer_raw=use_raw or plan_raw)
+             self._flag_unknown(f'소반 {cp["label"]}', unknown)
+             known = cp['crows']
+@@ -2182,8 +2575,18 @@
+             if (self.measure_linked or cp.get('planMeasured')) and cp.get('standVolume') and cp.get('areaHa'):
+                 q.set(self._qref(q, 'K58'), cp['standVolume'], exact=True)
+                 q.set(self._qref(q, 'G60'), None, formula='=' + self._qref(q, 'K58') + '/' + self._qref(q, 'G58'), exact=True)
++            fit = {}
++            if (known and not unknown and not cp.get('thin') and not use_raw and not cp.get('countUnresolved')
++                    and not ((self.measure_linked or cp.get('planMeasured')) and cp.get('standVolume'))
++                    and cp.get('areaHa') and (cp.get('plotM2') or cp.get('fullCount')) and not self.pending_quantity.get(q.name)):
++                # 모두베기 소반: 수량표 총 재적·전체본수를 그 소반의 공식 벌채 수량에 수식으로 맞춘다(제출본 방식)
++                fit = self._fit_official(book, q, cp.get('officialVolume'), cp.get('officialCount'), q.name,
++                                         rate=(cp.get('fell') or {}).get('rate'))
++            cp['fit'] = fit
+             if cp.get('countUnresolved'):
+                 q.set(self._qref(q, 'K59'), None, exact=True)
++            elif fit.get('count'):
++                L.target(f'comp.{cp["label"]}.count', f"{q.name}!{self._qref(q, 'K59')}")
+             elif cp.get('standCountOfficial'):
+                 q.set(self._qref(q, 'K59'), cp['standCountOfficial'], exact=True)       # 전체본수 = 소반 전체 본수
+                 L.target(f'comp.{cp["label"]}.count', f"{q.name}!{self._qref(q, 'K59')}")
+@@ -2220,7 +2623,13 @@
+                 s.set(f'S{r}', None, formula=f'=T{r}/H{r}', exact=True)
+                 s.set(f'T{r}', None, formula=f"={sr}{self._qref(q, 'K59')}", exact=True)
+             s.set(f'U{r}', None, formula=f'=V{r}/H{r}', exact=True)
+-            s.set(f'V{r}', None, formula=f"={sr}{self._qref(q, 'K58')}", exact=True)
++            part = (not cp.get('thin') and (cp.get('fit') or {}).get('volume') and cp.get('stockTotal')
++                    and cp.get('standHa') and cp.get('areaHa') and cp['standHa'] > cp['areaHa'] + 0.005)
++            cp['partFelling'] = bool(part)
++            if part:
++                s.set(f'V{r}', round(cp['stockTotal'], 2), exact=True)      # 벌채가 소반의 일부: 일반현황 재적은 소반 전체(총축적)
++            else:
++                s.set(f'V{r}', None, formula=f"={sr}{self._qref(q, 'K58')}", exact=True)
+             L.target(f'comp.{cp["label"]}', f'미이용예정수량조사서!B{r}:V{r}')
+         # 벌채예정 수량: 소반마다 한 줄
+         f0 = 17 + self.off_g
+@@ -2252,7 +2661,11 @@
+                 s.set(f'H{r}', oc)
+             else:
+                 s.set(f'H{r}', None, formula=f'=T{gr}')
+-            if ov is not None:
++            if cp.get('partFelling'):
++                s.set(f'K{r}', None, formula=f"={self._sref(cp['sheet'])}{self._qref(book[cp['sheet']], 'K58')}")   # 수량표 총 재적(공식 벌채 재적에 맞춤)
++            elif (cp.get('fit') or {}).get('volume'):
++                s.set(f'K{r}', None, formula=f'=V{gr}')                # 일반현황 재적 = 수량표 총 재적 = 공식 벌채 재적
++            elif ov is not None:
+                 s.set(f'K{r}', ov)                                    # 벌채 재적 = 수리(신고) 재적
+             else:
+                 s.set(f'K{r}', None, formula=f'=V{gr}')
+@@ -2556,6 +2969,8 @@
+                 basis = self.L.facts['fellingVolume'].sources[0].label() if official is not None else ''
+             cell = self._qref(q, 'K58')
+             raw = q.read(cell)[0]
++            if (self.fits.get(name) or {}).get('volume'):
++                continue            # 공식 수량에 맞춘 수량표는 _fit_official이 원산출과 함께 이미 기록했다
+             if official is None or not isinstance(raw, (int, float)) or raw <= 0:
+                 continue
+             delta = raw - official
+@@ -2680,7 +3095,7 @@
+                 ck.append((f'소반 {cp["label"]} ({cp.get("workType") or "-"})', f'{sv:,.2f}㎥ · {sc:,.0f}본',
+                            f'전체 면적 {num(val(q, self._qref(q, "G58"))):g}ha · 표준지 {num(val(q, self._qref(q, "G59"))):,.0f}㎡ · 벌채 {fk:,.2f}㎥·{fh:,.0f}본'
+                            + (f' · 잔존 {rv:,.2f}㎥·{rt:,.0f}본' if cp.get('thin') else '')))
+-                if abs(sv - gv) > 0.005 or abs(sc - gc) > 0.5:
++                if (abs(sv - gv) > 0.005 and not cp.get('partFelling')) or abs(sc - gc) > 0.5:
+                     bad.append(f'소반 {cp["label"]}: 수량표({sv:,.2f}㎥·{sc:,.0f}본)와 조사서 일반현황({gv:,.2f}㎥·{gc:,.0f}본)이 다릅니다')
+                 if cp.get('thin') and (abs(fk + rv - sv) > 0.011 or abs(fh + rt - sc) > 0.5):
+                     bad.append(f'소반 {cp["label"]}: 벌채 + 잔존이 소반 전체와 다릅니다')
+--- 3.1/app/mui/collect_extract.py
++++ 3.2/app/mui/collect_extract.py
+@@ -124,6 +124,51 @@
+     return '%04d.%02d.%02d' % (y, mo, d), ln
+ 
+ 
++_DATE_LOOSE = r'(20\d\d)\s*[.,]\s*(\d{1,2})\s*[.,*\'’`]\s*(\d{1,2})'
++
++
++def ext_periods(text):
++    """기간연기 수리 공문·수리증의 ‘최초 사업기간’과 ‘연기 기간’을 줄 단위로 읽는다.
++
++    스캔 판독에서 구분점이 ‘*’로 읽히거나(‘2026. 06* 10.’) 시작일의 연도가 깨진 줄(‘계丕. 07. 03. - 2026.08.31.’)도 읽는다.
++    돌려주는 값: (당초 (시작, 끝) 또는 None, 변경 (시작 또는 None, 끝) 또는 None) — 날짜는 ‘2026.08.31’ 꼴.
++    """
++    def dates(line):
++        out = []
++        for y, m, d in re.findall(_DATE_LOOSE, line):
++            if 1 <= int(m) <= 12 and 1 <= int(d) <= 31:
++                out.append('%s.%02d.%02d' % (y, int(m), int(d)))
++        return out
++
++    first = changed = None
++    lines = text.split('\n')
++    for i, ln in enumerate(lines):
++        c = compact(ln)
++        ds = dates(ln)
++        if not ds:
++            continue
++        if re.search(r'최초(?:사업)?기간|당초(?:사업)?기간', c):
++            if len(ds) >= 2:
++                first = (min(ds[:2]), max(ds[:2]))
++            else:
++                # ‘2026. 07. 02.(최초 사업기간)’처럼 끝나는 날만 있는 줄: 바로 앞 줄들의 날짜가 시작일
++                prev = [d for k in (i - 1, i - 2) if k >= 0 for d in dates(lines[k]) if not re.search(r'기간', compact(lines[k]))]
++                first = (prev[0] if prev and prev[0] <= ds[0] else None, ds[0])
++        elif re.search(r'(?:연기|연장|변경)(?:된)?(?:사업)?기간', c):
++            if len(ds) >= 2:
++                changed = (min(ds[:2]), max(ds[:2]))
++            else:
++                start = None
++                m = re.search(r'(?<!\d)(\d{1,2})\s*[.,]\s*(\d{1,2})\s*[.,]?\s*[~∼～\-—–]\s*' + _DATE_LOOSE, ln)
++                if m and 1 <= int(m.group(1)) <= 12 and 1 <= int(m.group(2)) <= 31:
++                    y = int(m.group(3))
++                    if (int(m.group(1)), int(m.group(2))) > (int(m.group(4)), int(m.group(5))):
++                        y -= 1
++                    start = '%d.%02d.%02d' % (y, int(m.group(1)), int(m.group(2)))
++                changed = (start, ds[-1])
++    return first, changed
++
++
+ def read_permit(doc, ledger, target):
+     """Felling permit/report acceptance letter.
+ 
+@@ -179,7 +224,10 @@
+                 ledger.put('projectContract', match[0], '산림사업 공사계약번호', src('공사계약서 계약번호'))
+             continue
+         # 기간연기(연장)·변경 수리 공문: 번호·일자·기간을 따로 적어 두고, 작성할 때 최근 공문 기준으로 쓴다
+-        is_ext = bool(re.search(r'기간연기|기간연장|기간변경|연기신고|연장신고|변경신고수리', c)) and not re.search(r'신고수리증|허가증', c)
++        # 수리증 서식 쪽(신고인·산림소재지 칸이 있는 쪽)은 기간연기 수리증이라도 수리증으로 읽는다.
++        # 알림 공문은 붙임 목록에 ‘신고수리증(기간연기) 1부’가 적혀 있어도 기간연기 공문으로 본다.
++        form_page = bool(re.search(r'신고수리[증종]|허가증', c) and re.search(r'신고인|산림소재지|허가를받은자|성명', c))
++        is_ext = bool(re.search(r'기간연기|기간연장|기간변경|연기신고|연장신고|변경신고수리', c)) and not form_page
+         k_no, k_date = ('extPermitNo', 'extPermitDate') if is_ext else ('permitNo', 'permitDate')
+         if is_ext:
+             rngs = []
+@@ -189,6 +237,28 @@
+                 b = '%s.%02d.%02d' % (m.group(4), int(m.group(5)), int(m.group(6)))
+                 if a <= b:
+                     rngs.append((b, a))
++            if not rngs and not ext_periods(t)[1]:
++                # 스캔 판독이 흐린 표(‘2026.0421.’ ‘2026.06“30.’ ‘2026+04.21 .~2026.10.31’): 느슨한 날짜로 다시 읽는다
++                loose = r'(20\d\d)\s*[.,+]\s*(\d{1,2})\s*(?:[.,*\'’`“”"+]\s*)?(\d{1,2})'
++                toks = [(m.start(), m.end(), '%s.%02d.%02d' % (m.group(1), int(m.group(2)), int(m.group(3))))
++                        for m in re.finditer(loose, t) if 1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(3)) <= 31]
++                pairs = []
++                for (s1, e1, d1), (s2, _e2, d2) in zip(toks, toks[1:]):
++                    if re.fullmatch(r'[\s.]*[~∼～\-—–][\s.]*', t[e1:s2]) and d1 <= d2:
++                        pairs.append((d2, d1, s1))
++                if pairs:
++                    pairs.sort()
++                    b, a, at = pairs[-1]
++                    rngs.append((b, a))
++                    alone = [d for _s, e_, d in toks if e_ <= at]
++                    if len(alone) >= 2 and alone[-2] <= alone[-1] < b:
++                        rngs.insert(0, (alone[-1], alone[-2]))        # 변경 기간 앞에 따로 적힌 날짜 두 개 = 당초 기간
++                    ledger.note(f'{name} {i + 1}쪽 기간연기 수리내용의 날짜 판독이 흐려 느슨하게 읽었습니다(변경 {a} ~ {b}). 원본과 한 번 대조하세요.', '판독')
++                    pm = re.search(r'\(\s*(20\d\d)\s*[.,]\s*(\d{1,2})\s*[.,*]\s*(\d{1,2})', t)
++                    if pm and 1 <= int(pm.group(2)) <= 12 and 1 <= int(pm.group(3)) <= 31 and not ledger.get('extPermitDate'):
++                        when = '%s.%02d.%02d' % (pm.group(1), int(pm.group(2)), int(pm.group(3)))
++                        if a <= when <= b:
++                            ledger.put('extPermitDate', when.replace('.', '-'), '기간연기 수리 일자', src('시행일(괄호 안 날짜, 흐린 판독)'))
+             if rngs:
+                 rngs.sort()
+                 b, a = rngs[-1]                                   # 끝나는 날이 가장 늦은 기간이 ‘변경’ 기간
+@@ -198,6 +268,16 @@
+             m = re.search(r'연기사유\s*([^\n]{4,60})', t)
+             if m:
+                 ledger.put('extReason', m.group(1).strip(), '기간연기 사유', src('연기사유'))
++        # ‘최초 사업기간 / 연기 기간’을 줄로 적은 공문·수리증(판독이 흐린 날짜 포함)
++        first_, changed_ = ext_periods(t)
++        if changed_ and not ledger.get('extPeriod'):
++            start_ = changed_[0] or (first_[0] if first_ and first_[0] else None)
++            if start_ and start_ <= changed_[1]:
++                ledger.put('extPeriod', f'{start_} ~ {changed_[1]}', '변경된 허가기간', src('연기 기간'))
++                if not changed_[0]:
++                    ledger.note(f'{name} {i + 1}쪽 연기 기간의 시작일 판독이 흐려 끝나는 날({changed_[1]})만 확정했습니다. 원본과 한 번 대조하세요.', '판독')
++        if first_ and first_[0] and not ledger.get('extPeriodBefore') and (changed_ or is_ext):
++            ledger.put('extPeriodBefore', f'{first_[0]} ~ {first_[1]}', '당초 허가기간', src('최초 사업기간'))
+         # authority (자치단체/국유림관리소)
+         hit_auth = None
+         for m in re.finditer(r'([가-힣]{2,4}(?:군|시))(?:청|수귀하|장귀하|수$)', c):
+@@ -243,6 +323,13 @@
+                 f.need = f'{name} {i + 1}쪽 시행번호가 ‘{dept}-{no}’로 판독돼 숫자를 확정하지 못했습니다. 원본 공문의 시행번호를 확인하세요.'
+                 ledger.note(f'공문 시행번호 판독 불확실: {name} {i + 1}쪽 ‘{dept}-{no}’', '판독')
+         if not got and not ledger.get(k_no):
++            # ‘시행 산림과73 (2026. 7. 3.)’처럼 줄표가 판독되지 않은 시행번호
++            m = re.search(r'시행(산림[가-힣]{0,4}과|[가-힣]{2,4}녹지과)(\d{2,6})(?=\(?20\d\d|[^\d]|$)', c)
++            if m and (m.group(1) in pool or m.group(1).startswith('산림')):
++                ledger.put(k_no, f'{m.group(1)}-{m.group(2)}', '벌채 허가(신고)번호' if not is_ext else '기간연기 수리 공문 번호', src('시행번호(줄표 없이 판독)'))
++                ledger.note(f'{name} {i + 1}쪽 시행번호가 줄표 없이 ‘{m.group(1)}{m.group(2)}’로 판독돼 ‘{m.group(1)}-{m.group(2)}’로 적었습니다. 원본과 한 번 대조하세요.', '판독')
++                got = True
++        if not got and not ledger.get(k_no):
+             fz = fuzzy_permit_no(t, texts)
+             if fz:
+                 ledger.put(k_no, fz[0], '벌채 허가(신고)번호' if not is_ext else '기간연기 수리 공문 번호', src(f'시행번호(흐린 판독 ‘{fz[1]}’ 보정)'))
+@@ -264,7 +351,7 @@
+                 r'([\d,]+?)(20\d\d\.\d{1,2}\.\d{1,2})\.?[~∼～](20\d\d\.\d{1,2}\.\d{1,2})\.?'
+                 r'[가-힣]*(\d+\.\d+)', table)
+             if len(rows) == 1 and len(re.findall('모두베기|솎아베기|골라베기', table)) == 1:
+-                work, ha, species, count, start, end, volume = rows[0]
++                work, ha, species_name, count, start, end, volume = rows[0]      # 모듈 species와 이름이 겹치지 않게 한다
+                 count = count.replace(',', '')
+                 start, end = (date_iso(*d.split('.')).replace('-', '.') for d in (start, end))
+                 if count.isdigit() and int(count) > 0 and start <= end:
+@@ -274,11 +361,14 @@
+                     ledger.put('acceptCount', int(count), '수리 본수', source)
+                     ledger.put('acceptAreaHa', float(ha), '수리 면적(ha)', source)
+                     ledger.put('acceptVolume', float(volume), '수리 재적(㎥)', source)
+-                    ledger.put('acceptSpeciesNames', [species], '수리 수종명', source)
++                    ledger.put('acceptSpeciesNames', [species_name], '수리 수종명', source)
+         # 신고수리증 body
+-        if re.search(r'신고수리증|허가증', c) and re.search(r'신고인|산림소재지|허가를받은자|성명', c):
++        if form_page:
+             pages_for_parcel.append(i)
+-            dates = re.findall(r'(20\d\d)\.\s*(\d{1,2})\.\s*(\d{1,2})\.?', t)
++            # 서식 머리의 ‘<개정 2018. 12. 27.>’은 사업기간이 아니다. 그 줄은 빼고, ‘시작 ~ 끝’으로 이어진 날짜를 먼저 찾는다.
++            body = '\n'.join(ln for ln in t.split('\n') if not re.search(r'개\s*정|별\s*지|서\s*식', ln))
++            span = re.search(r'(20\d\d)\.\s*(\d{1,2})\.\s*(\d{1,2})\.?\s*[~∼～]\s*(20\d\d)\.\s*(\d{1,2})\.\s*(\d{1,2})', body)
++            dates = [span.groups()[:3], span.groups()[3:]] if span else re.findall(r'(20\d\d)\.\s*(\d{1,2})\.\s*(\d{1,2})\.?', body)
+             if len(dates) >= 2:
+                 a, b = sorted(dates[:2], key=lambda d: (int(d[0]), int(d[1]), int(d[2])))
+                 ledger.put('permitPeriod', '%s.%02d.%02d~%s.%02d.%02d' % (a[0], int(a[1]), int(a[2]), b[0], int(b[1]), int(b[2])),
+@@ -294,6 +384,18 @@
+                 person = forest_tables.holder_text(t)
+                 if person:
+                     ledger.put('holder', person, '수허가자 또는 매수자', src('신고인 성명'))
++                else:
++                    # ‘성명’이 ‘성업’처럼 흐리게 판독된 줄: ‘신고인’ 바로 아래 줄일 때만 이름으로 읽고 대조 표시를 남긴다
++                    ls_ = [x.strip() for x in t.split('\n')]
++                    for k_, ln in enumerate(ls_[:-1]):
++                        if compact(ln) != '신고인':
++                            continue
++                        mm = re.fullmatch(r'성\s*[명업영멍]\s*[:：|ㅣ]?\s*([가-힣](?:\s?[가-힣]){1,3})', ls_[k_ + 1])
++                        if mm:
++                            fh = ledger.put('holder', compact(mm.group(1)), '수허가자 또는 매수자', src('신고인 성명(글자가 흐리게 판독된 줄)'))
++                            if fh.value == compact(mm.group(1)):
++                                fh.need = SCAN_NEED
++                        break
+             # 신고인(=수허가자)의 생년월일·주소: 위임장의 위임인 칸에 그대로 쓴다
+             m = re.search(r'생\s*년\s*월\s*일\s*[:：|ㅣ]?\s*((?:19|20)\d\d)\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})', t)
+             if m and 1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(3)) <= 31:
+@@ -712,34 +814,77 @@
+ 
+ 
+ def _avg_range(g, r, c):
+-    """‘임령 38 / 10 ~ 45’처럼 평균이 오른쪽, 범위가 그 아래 줄에 있는 칸 → ‘38/10~45’."""
+-    avg = _n(g.get((r, c + 1)))
+-    lo, hi = _n(g.get((r + 1, c + 1))), _n(g.get((r + 1, c + 2)))
+-    if avg is None:
++    """‘임령 38 / 10 ~ 45’처럼 평균이 오른쪽, 범위가 그 아래 줄에 있는 칸 → ‘38/10~45’.
++
++    평균이 이름 바로 옆 칸이 아니라 한 칸 띄어 적힌 야장(이름 I열·값 K열)과,
++    범위가 아래 칸에 ‘6-56’ 한 글자로 적힌 야장도 읽는다.
++    """
++    for k in (c + 1, c + 2, c + 3):
++        cell = g.get((r, k))
++        if cell is None:
++            continue
++        if isinstance(cell, str):
++            m = re.fullmatch(r'(\d+(?:\.\d+)?)/(\d+(?:\.\d+)?)[-~∼～](\d+(?:\.\d+)?)', compact(cell))
++            if m:                                          # ‘41/6~56’을 한 칸에 적은 야장
++                return f'{float(m.group(1)):g}/{float(m.group(2)):g}~{float(m.group(3)):g}'
++            if _n(cell) is None:
++                return None                                # 다음 항목 이름이 먼저 나왔다
++        avg = _n(cell)
++        if avg is None:
++            continue
++        below = g.get((r + 1, k))
++        if isinstance(below, str):
++            m = re.fullmatch(r'(\d+(?:\.\d+)?)[-~∼～](\d+(?:\.\d+)?)', compact(below))
++            if m:
++                return f'{avg:g}/{float(m.group(1)):g}~{float(m.group(2)):g}'
++        lo, hi = _n(below), _n(g.get((r + 1, k + 1)))
++        if lo is not None and hi is not None:
++            return f'{avg:g}/{lo:g}~{hi:g}'
++        return f'{avg:g}'
++    return None
++
++
++def _fell_block(g, r, c):
++    """야장의 벌채 계획 칸(주벌·간벌 …): 년도·벌채종(벌채율)·면적·재적.
++
++    항목 이름에 단위가 붙은 야장(‘면적(ha)’, ‘벌채종(벌채율)’)과 값이 한 칸 띄어 적힌 야장,
++    재적 칸에 본수를 함께 적은 야장(‘1348.93㎥/(9,776본)’)도 읽는다.
++    """
++    out = {}
++
++    def value(rr, k):
++        for j in (k + 1, k + 2):
++            x = g.get((rr, j))
++            if x is None or (isinstance(x, str) and not x.strip()):
++                continue
++            return x
+         return None
+-    if lo is not None and hi is not None:
+-        return f'{avg:g}/{lo:g}~{hi:g}'
+-    return f'{avg:g}'
+-
+-
+-def _fell_block(g, r, c):
+-    out = {}
++
+     for rr in (r, r + 1):
+         for k in range(c + 1, c + 7):
+             v = g.get((rr, k))
+             if not isinstance(v, str):
+                 continue
+             t = compact(v)
+-            nxt = g.get((rr, k + 1))
+-            if t == '년도' and _n(nxt):
++            nxt = value(rr, k)
++            if isinstance(nxt, str) and re.fullmatch(r'(년도|벌채종.*|벌채율|면적.*|재적.*)', compact(nxt)):
++                nxt = None                                 # 값이 비어 다음 항목 이름이 잡혔다
++            if t == '년도' and _n(nxt) and 'year' not in out:
+                 out['year'] = int(_n(nxt))
+-            elif t == '벌채종' and isinstance(nxt, str) and nxt.strip():
+-                out['workType'] = compact(nxt)
+-            elif t == '면적' and _n(nxt):
++            elif t.startswith('벌채종'):
++                if isinstance(nxt, str) and nxt.strip() and _n(nxt) is None:
++                    out.setdefault('workType', compact(nxt))
++                elif _n(nxt) and 0 < _n(nxt) <= 1 and '벌채율' in t:
++                    out.setdefault('rate', _n(nxt))
++            elif t.startswith('면적') and _n(nxt) and 'areaHa' not in out:
+                 out['areaHa'] = _n(nxt)
+-            elif t == '재적' and _n(nxt):
++            elif t.startswith('재적') and _n(nxt) and 'volume' not in out:
+                 out['volume'] = _n(nxt)
+-            elif t == '벌채율' and _n(nxt):
++                if isinstance(nxt, str):
++                    m = re.search(r'([\d,]+)\s*본', nxt)
++                    if m and num(m.group(1)):
++                        out['count'] = float(num(m.group(1)))
++            elif t == '벌채율' and _n(nxt) and 'rate' not in out:
+                 out['rate'] = _n(nxt)
+     return out if (out.get('areaHa') or out.get('volume')) else None
+ 
+@@ -771,6 +916,10 @@
+             x = _right(g, r, c, 2)
+             if isinstance(x, str) and len(compact(x)) <= 6:
+                 out['forestType'] = compact(x)
++        elif t == '총축적' and 'stockTotal' not in out:
++            x = _right(g, r, c, 3, want='num')
++            if x and x > 0:
++                out['stockTotal'] = float(x)               # 소반 전체(벌채 전) 재적
+         else:
+             for label, purpose in FELL_KINDS:
+                 if t == label and 'fell' not in out:
+@@ -851,6 +1000,33 @@
+                     continue
+                 zone.append(compact(v))
+                 t = compact(v).rstrip(':：')
++                inline = re.match(r'([^:：]{2,12})[:：](.+)$', compact(v))
++                if inline:
++                    # ‘수 종 : 리기다’, ‘면 적 : 2.70’, ‘표준지 면적 : 0.15 ha’처럼 이름과 값을 한 칸에 적는 양식
++                    name, value = inline.group(1), inline.group(2)
++                    number = re.match(r'(\d+(?:\.\d+)?)', value)
++                    if name == '수종' and 'species' not in meta and not number:
++                        # 같은 칸 뒤쪽의 ‘조사자 직·성명 : …’ 같은 다른 항목은 떼고, 수종 글자만 남긴다(기〮활 → 기활)
++                        first = re.split(r'\n|\s{3,}|조사자|작성자|조사일', str(v).split(':', 1)[-1].split('：', 1)[-1].strip())[0]
++                        first = re.sub(r'[^가-힣]', '', first)
++                        if first:
++                            meta['species'] = first
++                    elif name.startswith('표준지면적') and 'plotHa' not in meta and 'plotM2' not in meta and number:
++                        if '㎡' in value or 'm2' in value.lower() or float(number.group(1)) >= 50:
++                            meta['plotM2'] = float(number.group(1))
++                        else:
++                            meta['plotHa'] = float(number.group(1))
++                    elif name == '면적' and 'areaHa' not in meta and number:
++                        meta['areaHa'] = float(number.group(1))
++                    elif name == '임소반' and 'label' not in meta:
++                        lab = comp_label(value)
++                        if lab:
++                            meta['label'] = lab
++                            a_, _b, c_ = (lab.split('-') + ['', ''])[:3]
++                            meta['imban'], meta['soban'] = int(a_), int(c_) if c_ else None
++                    elif name in ('소재지', '산림소재지') and 'site' not in meta:
++                        meta['site'] = inline.group(2)
++                    continue
+                 if t == '수종' and 'species' not in meta:
+                     x = _right(g, rr, c, 4)
+                     if isinstance(x, str) and x.strip():
+@@ -859,6 +1035,15 @@
+                     meta['plotHa'] = _right(g, rr, c, 4, want='num')
+                 elif (t.startswith('표준지개수') or t.startswith('표준지개소')) and 'plots' not in meta:
+                     meta['plots'] = _right(g, rr, c, 4, want='num')
++                elif t.startswith('표준지번호') and 'plotNo' not in meta:
++                    x = _right(g, rr, c, 3)
++                    m = re.search(r'\d+', str(x)) if x is not None else None
++                    if m:
++                        meta['plotNo'] = int(m.group(0))   # ‘: NO.3’ → 3
++                elif t == '조사면적' and 'surveyedHa' not in meta:
++                    x = _right(g, rr, c, 4, want='num')
++                    if x and 0 < x < 5:
++                        meta['surveyedHa'] = float(x)      # 표준지 한 곳의 조사 면적(ha)
+                 elif t in ('표준지(', '표준지') and 'plotM2' not in meta:
+                     x = _right(g, rr, c, 6, want='num')
+                     unit = ''.join(compact(u) for u in by_row[rr].values() if isinstance(u, str))
+@@ -882,6 +1067,10 @@
+             compact(v) for v in by_row[r].values() if isinstance(v, str))) else 'stand'
+         if meta.get('plotHa') and not meta.get('plotM2'):
+             meta['plotM2'] = round(float(meta['plotHa']) * 10000, 6)
++        if meta.get('surveyedHa') and not meta.get('plotM2'):
++            # ‘표준지면적’ 칸 없이 표준지마다 ‘조사면적 0.04’만 적는 양식: 한 곳 면적이므로 표준지 수만큼 더한다
++            meta['plotM2'] = round(float(meta['surveyedHa']) * 10000, 6)
++            meta['perPlot'] = True
+         rows, total, blanks, end = [], None, 0, r
+         for rr in range(r + 1, r + 80):
+             row = by_row.get(rr, {})
+@@ -1084,13 +1273,14 @@
+     return out
+ 
+ 
+-def read_design_workbook(doc, ledger, target=None):
++def read_design_workbook(doc, ledger, target=None, plot_use='one'):
+     """엑셀 기초자료(산림경영계획서)에서 소반별 측정행과 일반현황을 읽는다.
+ 
+     두 가지 양식을 읽는다.
+     ① 소반마다 시트가 따로 있는 양식(시트 이름에 1-0-2 같은 소반 표시): 산림조사야장 + 재적조서
+     ② 재적조서 한 장에 소반 표가 위아래로 이어지고 ‘신고조서’·‘벌채예정수량조사서’가 함께 있는 양식
+     target: 이번 필지(Parcel). 다른 필지 소재지가 적힌 표(앞선 현장에서 남은 표)는 쓰지 않는다.
++    plot_use: 표준지를 여러 곳 조사한 자료에서 수량표에 쓸 표준지. one(제출본 방식, 한 곳만) / all(모두 합침).
+ 
+     돌려주는 값: [dict(label, areaHa, plotM2, rows[...], age, dbh, height, volume, workType, purpose, ...)]
+     """
+@@ -1134,6 +1324,10 @@
+             survey = _fell_survey_sheet(g)
+             survey['sheet'] = sname
+             continue
++        if '경영계획및실행실적' in texts[:400] or '경영계획및실행실적' in compact(sname):
++            plan = _production_plan(g)
++            if plan:
++                doc.production_plan = plan          # 임목생산 계획(소반·면적·재적): 여러 파일에 걸친 소반 범위를 정할 때 쓴다
+         is_survey = '산림조사야장' in texts or '산림조사야장' in compact(sname)
+         is_volume = ('표준지재적조사' in texts or '재적조서' in compact(sname) or '재적조서' in texts
+                      or ('경급' in texts and '단재적' in texts and '수고' in texts and '본수' in texts))
+@@ -1153,8 +1347,20 @@
+         key = comp_label(sname)
+         if is_survey:
+             info = _survey_sheet(g)
+-            if not key and info.get('imban') is not None and info.get('soban') is not None:
++            if not key and isinstance(info.get('soban'), str):
++                key = comp_label(info['soban'])            # 시트 이름이 ‘(1-04)’처럼 어긋나도 야장의 소반 칸 ‘1-0-4’를 쓴다
++            if not key and info.get('imban') is not None and info.get('soban') is not None \
++                    and _n(info['imban']) is not None and _n(info['soban']) is not None:
+                 key = comp_label(f"{_n(info['imban']):g}-0-{_n(info['soban']):g}")
++            if not key:
++                # ‘임 상 : 활  소 반 : 2-0  조사자 …’처럼 머리 한 칸에 소반이 적힌 야장: 임반이 없으면 1임반으로 본다(재적조서 머리와 같은 표시)
++                for (r_, _c), v_ in sorted(g.items()):
++                    if r_ > 12:
++                        break
++                    m_ = re.search(r'소\s*반\s*[:：]\s*(\d+)\s*-\s*(\d+)', v_) if isinstance(v_, str) else None
++                    if m_:
++                        key = f'1-0-{int(m_.group(1))}' + (f'-{int(m_.group(2))}' if int(m_.group(2)) else '')
++                        break
+             if not key:
+                 key = '1-0-1'
+             cp = comp(key)
+@@ -1167,6 +1373,8 @@
+                 cp['standHa'] = info['standHa']
+             if info.get('fell'):
+                 cp['fell'] = info['fell']
++            if info.get('stockTotal'):
++                cp['stockTotal'] = info['stockTotal']
+         if is_volume:
+             blocks = _volume_blocks(g)
+             if not blocks:
+@@ -1203,6 +1411,11 @@
+                         cp['blockAreaHa'] = b['areaHa']
+                     continue
+                 cp['volumeSheet'] = sname
++                plot_no = None
++                if b.get('perPlot') and b.get('plotM2'):
++                    # 표준지마다 조사면적을 따로 적은 양식: 번호가 다른 표준지의 면적을 더한다(같은 번호는 수종만 다른 표)
++                    plot_no = b.get('plotNo') or 1
++                    cp.setdefault('plotAreas', {}).setdefault(plot_no, b['plotM2'])
+                 if b.get('plotM2') and not cp.get('plotM2raw'):
+                     cp['plotM2raw'] = b['plotM2']
+                 if b.get('plotHa') and not cp.get('plotHa'):
+@@ -1210,12 +1423,45 @@
+                 if b.get('areaHa') and not cp.get('blockAreaHa'):
+                     cp['blockAreaHa'] = b['areaHa']
+                 cp['species'].append(dict(species=b['species'], count=cnt, vol=(b['total'] or {}).get('vol'), volPerHa=b.get('volPerHa'),
+-                                          totalVol=b.get('totalVol'), totalCount=b.get('totalCount'), countPerHa=b.get('countPerHa')))
++                                          totalVol=b.get('totalVol'), totalCount=b.get('totalCount'), countPerHa=b.get('countPerHa'), plot=plot_no))
+                 for r in b['rows']:
+                     cp['rows'].append(dict(speciesRaw=b['species'], dbh=r['dbh'], height=r['height'], count=r['count'], unitVol=r['unitVol'],
+-                                           vol=r['vol'], src=f'{sname} {r["row"]}행'))
++                                           vol=r['vol'], src=f'{sname} {r["row"]}행', plot=plot_no))
+     if raw_plots and not any(cp['rows'] or cp['standRows'] for cp in comps.values()):
+         return raw_plots
++    for cp in comps.values():
++        if cp.get('plotAreas'):
++            cp['plotCount'] = len(cp['plotAreas'])
++            cp['plotM2raw'] = round(sum(cp['plotAreas'].values()), 6)
++    # 표준지 표가 여러 소반의 공통 표본으로 한 소반 이름 아래에만 적힌 자료:
++    # 야장에 벌채 계획이 있는데 그 소반 이름의 표가 없으면, 면적 합이 맞는 공통 표본을 그 소반의 표본으로 쓴다.
++    lone = [k for k in order if comps[k].get('fell') and not comps[k]['rows'] and not comps[k]['standRows']]
++    holders = [k for k in order if comps[k]['rows']]
++    if lone and len(holders) == 1:
++        src_cp = comps[holders[0]]
++        stands = [comps[k].get('standHa') for k in [holders[0]] + lone]
++        block = src_cp.get('blockAreaHa')
++        pooled = bool(block) and all(stands) and abs(sum(stands) - block) <= max(0.011, block * 0.005)
++        if pooled or not src_cp.get('surveySheet'):
++            for k in lone:
++                cp = comps[k]
++                cp['rows'] = [dict(r) for r in src_cp['rows']]
++                cp['species'] = [dict(x, totalVol=None, totalCount=None) for x in src_cp['species']]
++                for f in ('volumeSheet', 'plotM2raw', 'plotHa', 'plotAreas', 'plotCount'):
++                    if src_cp.get(f) is not None:
++                        cp[f] = src_cp[f]
++                cp['sheets'] += [x for x in src_cp['sheets'] if x not in cp['sheets'] and x != src_cp.get('surveySheet')]
++                cp['pooledFrom'] = holders[0]
++            ledger.note(f"{name}: 표준지 재적조서(임소반 {holders[0]}, 면적 {block or 0:g}ha)는 소반 {'·'.join([holders[0]] + lone)}의 공통 표본입니다. "
++                        f"벌채 계획이 있는 소반 {'·'.join(lone)}의 수량표에 이 표본을 썼습니다.", '범위')
++    # 야장에 벌채 계획(주벌·간벌 등)이 적힌 소반이 있으면, 벌채 계획이 없는 소반은 이번 벌채 대상이 아니다
++    planned = [k for k in order if comps[k].get('fell') and comps[k]['rows']]
++    if planned:
++        for k in list(order):
++            cp = comps[k]
++            if k not in planned and cp.get('surveySheet') and not cp.get('fell') and (cp['rows'] or cp['standRows']):
++                ledger.note(f"{name}: 소반 {k}({cp.get('standHa') or 0:g}ha)는 산림조사야장 [{cp['surveySheet']}]에 벌채 계획(주벌·간벌)이 없어 수량에 넣지 않았습니다.", '범위')
++                order.remove(k)
+     by_why = {}
+     for sname, bkey, sp, why in skipped:
+         by_why.setdefault(why, []).append(f'{bkey}({sp or "수종 없음"})')
+@@ -1258,6 +1504,16 @@
+             continue
+         fell = cp.get('fell') or {}
+         cp['areaHa'] = rep.get('fellAreaHa') or fell.get('areaHa') or cp.get('standHa') or cp.get('blockAreaHa')
++        if plot_use != 'all' and len(cp.get('plotAreas') or {}) > 1:
++            # 공식 ha당 재적: 소반 전체 재적 ÷ 소반 면적, 없으면 벌채 재적 ÷ 벌채 면적(벌채율이 있으면 되돌린다)
++            stock, stand_ha = sv.get('standVolume') or cp.get('stockTotal'), cp.get('standHa') or rep.get('landHa')
++            fell_vol = rep.get('fellVolume') or fell.get('volume')
++            per_ha = None
++            if stock and stand_ha:
++                per_ha = stock / stand_ha
++            elif fell_vol and cp.get('areaHa'):
++                per_ha = fell_vol / cp['areaHa'] / (fell.get('rate') or 1)
++            _pick_plot(cp, key, name, ledger, per_ha)
+         if rep.get('landHa') and not cp.get('standHa'):
+             cp['standHa'] = rep['landHa']
+         cp['plotM2'] = cp.get('plotM2raw') or (round(cp['plotHa'] * 10000, 6) if cp.get('plotHa') else None)
+@@ -1280,7 +1536,7 @@
+             cp['jimok'] = sv['jimok']
+         # 소반 전체(벌채 전 임분) 재적·본수
+         tv = [x['totalVol'] for x in cp['species'] if x.get('totalVol')]
+-        cp['standVolume'] = sv.get('standVolume') or (round(sum(tv), 4) if tv and len(tv) == len(cp['species']) else None)
++        cp['standVolume'] = sv.get('standVolume') or cp.get('stockTotal') or (round(sum(tv), 4) if tv and len(tv) == len(cp['species']) else None)
+         cp['countEstimate'] = round(cnt * cp['areaHa'] * 10000 / cp['plotM2'], 2) if cp.get('areaHa') and cp.get('plotM2') else None
+         cp['standCount'] = sv.get('standCount') or cp['countEstimate']
+         # 벌채(신고) 수량
+@@ -1291,7 +1547,7 @@
+         cp['volume'] = rep.get('fellVolume') or fell.get('volume') or cp['standVolume'] or (round(sum(x['totalVol'] for x in cp['species'] if x.get('totalVol')), 2) or None)
+         if not cp.get('standVolume'):
+             cp['standVolume'] = cp['volume'] if not rep.get('remainVolPerHa') else None
+-        cp['fellCount'] = rep.get('fellCount')
++        cp['fellCount'] = rep.get('fellCount') or fell.get('count')
+         if rep.get('remainCountPerHa') or rep.get('remainVolPerHa'):
+             cp['thin'] = True
+             a = cp.get('areaHa') or 0
+@@ -1314,6 +1570,94 @@
+         ledger.put('siteParcelDesign', p.display(), '산림소재지(기초자료)', Source(name, '본문', sha256=doc.sha256))
+         break
+     return out
++
++
++def _production_plan(g):
++    """‘경영계획 및 실행실적’ 시트의 임목생산 계획 줄을 읽는다.
++
++    (지번·임반·소반 | 연도별·사업종별·작업종별·수종·면적(ha)·재적(㎥)) → [dict(label, areaHa, volume, year, kind, work)]
++    label은 야장과 같은 ‘임반-0-소반’ 모양(임반 1-0, 소반 2-0 → 1-0-2). 계획 쪽(왼쪽) 칸만 읽고 실행 쪽은 읽지 않는다.
++    """
++    start = None
++    for (r, c), v in sorted(g.items()):
++        if isinstance(v, str) and compact(v) == '임목생산':
++            start = (r, c)
++            break
++    if not start:
++        return []
++    r0, c0 = start
++    cols = {}
++    for (r, c), v in sorted(g.items(), key=lambda kv: (kv[0][1], kv[0][0])):
++        if not (r0 <= r <= r0 + 2 and c > c0 and isinstance(v, str)):
++            continue
++        t = compact(v)
++        for key, head in (('imban', '임반'), ('soban', '소반'), ('year', '연도별'), ('kind', '사업종별'), ('work', '작업종별'),
++                          ('area', '면적'), ('volume', '재적')):
++            if t.startswith(head) and key not in cols:
++                cols[key] = c
++    if 'area' not in cols or 'soban' not in cols:
++        return []
++    out, imban, soban = [], None, None
++    for r in range(r0 + 1, r0 + 16):
++        if r > r0 and isinstance(g.get((r, c0)), str):
++            break                                  # 다음 사업 구분(시설·소득사업 …)이 시작됨
++        imban = g.get((r, cols['imban'])) if cols.get('imban') and g.get((r, cols['imban'])) is not None else imban
++        soban = g.get((r, cols['soban'])) if g.get((r, cols['soban'])) is not None else soban
++        area = g.get((r, cols['area']))
++        if isinstance(area, bool) or not isinstance(area, (int, float)) or area <= 0:
++            continue
++        a, b = re.match(r'\s*(\d+)', str(imban if imban is not None else '')), re.match(r'\s*(\d+)', str(soban if soban is not None else ''))
++        vol = g.get((r, cols['volume'])) if cols.get('volume') else None
++        year = _n(g.get((r, cols['year']))) if cols.get('year') else None
++        out.append(dict(label=f'{int(a.group(1))}-0-{int(b.group(1))}' if a and b else None, areaHa=float(area),
++                        volume=float(vol) if isinstance(vol, (int, float)) and not isinstance(vol, bool) and vol > 0 else None,
++                        year=int(year) if year else None,
++                        kind=compact(str(g.get((r, cols['kind'])) or '')) if cols.get('kind') else '',
++                        work=compact(str(g.get((r, cols['work'])) or '')) if cols.get('work') else ''))
++    return out
++
++
++def _pick_plot(cp, key, name, ledger, target):
++    """표준지를 여러 곳 조사한 소반에서 수량표에 쓸 표준지 한 곳을 고른다(제출본 방식).
++
++    제출본의 수량표는 표준지면적 칸이 하나이고 표준지 한 곳의 측정행만 적는다. 총 재적·본수는 뒤에서 공식 값에
++    맞추므로, ha당 재적이 공식 값(target, 보통 표준지 평균)에 가장 가까운 표준지를 쓴다(보정이 가장 작다).
++    차이가 비슷하면(공식 ha당 재적의 1% 안쪽) 측정 본수가 많은 표준지, 그래도 같으면 번호가 뒤인 표준지를 쓴다.
++    공식 재적을 모르면 본수가 많은 곳.
++    """
++    areas = cp['plotAreas']
++    stat = {}
++    for n, m2 in areas.items():
++        rows = [r for r in cp['rows'] if r.get('plot') == n]
++        if not rows or not m2:
++            continue
++        vol = sum((r['vol'] if r.get('vol') is not None else (r.get('unitVol') or 0) * r['count']) for r in rows)
++        stat[n] = dict(count=sum(r['count'] for r in rows), perHa=vol / m2 * 10000, m2=m2)
++    if len(stat) < 2:
++        return
++    def order_key(n):
++        try:
++            return float(n)
++        except (TypeError, ValueError):
++            return 0.0
++
++    if target:
++        best = min(abs(v['perHa'] - target) for v in stat.values())
++        near = [n for n, v in stat.items() if abs(v['perHa'] - target) - best <= target * 0.01]
++        why = f'ha당 재적이 공식 값({target:,.2f}㎥)에 가장 가까운 표준지'
++    else:
++        near = list(stat)
++        why = '측정 본수가 가장 많은 표준지(공식 재적을 읽지 못함)'
++    pick = max(near, key=lambda n: (stat[n]['count'], order_key(n)))
++    cp['plotPool'] = dict(count=len(stat), rows=len(cp['rows']), sample=sum(r['count'] for r in cp['rows']), areaM2=round(sum(areas.values()), 6))
++    cp['rows'] = [r for r in cp['rows'] if r.get('plot') == pick]
++    cp['species'] = [x for x in cp['species'] if x.get('plot') == pick]
++    cp['plotPicked'] = pick
++    cp['plotCount'] = 1
++    cp['plotM2raw'] = stat[pick]['m2']
++    listing = ', '.join(f"{n}번 {v['count']:g}본·ha당 {v['perHa']:,.1f}㎥" for n, v in sorted(stat.items(), key=lambda kv: order_key(kv[0])))
++    ledger.note(f"{name}: 소반 {key}는 표준지 {len(stat)}곳({listing})을 조사했습니다. 제출본 방식대로 {why}인 {pick}번 한 곳"
++                f"({stat[pick]['m2']:,.0f}㎡, {stat[pick]['count']:g}본)을 수량표에 썼습니다. 모두 합치려면 설정의 ‘표준지 여러 곳’을 바꾸세요.", '범위')
+ 
+ 
+ # ---------------------------------------------------------------- 표준지재적조서 (PDF, 글자 위치로 표 읽기)
+--- 3.1/app/mui/library.py
++++ 3.2/app/mui/library.py
+@@ -431,6 +431,37 @@
+     return (best[1], best[2]['name']) if best else None
+ 
+ 
++def recent_collect_until(store_root, sample=7):
++    """최근에 작성한 수집신청 작성본들의 수집기간 기준일.
++
++    밍굴은 수집기간을 ‘수집승인일로부터 2027.03.20’처럼 시기마다 정한 기준일로 적는다(작성 시기에 따라 바뀜).
++    자료 폴더 색인에서 가장 최근 작성본 sample건을 보고 가장 많이 쓴 기준일을 돌려준다. 같은 수면 더 최근 것.
++    돌려주는 값: dict(until='2027-03-20', support=쓴 건수, sample=본 건수, file=근거 파일 이름) 또는 None
++    """
++    d = load(store_root)
++    rows = []
++    for e in (d or {}).get('files', []):
++        if e.get('kind') != 'collect':
++            continue
++        v = e.get('values') or {}
++        m = re.search(r'수집\s*승인일\s*로?\s*부터\s*(20\d\d)\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})', str(v.get('collectPeriod') or ''))
++        if not m or not (1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(3)) <= 31):
++            continue
++        w = re.search(r'(20\d\d)\s*년\s*(\d{1,2})\s*월', str(v.get('writtenDate') or ''))
++        written = (int(w.group(1)), int(w.group(2))) if w else (0, 0)
++        rows.append((written, e.get('mtime') or 0, '%s-%02d-%02d' % (m.group(1), int(m.group(2)), int(m.group(3))), e.get('name') or ''))
++    if not rows:
++        return None
++    rows.sort(reverse=True)                      # 작성 연월이 늦은 것, 그다음 수정 시각이 늦은 것부터
++    top = rows[:sample]
++    count = {}
++    for k, (_w, _t, until, name) in enumerate(top):
++        c = count.setdefault(until, [0, k, name])
++        c[0] += 1
++    until, (n, _first, name) = sorted(count.items(), key=lambda kv: (-kv[1][0], kv[1][1]))[0]
++    return dict(until=until, support=n, sample=len(top), file=name)
++
++
+ def vendor_profile(store_root, vendor):
+     """신청인·수임인 칸: 같은 업체로 쓴 가장 최근 작성본에서."""
+     for e in vendor_forms(store_root, vendor):
+--- 3.1/app/mui/paper_style.py
++++ 3.2/app/mui/paper_style.py
+@@ -18,6 +18,12 @@
+ INPUT, ACCENT, LABEL = 'E2EEE8', 'DCD4EF', 'C1E1DC'
+ NAVY_UNIT, TEAL_UNIT = 'B5CDE5', 'A4D9CD'
+ DARK = {HEADER, MAIN, BY, '5B4D80', '8D4B39'}
++# 3.2: 증명서는 진한 남색 머리글 + 옅은 청회색 구분칸 + 모래색 합계 세 가지로 통일한다.
++# (수집신청서의 주산물·부산물 두 색은 산입 표시라서 그대로 둔다.)
++CERT_TONE = {MAIN: HEADER, BY: HEADER, '5B4D80': HEADER, '8D4B39': HEADER,
++             ACCENT: UNIT, LABEL: UNIT, NAVY_UNIT: UNIT, TEAL_UNIT: UNIT, INPUT: UNIT,
++             'EDD2DD': UNIT, 'F0C7BB': TOTAL}
++DARK_INK, LIGHT_INK = '17283C', 'FFFFFF'
+ PALETTE = {
+     '99CCFF': HEADER, 'CCFFFF': UNIT, 'CC99FF': ACCENT, 'FFCC99': TOTAL,
+     'FF8080': 'F0C7BB', 'FF99CC': 'EDD2DD', '00FF00': LABEL, 'CCFFCC': INPUT,
+@@ -70,7 +76,13 @@
+ class _Styles:
+     """공유 서식은 고치지 않는다. 변경한 색과 테두리, 자동 맞춤만 새 서식으로 등록한다."""
+ 
+-    def __init__(self, book):
++    def __init__(self, book, tone=None):
++        self.book = book
++        self.tone = tone or {}
++        self.strings = None
++        self.string_variants = {}
++        self.strings_changed = False
++        self.blank_variants = {}
+         self.tree = book._styles()
+         self.groups = {name: self.tree.find(Q(name)) for name in ('fonts', 'fills', 'borders', 'cellXfs')}
+         self.indices = {name: {_key(v): str(i) for i, v in enumerate(group)}
+@@ -166,11 +178,16 @@
+         if cache_key not in self.variants:
+             xf = deepcopy(self.groups['cellXfs'][int(orig)])
+             fill = int(xf.get('fillId', 0))
++            current = self.colors[fill]
+             background = color or self.backgrounds[fill]
+-            if not background and self.colors[fill] in DARK:
+-                background = self.colors[fill]
++            if background in self.tone:
++                background = self.tone[background]
++            elif not background and current in self.tone:
++                background = self.tone[current]
++            if not background and current in DARK:
++                background = current
+             changes = {'font': self.font(xf.get('fontId', '0'), background)}
+-            if color or self.backgrounds[fill]:
++            if background and (background != current or color or self.backgrounds[fill]):
+                 changes['fill'] = self.fill(background)
+             if sides is not None:
+                 changes['border'] = self.border(xf.get('borderId', '0'), sides, grid)
+@@ -193,6 +210,103 @@
+         new = self.variants[cache_key]
+         if new != orig:
+             cell.set('s', new)
++        self.runs(cell)
++
++    # ---- 3.2: 한 칸 안에서 글자 일부만 서식을 준 문자열(부분 서식)은 칸 글꼴보다 우선한다.
++    # 머리글을 진한 색으로 바꿔도 그런 칸만 검정 글씨로 남았다. 바탕에 맞는 글자색으로 맞춘다.
++    def background_of(self, cell):
++        xf = self.groups['cellXfs'][int(cell.get('s', 0))]
++        return self.colors[int(xf.get('fillId', 0))]
++
++    def _shared(self):
++        if self.strings is None:
++            part = 'xl/sharedStrings.xml'
++            self.strings = (ET.fromstring(self.book.raw(part), ET.XMLParser(huge_tree=True, resolve_entities=False))
++                            if self.book.has_part(part) else False)
++        return self.strings
++
++    @staticmethod
++    def _run_ink(run):
++        props = run.find(Q('rPr'))
++        node = props.find(Q('color')) if props is not None else None
++        if node is None:
++            return props, None, None
++        rgb = node.get('rgb', '')[-6:].upper()
++        if not rgb and node.get('theme') in ('0', '1'):
++            rgb = 'FFFFFF' if node.get('theme') == '0' else '000000'
++        return props, node, rgb
++
++    def _recolor(self, holder, dark, write):
++        """holder(<si> 또는 <is>)의 부분 서식 글자색이 바탕과 맞지 않으면 True. write면 고친다."""
++        changed = False
++        for run in holder.findall(Q('r')):
++            props, node, rgb = self._run_ink(run)
++            if props is None:
++                continue
++            if dark:
++                wrong = rgb != LIGHT_INK
++            else:
++                wrong = rgb == LIGHT_INK
++            if not wrong:
++                continue
++            changed = True
++            if write:
++                if node is None:
++                    node = ET.SubElement(props, Q('color'))
++                _color(node, LIGHT_INK if dark else DARK_INK)
++        return changed
++
++    def runs(self, cell):
++        kind = cell.get('t')
++        if kind not in ('s', 'inlineStr'):
++            return
++        dark = self.background_of(cell) in DARK
++        if kind == 'inlineStr':
++            holder = cell.find(Q('is'))
++            if holder is not None:
++                self._recolor(holder, dark, True)
++            return
++        strings = self._shared()
++        text = cell.findtext(Q('v'))
++        if strings is False or not text or not text.isdigit() or int(text) >= len(strings):
++            return
++        key = text, dark
++        if key not in self.string_variants:
++            source = strings[int(text)]
++            if source.find(Q('r')) is None or not self._recolor(source, dark, False):
++                self.string_variants[key] = text
++            else:
++                clone = deepcopy(source)
++                self._recolor(clone, dark, True)
++                strings.append(clone)
++                self.string_variants[key] = str(len(strings) - 1)
++                self.strings_changed = True
++        if self.string_variants[key] != text:
++            cell.find(Q('v')).text = self.string_variants[key]
++
++    def save_strings(self):
++        if not self.strings_changed:
++            return
++        total = len(self.strings)
++        self.strings.set('uniqueCount', str(total))
++        if self.strings.get('count', '').isdigit():
++            self.strings.set('count', str(max(int(self.strings.get('count')), total)))
++        self.book.put('xl/sharedStrings.xml', _xml(self.strings))
++
++    def blank(self, cell):
++        """테두리와 채움이 없는 같은 글꼴의 서식(표 사이를 띄우는 빈 줄에 쓴다)."""
++        orig = cell.get('s', '0')
++        if orig not in self.blank_variants:
++            xf = deepcopy(self.groups['cellXfs'][int(orig)])
++            border = ET.Element(Q('border'))
++            for name in ('left', 'right', 'top', 'bottom', 'diagonal'):
++                ET.SubElement(border, Q(name))
++            xf.set('borderId', self.intern('borders', border))
++            xf.set('applyBorder', '1')
++            xf.set('fillId', '0')
++            xf.set('applyFill', '1')
++            self.blank_variants[orig] = self.intern('cellXfs', xf)
++        cell.set('s', self.blank_variants[orig])
+ 
+ 
+ def _table_color(name, styles, cell, row, col, first, last, left, right):
+@@ -312,8 +426,78 @@
+     return areas, merged
+ 
+ 
++def _ref(row, col):
++    letters = ''
++    while col:
++        col, rem = divmod(col - 1, 26)
++        letters = chr(65 + rem) + letters
++    return f'{letters}{row}'
++
++
++def _weigh_gap(tree, styles):
++    """3.2: 계측표 바로 아래에 합계표가 붙어 바깥선이 계단처럼 보였다.
++    숨겨 둔 빈 전표 줄 하나를 좁은 빈 줄로 보이게 해서 두 표를 띄운다. 값이 있는 줄은 쓰지 않는다."""
++    rows = list(tree.iter(Q('row')))
++    above = None
++    for i, row in enumerate(rows):
++        if row.get('hidden') in ('1', 'true'):
++            continue
++        cols = [split_ref(c.get('r'))[1] for c in row.iter(Q('c')) if c.get('s', '0') in styles.upright]
++        if not cols:
++            above = None
++            continue
++        if above == 1 and min(cols) == 2 and i:
++            gap = rows[i-1]
++            empty = all(c.find(Q('v')) is None and c.find(Q('f')) is None and c.find(Q('is')) is None
++                        for c in gap.iter(Q('c')))
++            if (gap.get('hidden') in ('1', 'true') and int(gap.get('r')) == int(row.get('r')) - 1 and empty):
++                gap.attrib.pop('hidden', None)
++                gap.set('ht', '9')
++                gap.set('customHeight', '1')
++                for cell in gap.iter(Q('c')):
++                    styles.blank(cell)
++                return int(gap.get('r'))
++            return None
++        above = min(cols)
++    return None
++
++
++def _complete(tree, areas):
++    """표의 바깥 변에 놓이는 칸이 XML에 없으면 만든다(병합 꼬리 칸이 빠진 양식에서 바깥선이 끊기지 않게)."""
++    tables = {}
++    for row, spans in areas.items():
++        for left, right, first, last in spans:
++            tables.setdefault((left, right, first, last), []).append(row)
++    nodes = {int(node.get('r')): node for node in tree.iter(Q('row'))}
++    made = 0
++    for (left, right, first, last), rows in tables.items():
++        for row in rows:
++            node = nodes.get(row)
++            if node is None:
++                continue
++            wanted = range(left, right + 1) if row in (first, last) else (left, right)
++            have = {split_ref(c.get('r'))[1]: c for c in node.iter(Q('c'))}
++            for col in wanted:
++                if col in have:
++                    continue
++                cell = ET.Element(Q('c'), r=_ref(row, col))
++                if node.get('s') and node.get('customFormat') in ('1', 'true'):
++                    cell.set('s', node.get('s'))
++                after = [c for k, c in have.items() if k < col]
++                if after:
++                    max(after, key=lambda c: split_ref(c.get('r'))[1]).addnext(cell)
++                else:
++                    node.insert(0, cell)
++                have[col] = cell
++                made += 1
++    return made
++
++
+ def _style_rows(tree, name, styles):
++    if '계근' in name or '계측' in name:
++        _weigh_gap(tree, styles)
+     areas, merged = _tables(tree, name, styles)
++    _complete(tree, areas)
+     for node in tree.iter(Q('row')):
+         row = int(node.get('r'))
+         spans = areas.get(row, ())
+@@ -356,7 +540,7 @@
+     book = Book(dest)
+     with book.zip:
+         visible = [s for s in book.sheets.values() if s.state == 'visible']
+-        styles = _Styles(book)
++        styles = _Styles(book, CERT_TONE if kind == 'cert' else None)
+         for sheet in visible[1 if kind == 'cert' else 2:]:
+             name = re.sub(r'\s+', '', sheet.name)
+             if re.search(r'신청서|수집신고서|예정수량조사서', name):
+@@ -368,6 +552,7 @@
+             book.put(sheet.part, _xml(tree))
+         if not book.replaced:
+             return path
++        styles.save_strings()
+         book.put('xl/styles.xml', _xml(styles.tree))
+         with tempfile.NamedTemporaryFile(dir=dest.parent, suffix='.xlsx', delete=False) as file:
+             tmp = Path(file.name)
+--- 3.1/app/mui/settings.py
++++ 3.2/app/mui/settings.py
+@@ -25,7 +25,12 @@
+     'forms': {
+         'collectApplicant': 'auto',     # 수집 기본 신청인 (auto = 전주원목)
+         'certApplicant': 'auto',        # 증명 기본 신청인 (auto = 포레스트)
+-        'collectTerm': '60d',           # 수집기간 = 벌채 종료일 + (60d, 2m, 3m, 4m, 6m)
++        'collectTerm': 'recent',        # 수집기간: recent(최근 제출본이 쓴 기준일) / 벌채 종료일 + (60d, 2m, 3m, 4m, 6m)
++        'termVersion': 2,               # 2 = 3.2부터 기본이 ‘최근 제출본 기준일’ (그 뒤 직접 고른 값은 유지)
++        'writtenDay': 'blank',          # 작성일의 일(日): blank(실제 제출본처럼 비움) / full(접수일 그대로)
++        'photoSize': 'print',           # 증명서 사진: print(긴 변 3200픽셀까지 줄여 넣음) / original(줄이지 않음)
++        'siteStyle': 'province',        # 소재지 표기: province(시·도를 줄여 ‘전북 임실군 …’) / full(행정구역 전체 이름)
++        'plotUse': 'one',               # 표준지를 여러 곳 조사한 기초자료: one(제출본 방식, 한 곳만 수량표에) / all(모두 합침)
+         'collectReason': 'ㅡ',           # 별도 수집 또는 변경사유 칸 기본 문구
+         'author': '',                   # 조사서 작성자 ('' = 작성자 원장 기본값)
+         'unitVolume': 'template',       # 단재적: template(양식 재적표 수식) / source(기초자료 값)
+@@ -40,7 +45,7 @@
+         },
+     },
+ }
+-TERMS = {'60d': '벌채 종료일 + 60일', '2m': '벌채 종료일 + 2개월', '3m': '벌채 종료일 + 3개월', '4m': '벌채 종료일 + 4개월', '6m': '벌채 종료일 + 6개월'}
++TERMS = {'recent': '최근 제출본의 기준일 (자동)', '60d': '벌채 종료일 + 60일', '2m': '벌채 종료일 + 2개월', '3m': '벌채 종료일 + 3개월', '4m': '벌채 종료일 + 4개월', '6m': '벌채 종료일 + 6개월'}
+ THEMES = ('light', 'dark', 'auto')
+ PAGES = ('home', 'daily', 'browse', 'forms', 'archive', 'stats', 'library', 'intake', 'alloc', 'prod', 'contract', 'mgmt', 'agenda', 'reports', 'eco', 'environment', 'sources', 'presentation')
+ 
+@@ -85,6 +90,11 @@
+     ui = saved.get('ui', {})
+     if 'themeVersion' not in ui:
+         ui.pop('theme', None)
++    # 3.1까지 저장된 수집기간 ‘60일’은 그때의 기본값이다. 3.2 첫 실행에는 새 기본(최근 제출본 기준일)으로 시작하고,
++    # 그 뒤 사용자가 고른 값은 그대로 둔다.
++    forms = saved.get('forms', {})
++    if isinstance(forms, dict) and 'termVersion' not in forms and forms.get('collectTerm') == '60d':
++        forms.pop('collectTerm', None)
+     return _merge(DEFAULTS, saved)
+ 
+ 
+@@ -109,6 +119,15 @@
+         raise ValueError('수집기간 기준이 올바르지 않습니다.')
+     if f['unitVolume'] not in ('template', 'source'):
+         raise ValueError('단재적 기준이 올바르지 않습니다.')
++    if f.get('writtenDay') not in ('blank', 'full'):
++        raise ValueError('작성일 표기 기준이 올바르지 않습니다.')
++    if f.get('photoSize') not in ('print', 'original'):
++        raise ValueError('사진 크기 기준이 올바르지 않습니다.')
++    if f.get('siteStyle') not in ('province', 'full'):
++        raise ValueError('소재지 표기 기준이 올바르지 않습니다.')
++    if f.get('plotUse') not in ('one', 'all'):
++        raise ValueError('표준지 사용 기준이 올바르지 않습니다.')
++    f['termVersion'] = DEFAULTS['forms']['termVersion']
+     f['collectReason'] = str(f.get('collectReason') or 'ㅡ').strip()[:60] or 'ㅡ'
+     f['autoAnalyze'] = bool(f.get('autoAnalyze'))
+     for k in ('collectApplicant', 'certApplicant', 'author'):
+@@ -130,7 +149,12 @@
+         raise ValueError('배분 기준 중량이 올바르지 않습니다.')
+     for k in list(o['quality']):
+         o['quality'][k] = _num(o['quality'][k], 0)
+-    _write(_dir(store_root) / '설정.json', new)
++    stored = new
++    if f['collectTerm'] == DEFAULTS['forms']['collectTerm']:
++        # 기본값(최근 제출본 기준일)은 파일에 적지 않는다. 3.1로 되돌렸을 때 3.1이 모르는 값이 설정 파일에 남아
++        # 설정 저장이 막히는 일을 피한다. 파일에 없으면 3.2는 기본값으로 읽는다.
++        stored = dict(new, forms={k: v for k, v in f.items() if k != 'collectTerm'})
++    _write(_dir(store_root) / '설정.json', stored)
+     return new
+ 
+ 
+--- 3.1/app/mui/species.py
++++ 3.2/app/mui/species.py
+@@ -13,7 +13,7 @@
+     '졸참': '졸참나무', '갈참': '갈참나무', '떡갈': '떡갈나무', '기활': '기타활엽수', '기타활엽': '기타활엽수', '활엽수': '기타활엽수',
+     '곰솔': '곰솔', '해송': '해송', '잣': '잣나무', '편백나무': '편백', '삼나무': '삼나무', '낙엽송': '낙엽송', '일본잎갈나무': '낙엽송',
+     '아까시': '아까시나무', '아카시아': '아까시나무', '자작': '자작나무', '백합': '백합나무', '튤립나무': '백합나무', '포플러': '포플러',
+-    '참나무': '참나무류', '참나무류': '참나무류', '밤나무': '밤나무', '오리나무': '오리나무', '물푸레': '물푸레나무',
++    '참나무류': '참나무', '참나무': '참나무', '기타참나무': '참나무', '밤나무': '밤나무', '오리나무': '오리나무', '물푸레': '물푸레나무',
+ }
+ # 소나무재선충병 방제특별법의 소나무류 (해당 근거가 있을 때 주산물+부산물 합산)
+ PINE_WILT = {'강원지방소나무', '중부지방소나무', '해송', '곰솔', '잣나무', '섬잣나무'}
+--- 3.1/app/server.py
++++ 3.2/app/server.py
+@@ -47,7 +47,7 @@
+ REGISTERED = ROOT / '양식원본' / '증명' / '등록'
+ SESSIONS = {}
+ LOCK = threading.Lock()
+-VERSION = '루미 × 무이 3.1'
++VERSION = '루미 × 무이 3.2'
+ APP_MODE = bool(os.environ.get('MUI_APP'))   # 실행 파일(.exe)로 켠 경우
+ LAST_PING = [time.time()]
+ STATE_FILE = WORK / 'server.json'
+@@ -615,6 +615,9 @@
+             return self.send_json(dict(error=str(e)), 403)
+         if not isinstance(e, ValueError):
+             traceback.print_exc()
++        if isinstance(e, KeyError) and e.args and isinstance(e.args[0], str) and e.args[0] not in self.q():
++            # 주소에 꼭 있어야 하는 값(id, kind 등)이 빠진 요청은 서버 오류가 아니라 잘못된 요청으로 알린다.
++            return self.send_json(dict(error=f'필요한 값이 빠졌습니다: {e.args[0]}'), 400)
+         self.send_json(dict(error=str(e)), 400 if isinstance(e, ValueError) else 500)
+ 
+     def intake_get(self, path):
+@@ -1018,7 +1021,11 @@
+         if j.get('receiptDate'):
+             opts['receiptDate'] = j['receiptDate']
+         term = j.get('collectTerm') or f['collectTerm']
+-        opts['collectTerm'] = term if term in cfgmod.TERMS else '60d'
++        opts['collectTerm'] = term if term in cfgmod.TERMS else 'recent'
++        opts['writtenDay'] = f.get('writtenDay') or 'blank'
++        opts['photoSize'] = f.get('photoSize') or 'print'
++        opts['siteStyle'] = f.get('siteStyle') or 'province'
++        opts['plotUse'] = f.get('plotUse') or 'one'
+         if f.get('collectReason') and f['collectReason'] != 'ㅡ':
+             opts['collectReason'] = f['collectReason']
+         if (j.get('unitVolume') or f['unitVolume']) == 'source':
+--- 3.1/app/web/assistant2.css
++++ 3.2/app/web/assistant2.css
+@@ -192,9 +192,26 @@
+ #assist-panel .aw-summary [data-formal=true]{color:var(--c2);border-color:color-mix(in srgb,var(--c2) 65%,var(--line))}
+ 
+ #assist-panel .aw-crew:not([hidden]){background:var(--surface);border:1px solid var(--line2);border-radius:.85rem;padding:.9rem 1rem;margin:.6rem 0}
+-#assist-panel .aw-crew div{display:flex;flex-wrap:wrap;gap:.6rem 1.15rem;align-items:center;font-weight:650}
+-#assist-panel .aw-crew strong{color:var(--c1)}
+-#assist-panel .aw-crew span:first-of-type{color:var(--c3)}
+-#assist-panel .aw-crew span:last-child{color:var(--c2)}
+-#assist-panel .aw-crew p{line-height:1.6;word-break:keep-all;margin:.45rem 0 .65rem;color:var(--ink)}
++/* 3.2: 외부 AI 팀을 검토 순서대로 보여 준다 (루미 팀장 → 무이 책임 → 무루 선임 → 루미 팀장) */
++#assist-panel .aw-crew-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem}
++#assist-panel .aw-crew-flow li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"no name" "no kind" "task task";column-gap:.6rem;row-gap:.05rem;align-items:center;
++  padding:.7rem .8rem;border:1px solid var(--line2);border-radius:.7rem;background:var(--surface2,var(--surface));min-width:0}
++#assist-panel .aw-crew-flow li+li::before{content:"";position:absolute;left:-.42rem;top:50%;width:.3rem;height:.3rem;border-top:1.5px solid var(--mut);border-right:1.5px solid var(--mut);transform:translateY(-50%) rotate(45deg)}
++#assist-panel .aw-crew-flow i{grid-area:no;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.86rem;font-variant-numeric:tabular-nums;
++  color:var(--tone);background:color-mix(in srgb,var(--tone) 16%,transparent)}
++#assist-panel .aw-crew-flow b{grid-area:name;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++#assist-panel .aw-crew-flow em{grid-area:kind;font-style:normal;font-size:.82rem;color:var(--tone);font-weight:650;white-space:nowrap}
++#assist-panel .aw-crew-flow span{grid-area:task;margin-top:.45rem;padding-top:.45rem;border-top:1px solid var(--line2);font-size:.86rem;color:var(--mut);white-space:nowrap}
++#assist-panel .aw-crew-flow li[data-tone="lumi"]{--tone:var(--c1)}
++#assist-panel .aw-crew-flow li[data-tone="mui"]{--tone:var(--c3)}
++#assist-panel .aw-crew-flow li[data-tone="muru"]{--tone:var(--c2)}
++#assist-panel .aw-crew-foot{display:flex;gap:.9rem;align-items:center;justify-content:space-between;margin-top:.75rem}
++#assist-panel .aw-crew-foot p{line-height:1.6;word-break:keep-all;margin:0;color:var(--mut);font-size:.9rem}
++#assist-panel .aw-crew-foot p b{color:var(--ink);font-weight:700}
++#assist-panel .aw-crew-foot .btn{flex:none;white-space:nowrap}
++@media (max-width:760px){
++  #assist-panel .aw-crew-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
++  #assist-panel .aw-crew-flow li+li::before{display:none}
++  #assist-panel .aw-crew-foot{flex-direction:column;align-items:stretch}
++}
+ #assist-panel .aw-crew[hidden],#assist-panel [data-act][hidden]{display:none!important}
+--- 3.1/app/web/assistant2.js
++++ 3.2/app/web/assistant2.js
+@@ -39,9 +39,16 @@
+       <span class="aw-connection" role="status" data-mode="pending">이 PC에서 연결 확인 중</span>
+     </div>
+     <div class="aw-crew" hidden>
+-      <div><strong>루미 팀장 · GPT</strong><span>무이 책임 · Claude</span><span>무루 선임 · Muse</span></div>
+-      <p>Gemma 4 12B가 이 PC에서 자료 정리를 돕습니다. 외부 AI에는 검토한 내용만 직접 복사하고 받은 답변을 붙여넣으세요.</p>
+-      <button class="btn sub small" type="button" data-act="team" data-team="true">팀 분석 시작</button>
++      <ol class="aw-crew-flow" aria-label="외부 AI 팀 검토 순서">
++        <li data-tone="lumi"><i>1</i><b>루미 팀장</b><em>GPT</em><span>분석 계획</span></li>
++        <li data-tone="mui"><i>2</i><b>무이 책임</b><em>Claude</em><span>실무 검토</span></li>
++        <li data-tone="muru"><i>3</i><b>무루 선임</b><em>Muse</em><span>원문 검산</span></li>
++        <li data-tone="lumi"><i>4</i><b>루미 팀장</b><em>GPT</em><span>종합 보고</span></li>
++      </ol>
++      <div class="aw-crew-foot">
++        <p><b>Gemma 4 12B</b> 로컬 보조가 이 PC에서 자료 정리를 돕습니다. 외부 AI에는 검토한 내용만 직접 복사하고 받은 답변을 붙여넣으세요.</p>
++        <button class="btn sub small" type="button" data-act="team" data-team="true">팀 분석 시작</button>
++      </div>
+     </div>
+     <details class="aw-quick" open>
+       <summary>빠른 질문</summary>
+--- 3.1/app/web/home.js
++++ 3.2/app/web/home.js
+@@ -334,7 +334,11 @@
+     <div class="card setsec" id="set-forms"><h2>${icon('doc')}서류 작성 기본값</h2>
+       ${srow('수집허가 신청인', '서류 작성 화면에서 건마다 바꿀 수 있습니다.', ssel('forms.collectApplicant', s.forms.collectApplicant, appsOf('유한회사 전주원목')))}
+       ${srow('증명 발급 신청인', '', ssel('forms.certApplicant', s.forms.certApplicant, appsOf('포레스트 주식회사')))}
+-      ${srow('수집기간', '벌채 종료일(기간연장 공문이 있으면 연장된 날)에서 더하는 기간입니다.', ssel('forms.collectTerm', s.forms.collectTerm, v.terms.map(t=>[t.id, t.label])))}
++      ${srow('수집기간', '기본은 최근 제출본이 쓴 기준일입니다. 벌채 종료일에 기간을 더하는 방식도 고를 수 있습니다.', ssel('forms.collectTerm', s.forms.collectTerm, v.terms.map(t=>[t.id, t.label])))}
++      ${srow('작성일의 일(日)', '실제 제출본은 ‘2026년 12월   일’처럼 일을 비워 둡니다.', ssel('forms.writtenDay', s.forms.writtenDay||'blank', [['blank','비워 두기 (제출본 방식)'], ['full','접수일 날짜까지 채우기']]))}
++      ${srow('소재지 표기', '수집허가 신청서와 증명서의 소재지에 적용합니다.', ssel('forms.siteStyle', s.forms.siteStyle||'province', [['province','시·도 줄임 (전북 임실군 …)'], ['full','줄이지 않기 (3.1 방식)']]))}
++      ${srow('표준지 여러 곳', '기초자료에 표준지가 여러 곳이면 수량표에 쓸 표준지를 정합니다.', ssel('forms.plotUse', s.forms.plotUse||'one', [['one','한 곳만 쓰기 (제출본 방식)'],['all','모두 합치기']]))}
++      ${srow('증명서 사진 크기', '인쇄용은 긴 변 3,200픽셀까지 줄여 넣어 파일이 가볍습니다.', ssel('forms.photoSize', s.forms.photoSize||'print', [['print','인쇄용으로 줄이기 (권장)'], ['original','원본 크기 그대로']]))}
+       ${srow('별도 수집·변경사유 칸', '사유가 없을 때 적는 문구입니다.', sin('forms.collectReason', s.forms.collectReason, {max:60}))}
+       ${srow('조사서 작성자', '자격증 사본과 도장은 기존 자료의 것을 그대로 씁니다.', ssel('forms.author', s.forms.author, [['', `기본값 (${v.authorDefault})`]].concat(v.authors.map(a=>[a,a]))))}
+       ${srow('수량표 단재적', '양식의 재적표 수식으로 계산하거나, 기초자료에 적힌 단재적을 그대로 씁니다.', ssel('forms.unitVolume', s.forms.unitVolume, [['template','양식 재적표 수식으로 계산'], ['source','기초자료에 적힌 값 그대로']]))}
+--- 3.1/app/web/index.html
++++ 3.2/app/web/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="color-scheme" content="dark light">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+-<title>에코에너지원 통합관리 · 루미 × 무이 3.1</title>
++<title>에코에너지원 전용 ERP + AI 업무관리 시스템 · 루미 × 무이 3.2</title>
+ <link rel="icon" href="data:,">
+ <link rel="stylesheet" href="/web/app.css">
+ <link rel="stylesheet" href="/web/desk.css">
+@@ -32,7 +32,7 @@
+ <aside>
+   <div class="brand">
+     <div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c3-5 6-8 11-10"/></svg></div>
+-    <div><b>에코에너지원</b><span id="ver">루미 × 무이 3.1</span></div>
++    <div title="에코에너지원 전용 ERP + AI 업무관리 시스템"><b>에코에너지원</b><span id="ver">루미 × 무이 3.2</span></div>
+   </div>
+   <button type="button" id="menuButton" aria-controls="nav" aria-expanded="false"><span data-icon="menu"></span>메뉴</button>
+   <nav id="nav" aria-label="업무 메뉴"></nav>
+--- 3.1/버전.json
++++ 3.2/버전.json
+@@ -1 +1 @@
+-{"name": "루미 × 무이", "version": "3.1", "basis": "2026-12-13"}
++{"name": "루미 × 무이", "version": "3.2", "basis": "2026-12-13"}
+--- 3.1/사용안내.md
++++ 3.2/사용안내.md
+@@ -1,4 +1,20 @@
+-# 에코에너지원 통합관리 · 루미 × 무이 3.1
++# 에코에너지원 전용 ERP + AI 업무관리 시스템 · 루미 × 무이 3.2
++
++## 3.2에서 달라진 점
++
++- 수집신청: 신고수리증에 수종 이름이 적혀 있으면 작성이 멈추던 오류를 고쳤다. 3.1에서 작성되지 않던 현장도 작성된다.
++- 수집신청: 기초자료를 더 넓게 읽는다. 한 칸에 ‘이름: 값’으로 적은 표, 수종별로 나뉜 재적조서, 벌채 계획이 없는 소반 제외, 허가 면적과 맞는 소반만 쓰기, 참나무류 수종, 기간연장 공문의 날짜를 읽는다.
++- 수집신청: 표준지를 여러 곳 조사한 기초자료는 실제 제출본처럼 한 곳만 수량표에 쓴다. ha당 재적이 공식 값에 가장 가깝고 본수가 많은 표준지를 고르고, 어느 곳을 썼는지 확인 화면에 적는다. 설정의 ‘표준지 여러 곳’에서 ‘모두 합치기’로 바꿀 수 있다.
++- 수집신청: 수량표의 총 재적과 전체본수를 공문·기초자료의 공식 값에 맞춘다. 맞춘 만큼은 수식 끝에 보정값으로 보이게 적는다. 보정이 20%를 넘으면 확인을 요청하고 50%를 넘으면 작성하지 않는다.
++- 수집신청: 기초자료에 소반이 여럿인데 경영계획의 임목생산 계획(주벌·간벌)이 일부 소반에만 잡혀 있으면 그 소반만 쓴다. 공문에서 수리 면적을 읽었으면 그 면적이 먼저다. 넣지 않은 소반은 작성 기록에 남긴다.
++- 수집신청: 수종별로 나뉜 재적조서에서 기초자료의 단재적만으로 공식 재적이 그대로 나오면 그 단재적을 쓰고 보정값을 붙이지 않는다. 공식 재적이 소수 첫째 자리까지만 적혀 있고 계산값이 그 자리에서 같으면(315.5와 315.53) 보정하지 않는다.
++- 수집신청: 수집기간은 최근 제출본이 쓴 기준일을 기본으로 쓴다. 작성일은 ‘2026년 12월 일’처럼 일을 비우고, 소재지는 ‘전북 임실군 …’처럼 시·도를 줄여 적는다. 모두 설정에서 바꿀 수 있다.
++- 증명서: 표 바깥 테두리를 조금 굵은 선으로 끊김 없이 두르고, 색을 남색 머리글·청회색 구분 칸·모래색 합계 세 가지로 통일했다. 계측증명서 머리글 글자색도 바탕에 맞췄다.
++- 증명서: 사진과 세금계산서 그림을 인쇄용 크기(긴 변 3,200픽셀)로 줄여 넣어 파일이 가볍고 작성이 빠르다. 원본 크기가 필요하면 설정의 ‘증명서 사진 크기’를 바꾼다.
++- 증명서: 실제 제출본처럼 작성일의 일을 비우고, 소재지를 줄여 적고, 허가일·승인일을 양식의 날짜 표시 형식에 맞게 넣는다.
++- 화면: 이름을 ‘에코에너지원 전용 ERP + AI 업무관리 시스템’으로 맞추고, 외부 AI 팀을 검토 순서(루미 팀장 → 무이 책임 → 무루 선임 → 루미 팀장)대로 보여 준다. Gemma 4 12B는 이 PC의 로컬 보조로 표시한다.
++- 주소에 꼭 필요한 값이 빠진 요청은 오류 대신 ‘필요한 값이 빠졌습니다’라고 알린다.
++- 원장, 보관함, 양식 원본, 설정, 업무 기록, Gemma 모델은 바꾸지 않는다. 업데이트 전 코드는 ‘업데이트백업’ 폴더에 보관하고 ‘루미무이_3.2_되돌리기.cmd’로 3.1 코드로 돌아갈 수 있다.
+ 
+ ## 3.1에서 달라진 점
+ 

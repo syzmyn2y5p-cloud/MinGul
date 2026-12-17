@@ -1,0 +1,161 @@
+/* 펠릿 성적서 비교. 회사별 색은 필터를 바꾸어도 고정한다. */
+#pellet29 {
+  container: pellet / inline-size;
+  display:grid;gap:1rem;min-width:0;grid-template-columns:minmax(0,1fr);
+  color:var(--ink);font-variant-numeric:tabular-nums;
+}
+#pellet29 :is(.pu-header,.pu-head,.pu-actions,.pu-links,.pu-totals,h2,h3,.pu-pending summary) {
+  display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;min-width:0;
+}
+#pellet29 .pu-header {justify-content:space-between;gap:.75rem}
+#pellet29 h2,#pellet29 h3 {margin:0;color:var(--ink);font-weight:740;letter-spacing:-.025em}
+#pellet29 h2 {font-size:1.52rem}
+#pellet29 h2 .i {height:1.45rem;width:1.45rem;color:var(--c2);stroke-width:2}
+#pellet29 .pu-meta,#pellet29 .pu-hint,#pellet29 .pu-note,.pu-detail p {
+  color:var(--mut);font-size:.89rem;line-height:1.6;
+}
+#pellet29 .pu-meta {margin-top:.14rem}
+#pellet29 .pu-actions .btn {justify-content:center;font-size:.95rem;min-height:2.65rem;padding:.5rem .86rem}
+#pellet29 [data-pu-save=xlsx]{--pu-action:var(--c2)}
+#pellet29 [data-pu-save=pdf]{--pu-action:var(--c5)}
+#pellet29 .pu-actions .btn[data-pu-save],#pellet29 button[data-pu-src]{
+  color:var(--pu-action,var(--c1));border-color:color-mix(in srgb,currentColor 58%,var(--line));
+  background:color-mix(in srgb,currentColor 10%,var(--surface));
+}
+#pellet29 .pu-actions .btn[data-pu-save]:hover:enabled,#pellet29 [data-pu-src]:hover:enabled{
+  background:color-mix(in srgb,currentColor 17%,var(--surface));border-color:currentColor;
+}
+#pellet29 .pu-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);min-width:0;overflow:hidden}
+#pellet29 .pu-filters{
+  display:grid;grid-template-columns:minmax(6.5rem,.8fr) minmax(6rem,.65fr) minmax(9rem,1.15fr) minmax(11rem,1.35fr) minmax(8rem,1fr) minmax(7.5rem,.95fr) min-content;
+  align-items:end;gap:.7rem;padding:1rem 1.2rem;
+}
+#pellet29 .pu-filters label{display:grid;gap:.34rem;min-width:0;font-size:.89rem;font-weight:650;color:var(--mut)}
+#pellet29 select{min-width:0;color:var(--ink);font-size:.97rem;text-align:left;background-color:var(--field);border:1px solid var(--field-line);padding:.47rem .57rem;min-height:2.62rem;border-radius:8px;cursor:pointer;font-weight:550}
+#pellet29 .pu-filters select{width:100%}
+#pellet29 select:focus-visible {border-color:var(--c1);outline:2px solid color-mix(in srgb,var(--c1) 45%,transparent)}
+#pellet29 .pu-filters .btn {min-height:2.62rem;justify-content:center;padding-inline:.84rem}
+#pellet29 h3{font-size:1.11rem}
+#pellet29 h3 .i{width:1.22rem;height:1.22rem;color:var(--c1)}
+#pellet29 .pu-head{gap:.68rem .95rem;min-height:3.85rem;padding:.84rem 1.2rem}
+#pellet29 .pu-head select{width:auto;max-width:min(100%,26rem);background-color:color-mix(in srgb,var(--c1) 7%,var(--field));border-color:color-mix(in srgb,var(--c1) 55%,var(--line));font-weight:650}
+#pellet29 .pu-totals {margin-left:auto;color:var(--mut);font-size:.92rem;gap:.95rem}
+#pellet29 .pu-totals b {color:var(--c2);font-size:1.1rem}
+#pellet29 .pu-totals span:last-child b {color:var(--c1)}
+#pellet29 .pu-hint {margin-left:auto}
+#pellet29 [data-pu-ledger] h3 .i {color:var(--c4)}
+#pellet29 .pu-record-count {font-size:.94rem;font-weight:650;color:var(--c4)}
+#pellet29 .pu-note{padding:.73rem 1.2rem;border-top:1px solid var(--line2)}
+#pellet29 .pu-empty {text-align:center;color:var(--mut);padding:1.4rem;margin:0}
+#pellet29 .pu-scroll,.pu-detail .pu-scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--field-line) var(--surface);outline-offset:-3px}
+#pellet29 .pu-records{max-height:min(70vh,54rem)}
+#pellet29 .pu-scroll table,.pu-detail table{
+  border-collapse:separate;border-spacing:0;min-width:100%;width:max-content;
+  font-variant-numeric:tabular-nums;font-size:.95rem;
+}
+#pellet29 .pu-scroll :is(td,th),.pu-detail :is(td,th){
+  text-align:center;vertical-align:middle;padding:.67rem .78rem;color:var(--ink);
+  white-space:nowrap;line-height:1.4;border:0;border-bottom:1px solid var(--line2);
+}
+#pellet29 .pu-scroll .n,.pu-detail .n{text-align:right}
+#pellet29 .pu-scroll thead th,.pu-detail thead th{position:sticky;top:0;z-index:1;color:var(--ink);background:var(--th);font-size:.91rem}
+#pellet29 .pu-scroll thead th:first-child,#pellet29 .pu-scroll tbody tr > :first-child{padding-inline-start:1.16rem}
+#pellet29 .pu-scroll :is(td,th):last-child{padding-inline-end:1.16rem}
+#pellet29 .pu-scroll tbody tr:last-child>*{border-bottom:0}
+#pellet29 .pu-scroll tbody tr:hover,.pu-detail tbody tr:hover{background:var(--hover)}
+#pellet29 .pu-scroll small{
+  display:block;font-size:.84rem;line-height:1.38;color:var(--mut);margin-top:.18rem;
+}
+#pellet29 .pu-scroll .pu-gap{color:var(--faint)}
+#pellet29 .pu-chart :is(td,th){padding-block:.5rem;font-size:.93rem}
+#pellet29 .pu-chart th:first-child{text-align:left}
+#pellet29 .pu-chart tbody th{position:sticky;left:0;top:auto;z-index:1;background:var(--surface);border-right:1px solid var(--line2)}
+#pellet29 .pu-chart tbody tr:hover th{background:var(--hover)}
+#pellet29 .pu-chart thead th:first-child{left:0;z-index:2}
+#pellet29 .pu-chart .pu-range{border-right:1px solid var(--line2);color:var(--mut);font-size:.88rem}
+#pellet29 .pu-chart tbody :is(td,th) button{
+  color:var(--ink);border:0;background:none;display:inline-flex;align-items:center;gap:.6rem;
+  border-radius:5px;font-weight:620;padding:.22rem .12rem;text-decoration-thickness:1px;text-underline-offset:.22rem;
+}
+#pellet29 .pu-chart tbody button:is(:hover,:focus-visible){color:var(--pu-color);text-decoration:underline}
+#pellet29 .pu-chart [data-pu-company] i{display:inline-block;background:var(--pu-color);width:.68rem;height:.68rem;border-radius:3px}
+#pellet29 .pu-chart .pu-bar{display:grid;grid-template-columns:minmax(4rem,1fr) minmax(5rem,max-content);gap:.55rem;align-items:center}
+#pellet29 .pu-chart .pu-bar span{background:var(--c-track);height:.52rem;border-radius:4px;overflow:hidden;position:relative}
+#pellet29 .pu-chart .pu-bar i{position:absolute;display:block;height:100%;background:var(--pu-color);border-radius:4px}
+#pellet29 .pu-chart .pu-bar strong{font-size:1.01rem;color:var(--pu-color)}
+#pellet29 .pu-chart .pu-month{font-weight:550}
+#pellet29 .pu-links{justify-content:center;gap:.4rem;flex-wrap:nowrap}
+#pellet29 .pu-links .btn{justify-content:center;padding:.4rem .63rem;gap:.35rem;font-size:.88rem}
+#pellet29 .pu-links svg.i{width:1rem}
+#pellet29 :is(.pu-type,.pu-flag){display:inline-block;border-radius:5px;margin-left:.38rem;font-size:.82rem;background:var(--amber-soft);color:var(--amber);padding:.11rem .38rem;font-weight:650}
+#pellet29 .pu-flag{background:var(--warn-soft);color:var(--warn)}
+#pellet29 .pu-pending summary{padding:.9rem 1.2rem;color:var(--amber);font-weight:650;cursor:pointer}
+#pellet29 .pu-pending summary::after{content:'+';margin-left:auto}
+#pellet29 .pu-pending[open] summary::after{content:'−'}
+#pellet29 .pu-pending table {width:100%}
+#pellet29 .pu-pending tbody td:not(:last-child){white-space:normal;max-width:45ch;text-align:left;overflow-wrap:anywhere}
+.pu-detail dl{margin:0 0 1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.7rem 1rem}
+.pu-detail dl div{display:flex;gap:.75rem;align-items:baseline}
+.pu-detail dt{color:var(--mut);min-width:6rem}
+.pu-detail dd{font-weight:620;margin:0;overflow-wrap:anywhere}
+.pu-detail b,.pu-detail strong{color:var(--c1)}
+.pu-detail p{margin:.72rem 0;overflow-wrap:anywhere}
+@container pellet (max-width:61rem) {
+  #pellet29 .pu-filters{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #pellet29 .pu-totals{margin-left:0}
+}
+@container pellet (max-width:38rem) {
+  #pellet29 .pu-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:.62rem;padding:.85rem}
+  #pellet29 .pu-head,#pellet29 .pu-note{padding:.85rem}
+  #pellet29 .pu-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:.35rem}
+  #pellet29 .pu-actions .btn{font-size:.88rem;gap:.35rem;padding-inline:.24rem}
+  #pellet29 .pu-head select{flex:1 1 100%;width:100%;order:2}
+  #pellet29 .pu-totals{margin-left:auto;gap:.6rem;font-size:.86rem}
+  #pellet29 .pu-hint{display:none}
+  #pellet29 .pu-scroll :is(td,th){padding-inline:.6rem}
+  #pellet29 .pu-chart .pu-bar{display:flex;justify-content:flex-end}
+  #pellet29 .pu-chart .pu-bar span{display:none}
+  #pellet29 .pu-chart thead th:first-child,#pellet29 .pu-chart tbody th{padding-left:.7rem}
+  #pellet29 .pu-chart [data-pu-company] i{display:none}
+}
+@container pellet (max-width:23rem) {
+  #pellet29 .pu-actions .btn svg.i{display:none}
+  #pellet29 .pu-totals{margin-left:0}
+  #pellet29 .pu-filters .btn{font-size:.86rem}
+}
+
+
+#pellet29 .pu-actions [data-pu-formal]{color:var(--c4);border-color:color-mix(in srgb,var(--c4) 56%,var(--line))}
+#pellet29 .pu-chart tbody th small{font-size:.79rem;color:var(--amber);margin-top:0}
+#pellet29 .pu-chart .pu-mini-range{display:none}
+#pellet29 .pu-chart button.pu-month{padding-inline:0}
+#pellet29 .pu-scroll .pu-chart.pu-tight :is(td,th){padding-inline:.4rem}
+#pellet29 .pu-chart.pu-tight .pu-bar {grid-template-columns:minmax(2rem,1fr) minmax(4.25rem,max-content);gap:.42rem}
+#pellet29 .pu-chart.pu-tight tbody button.pu-month{font-size:.89rem;letter-spacing:-.015em;font-weight:530}
+
+@container pellet (max-width:88rem) {
+  #pellet29 .pu-chart.pu-tight .pu-range{display:none}
+  #pellet29 .pu-chart.pu-tight .pu-mini-range{display:block;font-size:.8rem}
+  #pellet29 .pu-scroll .pu-chart.pu-tight :is(td,th){padding-inline:.37rem;font-size:.9rem}
+  #pellet29 .pu-scroll .pu-chart.pu-tight :is(td,th):nth-child(3){border-right:1px solid var(--line2);padding-inline:.6rem}
+  #pellet29 .pu-scroll.pu-records :is(th,td){padding-inline:.58rem}
+}
+@container pellet (max-width:70rem) {
+  #pellet29 .pu-scroll.pu-records td:nth-child(2),#pellet29 .pu-scroll.pu-records td:nth-child(4){max-width:10rem;white-space:normal;overflow-wrap:anywhere}
+  #pellet29 .pu-scroll.pu-records :is(th,td){padding-inline:.48rem}
+  #pellet29 .pu-scroll .pu-chart.pu-tight :is(td,th){padding-inline:.3rem}
+}
+
+#pellet29 .pu-scroll.pu-records tbody td:nth-child(4){max-width:12rem;white-space:normal;overflow-wrap:anywhere}
+#pellet29 .pu-scroll.pu-records tbody td[colspan]{white-space:normal;min-width:12rem;max-width:18rem;overflow-wrap:anywhere;font-size:.9rem}
+#pellet29 .pu-scroll.pu-records tbody td[colspan] b{color:var(--c1)}
+@container pellet (max-width:46rem) {
+  #pellet29 .pu-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #pellet29 .pu-filters .btn{grid-column:1 / -1}
+}
+
+#pellet29 .pu-by {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.25rem 0 .8rem}
+#pellet29 .pu-by span {margin-left:.25rem;font-size:.9rem;color:var(--mut);word-break:keep-all;}
+#pellet29 .pu-by .btn[aria-pressed=true]{color:var(--c1);border-color:var(--c1);background:color-mix(in srgb,var(--c1) 10%,var(--surface));}
+#pellet29 .pu-chart th:first-child {min-width:10.2rem}
+#pellet29 .pu-chart tbody th small {color:var(--mut);word-break:keep-all}

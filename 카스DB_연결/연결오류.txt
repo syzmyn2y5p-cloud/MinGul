@@ -1,0 +1,9 @@
+﻿2026-12-16 15:21:57
+Keyword not supported: 'DataSource'.
+At C:\Users\gksal\OneDrive\문서\ChatGPT\에코에너지원\카스DB_연결\cas_connect.ps1:25 char:1
++ $b.DataSource = [string]($server); $b.InitialCatalog = [string]('ECO_ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+

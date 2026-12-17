@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에코에너지원 통합관리 · 무이 1.6 루미</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/web/app.css">
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c3-5 6-8 11-10"/></svg></div>
+    <div><b>에코에너지원</b><span>통합관리 · <span id="ver">무이 1.6 루미</span></span></div>
+  </div>
+  <nav id="nav" aria-label="업무 메뉴"></nav>
+  <div class="foot" id="navFoot"></div>
+</aside>
+
+<div class="wrap">
+<div class="top">
+  <h1 id="pageTitle"></h1><span class="sub" id="pageSub"></span>
+  <span class="right"><span id="topLedger"></span><span id="libTop"></span>
+    <button class="who" id="who" title="내 설정" aria-label="내 설정"></button>
+    <button class="iconbtn" id="topLock" title="화면 잠그기" aria-label="화면 잠그기" data-icon="lock"></button></span>
+</div>
+<div id="err" class="err hidden" role="alert"></div>
+
+<!-- ============================================================ 홈 -->
+<main id="pageHome" class="one hidden"><div id="home"></div></main>
+
+<!-- ============================================================ 서류 작성 -->
+<main id="pageNew" class="hidden">
+<div class="steps" id="steps" style="grid-column:1/-1;margin:0"></div>
+<div>
+  <div class="card">
+    <h2><span class="n">1</span>업무와 업체</h2>
+    <div class="seg" id="mode"><button data-v="collect" class="on">수집허가 신청</button><button data-v="cert">증명 발급신청</button></div>
+    <div class="grid">
+      <label class="f">현장 업체<select id="vendor"><option value="auto">파일에서 자동 판단</option></select></label>
+      <label class="f">신청인<select id="applicant"><option value="auto">기본값</option></select></label>
+      <label class="f">접수일 (위임일·작성일)<input type="date" id="receipt"></label>
+      <label class="f collectOnly">수집기간<select id="term"></select></label>
+      <label class="f">차수 (선택)<input type="text" id="batch" placeholder="예: 2차"></label>
+      <label class="f">소재지 (자동 인식값 수정)<input type="text" id="target" placeholder="예: 임실군 삼계면 세심리 산79"></label>
+    </div>
+    <div class="grid" id="certRow" style="margin-top:12px">
+      <label class="f">증명 양식<select id="sample"><option value="">업체 샘플 자동</option></select></label>
+      <label class="f">원본 양식 등록(.xls/.xlsx)<input type="file" id="sampleFile" accept=".xls,.xlsx"></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>현장 파일</h2>
+    <div class="drop" id="drop"><b>지자체 공문과 재적·소반 자료를 넣으세요. 폴더와 ZIP도 가능합니다.</b>
+      <div class="bar" style="justify-content:center;margin:14px 0 0"><button class="btn sub" id="pickFiles">파일 선택</button><button class="btn sub" id="pickDir">폴더 선택</button></div>
+      <div class="pathrow"><input type="text" id="pathIn" aria-label="현장 폴더 경로" placeholder="폴더 경로 붙여넣기 (예: C:\현장\세심리 산79)"><button class="btn sub" id="pathAdd">경로로 넣기</button></div>
+      <input type="file" id="files" multiple class="hidden"><input type="file" id="dir" webkitdirectory multiple class="hidden">
+      <div class="note">위임인 정보와 등록증·자격증은 이 PC의 자료 폴더에서 찾습니다.</div>
+    </div>
+    <div class="files" id="fileList"></div>
+    <div class="bar" style="margin-top:12px">
+      <button class="btn" id="analyze" disabled>자료 확인</button>
+      <button class="btn sub" id="reset">새 신청</button>
+      <span class="busy" id="busy" role="status"></span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="previewCard">
+    <h2><span class="n">3</span>자료 확인 결과</h2>
+    <div id="preview"></div>
+    <div class="bar" style="margin-top:14px"><button class="btn" id="generate">서류 작성</button><span class="note" style="margin:0">작성한 뒤에도 값과 수량표를 고쳐서 다시 만들 수 있습니다.</span></div>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <h2><span class="n">4</span>작성 결과</h2>
+    <div id="result"></div>
+  </div>
+
+  <div class="card hidden" id="editCard">
+    <h2><span class="n">5</span>값 고쳐서 다시 만들기 <span class="note" style="font-weight:400;margin:0">잘못 읽힌 칸, 손글씨 수량표를 직접 넣습니다</span></h2>
+    <div id="edit"></div>
+  </div>
+</div>
+<div class="side">
+  <div class="card">
+    <h2>신청 요약</h2>
+    <dl class="kv" id="summary"></dl>
+    <details class="form-help" open>
+      <summary>첨부 자료와 작성 기준</summary>
+      <ul class="rules collectOnly">
+        <li>지자체 공문과 소반별 재적·수량 자료를 한 현장씩 넣어 주세요.</li>
+        <li>면적·본수·재적은 신고수리증의 수리값을 우선합니다.</li>
+        <li>기간 연장 공문이 있으면 함께 첨부해 주세요.</li>
+        <li>접수일을 위임일과 작성일로 사용합니다.</li>
+      </ul>
+      <ul class="rules certOnly">
+        <li>해당 건의 계근자료와 증빙을 함께 넣어 주세요.</li>
+        <li>현장 업체의 증명 양식을 선택하거나 원본을 등록할 수 있습니다.</li>
+      </ul>
+    </details>
+  </div>
+</div>
+</main>
+
+<!-- ============================================================ 보관함 -->
+<main id="pageArc" class="one hidden">
+  <div class="card">
+    <div class="grid">
+      <label class="f">업체<select id="aVendor"><option value="">전체</option></select></label>
+      <label class="f">소재지<input type="text" id="aSite" placeholder="일부만 입력해도 됩니다"></label>
+      <label class="f">업무<select id="aKind"><option value="">전체</option><option value="collect">수집허가 신청</option><option value="cert">증명신청</option></select></label>
+      <label class="f">&nbsp;<button class="btn sub" id="aSearch">찾기</button></label>
+    </div>
+    <div class="bar">
+      <button class="btn danger small" id="aDelete" disabled>선택 삭제</button>
+      <span class="note" id="aSelInfo" style="margin:0"></span>
+    </div>
+    <div id="aConfirm" class="confirm hidden"></div>
+    <div id="arcList" style="margin-top:8px"></div>
+  </div>
+  <div class="card hidden" id="arcDetailCard"><div id="arcDetail"></div></div>
+</main>
+
+<!-- ============================================================ 현장 통계 -->
+<main id="pageStat" class="one hidden">
+  <div class="card">
+    <h2>현장 통계 <span class="note" style="font-weight:400;margin:0">보관함 작성본 + 이 PC의 과거 제출본</span></h2>
+    <div class="stat" id="stTot"></div>
+    <div class="grid" style="margin-top:12px">
+      <label class="f">업체·신청인<select id="stVendor"><option value="">전체</option></select></label>
+      <label class="f">업무<select id="stKind"><option value="">전체</option><option value="수집허가 신청">수집허가 신청</option><option value="증명신청">증명신청</option></select></label>
+      <label class="f">현장·허가번호<input type="text" id="stQ" placeholder="일부만 입력"></label>
+      <label class="f">&nbsp;<a class="btn sub" id="stXlsx" href="/api/stats.xlsx">엑셀로 받기</a></label>
+    </div>
+    <div id="stList" class="scroll" style="margin-top:10px"></div>
+    <p class="note">수집 신청 중량과 증명서의 허가량·계근 합계는 각각 톤(t) 단위입니다. 과거 제출본은 엑셀에 기록된 값을 표시합니다.</p>
+  </div>
+</main>
+
+<!-- ============================================================ 자료 폴더 -->
+<main id="pageLib" class="one hidden">
+  <div class="card">
+    <h2>이 PC의 자료 폴더</h2>
+    <div id="libStat"></div>
+    <p class="note">과거 수집신청 작성본(위임장·조사서·자격증·신청인 칸), 업체별 원목생산업 등록증, 업체 도장 이미지를 이 폴더들에서 찾습니다. 비워 두면 바탕화면의 미이용·서류양식·에코에너지원 자료 폴더와 무이 폴더의 바로가기를 자동으로 씁니다.</p>
+    <label class="f">자료 폴더 (한 줄에 하나, 비우면 자동)<textarea id="libFolders" placeholder="C:\Users\...\Desktop\13.미이용 수집신청서"></textarea></label>
+    <div class="bar"><button class="btn" id="libSave">저장하고 다시 읽기</button><span class="busy" id="libBusy"></span></div>
+    <div class="note" id="libRoots"></div>
+  </div>
+</main>
+
+<!-- ============================================================ 원재료 입고 -->
+<main id="pageIntake" class="one hidden">
+  <div class="card">
+    <h2>원재료 입고 현황 <span id="inBadge"></span></h2>
+    <div class="bar" style="margin-top:0">
+      <div class="seg" id="inLedger" style="margin:0"><button data-v="demo">연습용 자료</button><button data-v="live">실제 자료</button></div>
+      <a class="btn sub small" id="inXlsx" href="/api/intake/export.xlsx">엑셀로 받기</a>
+      <button class="btn sub small hidden" id="inReset">연습용 자료 비우기</button>
+      <span class="note" id="inLedgerNote" style="margin:0"></span>
+    </div>
+    <div id="inResetConfirm" class="confirm hidden"></div>
+    <div class="tiles" id="inTiles"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">1</span>카스 계근 파일 선택</h2>
+    <div class="drop" id="inDrop"><b>카스에서 내보낸 계근 CSV 또는 엑셀(.xlsx, .xls) 사본을 끌어 놓으세요</b>
+      <div class="bar" style="justify-content:center;margin:14px 0 0"><button class="btn sub" id="inPick">파일 선택</button></div>
+      <input type="file" id="inFile" accept=".csv,.txt,.tsv,.xlsx,.xlsm,.xls" class="hidden">
+      <div class="note">계근 파일 사본을 읽고, 전표를 저장하면 선택한 자료에 반영합니다.</div>
+    </div>
+    <div id="inFileInfo"></div>
+    <span class="busy" id="inBusy"></span>
+  </div>
+
+  <div class="card hidden" id="inMapCard">
+    <h2><span class="n">2</span>열·단위 맞춤과 원본 미리보기</h2>
+    <div class="grid">
+      <label class="f">시트<select id="inSheet"></select></label>
+      <label class="f">머리글 행 번호<input type="number" id="inHeaderRow" min="1" step="1"></label>
+    </div>
+    <div id="inMapNotes"></div>
+    <h3 class="sub">전표를 구분하고 중량을 읽는 열 (* 는 꼭 필요)</h3>
+    <div class="mapgrid" id="inMapMain"></div>
+    <details style="margin-top:12px"><summary class="note" style="cursor:pointer">함께 남길 열 (계근시각·납품업체·소재지·품목 등)</summary><div class="mapgrid" id="inMapMore" style="margin-top:10px"></div></details>
+    <h3 class="sub">원본 앞부분 <span class="note" style="font-weight:400">(왼쪽 숫자는 원본 행 번호, 색칠한 줄이 머리글)</span></h3>
+    <div class="scroll" id="inRaw"></div>
+    <div class="bar" style="margin-top:14px"><button class="btn" id="inPreviewBtn">전표 판별하기</button><span class="note" style="margin:0">아직 저장하지 않습니다. 행마다 정상·중복·보류를 먼저 보여 줍니다.</span></div>
+  </div>
+
+  <div class="card hidden" id="inResCard">
+    <h2><span class="n">3</span>전표별 판별 결과</h2>
+    <div id="inResHead"></div>
+    <div class="chips" id="inChips"></div>
+    <div class="scroll" id="inResTable"></div>
+    <div id="inAcks"></div>
+    <div class="bar" style="margin-top:14px"><button class="btn" id="inCommitBtn">선택한 정상 전표 저장</button><span class="note" id="inCommitNote" style="margin:0"></span></div>
+  </div>
+
+  <div class="card hidden" id="inDoneCard">
+    <h2><span class="n">4</span>저장 결과</h2>
+    <div id="inDone"></div>
+  </div>
+
+  <div class="card">
+    <h2>입고 목록</h2>
+    <div class="bar" style="margin-top:0">
+      <div class="seg" id="inTabs" style="margin:0"><button data-v="tickets" class="on">확정 전표</button><button data-v="holds">보류</button><button data-v="batches">가져오기 기록</button></div>
+      <span id="inFilters" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input type="text" id="inQ" placeholder="전표번호·차량·업체·소재지" style="width:220px">
+        <span class="note" style="margin:0">영업일</span><input type="date" id="inFrom" style="width:150px"><span class="note" style="margin:0">부터</span><input type="date" id="inTo" style="width:150px"><span class="note" style="margin:0">까지</span>
+      </span>
+    </div>
+    <div class="scroll" id="inList"></div>
+    <p class="note" id="inListNote"></p>
+  </div>
+  <div class="card hidden" id="inDetailCard"><div id="inDetail"></div></div>
+</main>
+
+<!-- ============================================================ 새 화면(스크립트가 채움) -->
+<main id="pageAlloc" class="one hidden"><div id="alloc"></div></main>
+<main id="pageProd" class="one hidden"><div id="prod"></div></main>
+<main id="pageContract" class="one hidden"><div id="contract"></div></main>
+<main id="pageMgmt" class="one hidden"><div id="mgmt"></div></main>
+<main id="pageSettings" class="one hidden"><div id="settings"></div></main>
+</div>
+
+<div class="progress float hidden" id="progress" role="status"><span class="spin"></span><span class="t" id="progText"></span><span class="s" id="progSec"></span></div>
+<div id="toasts" aria-live="polite"></div>
+
+<div id="lock" class="hidden">
+  <div class="box">
+    <div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <h2>에코에너지원 통합관리</h2>
+    <p>비밀번호를 넣으면 화면이 열립니다. <span id="lockVer"></span></p>
+    <input type="password" id="lockPw" autocomplete="off" placeholder="비밀번호" aria-label="비밀번호">
+    <button class="btn" id="lockBtn">열기</button>
+    <div class="msg" id="lockMsg"></div>
+    <div class="hint" id="lockHint"></div>
+  </div>
+</div>
+
+<script src="/web/core.js"></script>
+<script src="/web/charts.js"></script>
+<script src="/web/forms.js"></script>
+<script src="/web/intake.js"></script>
+<script src="/web/ops.js"></script>
+<script src="/web/home.js"></script>
+<script>wireForms(); boot();</script>
+</body>
+</html>

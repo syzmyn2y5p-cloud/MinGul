@@ -1,0 +1,497 @@
+[
+ {
+  "key": "site",
+  "label": "임산물 소재지",
+  "group": "현장과 수집 신청인",
+  "scope": "common",
+  "type": "textarea"
+ },
+ {
+  "key": "authority",
+  "label": "수신기관장",
+  "group": "현장과 수집 신청인",
+  "scope": "common",
+  "type": "text"
+ },
+ {
+  "key": "mode",
+  "label": "수집 신청 구분",
+  "group": "현장과 수집 신청인",
+  "scope": "collect",
+  "type": "select",
+  "options": [
+   "신규허가",
+   "변경허가",
+   "변경신고"
+  ]
+ },
+ {
+  "key": "applicant",
+  "label": "수집 신청인 성명 또는 업체명",
+  "group": "현장과 수집 신청인",
+  "scope": "collect",
+  "type": "text"
+ },
+ {
+  "key": "representative",
+  "label": "수집 신청업체 대표자",
+  "group": "현장과 수집 신청인",
+  "scope": "collect",
+  "type": "text"
+ },
+ {
+  "key": "phone",
+  "label": "신청인 전화번호",
+  "group": "현장과 수집 신청인",
+  "scope": "collect",
+  "type": "text"
+ },
+ {
+  "key": "address",
+  "label": "신청인 주소",
+  "group": "현장과 수집 신청인",
+  "scope": "collect",
+  "type": "text"
+ },
+ {
+  "key": "applyDate",
+  "label": "수집 신청서 작성일",
+  "group": "현장과 수집 신청인",
+  "scope": "collect",
+  "type": "date"
+ },
+ {
+  "key": "harvestAuthority",
+  "label": "벌채 관할 지자체·국유림관리소",
+  "group": "벌채 허가·신고 및 산림사업",
+  "scope": "common",
+  "type": "text"
+ },
+ {
+  "key": "harvestNo",
+  "label": "벌채 허가·신고 또는 매각·사업 번호",
+  "group": "벌채 허가·신고 및 산림사업",
+  "scope": "common",
+  "type": "text"
+ },
+ {
+  "key": "harvestDate",
+  "label": "벌채 허가·신고 또는 매각·사업 일자",
+  "group": "벌채 허가·신고 및 산림사업",
+  "scope": "common",
+  "type": "date"
+ },
+ {
+  "key": "holder",
+  "label": "수허가자 또는 매수자",
+  "group": "벌채 허가·신고 및 산림사업",
+  "scope": "common",
+  "type": "text"
+ },
+ {
+  "key": "harvestFrom",
+  "label": "벌채 허가기간 시작일",
+  "group": "벌채 허가·신고 및 산림사업",
+  "scope": "collect",
+  "type": "date"
+ },
+ {
+  "key": "harvestTo",
+  "label": "벌채 허가기간 종료일",
+  "group": "벌채 허가·신고 및 산림사업",
+  "scope": "collect",
+  "type": "date"
+ },
+ {
+  "key": "purpose",
+  "label": "벌채목적",
+  "group": "벌채 허가·신고 및 산림사업",
+  "scope": "common",
+  "type": "select",
+  "options": [
+   "수확",
+   "수종갱신",
+   "숲가꾸기",
+   "산지개발",
+   "산림병해충 방제",
+   "도시숲·생활숲·가로수",
+   "산불 피해목",
+   "풍해·수해·설해 피해목",
+   "기타"
+  ]
+ },
+ {
+  "key": "workType",
+  "label": "작업종",
+  "group": "벌채 허가·신고 및 산림사업",
+  "scope": "common",
+  "type": "text"
+ },
+ {
+  "key": "species",
+  "label": "수종",
+  "group": "벌채 허가·신고 및 산림사업",
+  "scope": "common",
+  "type": "text"
+ },
+ {
+  "key": "harvestAreaM2",
+  "label": "벌채면적 (㎡)",
+  "group": "벌채 허가·신고 및 산림사업",
+  "scope": "collect",
+  "type": "number"
+ },
+ {
+  "key": "treeCount",
+  "label": "본수 (본)",
+  "group": "벌채 허가·신고 및 산림사업",
+  "scope": "common",
+  "type": "number"
+ },
+ {
+  "key": "collectAreaM2",
+  "label": "수집면적 (㎡)",
+  "group": "수집예정수량과 수집기간",
+  "scope": "common",
+  "type": "number"
+ },
+ {
+  "key": "standingVolume",
+  "label": "대상지 전체 입목축적 (㎥)",
+  "scope": "collect",
+  "group": "수집예정수량과 수집기간",
+  "type": "number"
+ },
+ {
+  "key": "plannedVolume",
+  "label": "미이용 수집예정 재적 (㎥)",
+  "group": "수집예정수량과 수집기간",
+  "scope": "collect",
+  "type": "number"
+ },
+ {
+  "key": "plannedTotalSource",
+  "label": "공문·조사서상 합계 (톤)",
+  "group": "수집예정수량과 수집기간",
+  "scope": "collect",
+  "type": "number"
+ },
+ {
+  "key": "plannedCon",
+  "label": "수집예정 침엽수 중량 (톤)",
+  "group": "수집예정수량과 수집기간",
+  "scope": "collect",
+  "type": "number"
+ },
+ {
+  "key": "plannedBroad",
+  "label": "수집예정 활엽수 중량 (톤)",
+  "group": "수집예정수량과 수집기간",
+  "scope": "collect",
+  "type": "number"
+ },
+ {
+  "key": "logVolume",
+  "label": "원목 생산예정량 (㎥)",
+  "group": "수집예정수량과 수집기간",
+  "scope": "cert",
+  "type": "number"
+ },
+ {
+  "key": "planFrom",
+  "label": "예정 수집 시작일",
+  "group": "수집예정수량과 수집기간",
+  "scope": "collect",
+  "type": "date"
+ },
+ {
+  "key": "planTo",
+  "label": "예정 수집 종료일",
+  "group": "수집예정수량과 수집기간",
+  "scope": "collect",
+  "type": "date"
+ },
+ {
+  "key": "changeReason",
+  "label": "별도 수집 또는 변경 사유",
+  "group": "수집예정수량과 수집기간",
+  "scope": "collect",
+  "type": "textarea"
+ },
+ {
+  "key": "changeDetails",
+  "label": "변경 내용",
+  "group": "수집예정수량과 수집기간",
+  "scope": "collect",
+  "type": "textarea"
+ },
+ {
+  "key": "permitNo",
+  "label": "수집 승인번호",
+  "group": "관청이 발급한 수집허가증",
+  "scope": "cert",
+  "type": "text"
+ },
+ {
+  "key": "permitDate",
+  "label": "수집 승인일자",
+  "group": "관청이 발급한 수집허가증",
+  "scope": "cert",
+  "type": "date"
+ },
+ {
+  "key": "permitEnd",
+  "label": "허가증상 수집기간 종료일",
+  "group": "관청이 발급한 수집허가증",
+  "scope": "cert",
+  "type": "date"
+ },
+ {
+  "key": "permitPlannedTotal",
+  "label": "허가증 기재 수집예정중량 (톤)",
+  "group": "관청이 발급한 수집허가증",
+  "scope": "cert",
+  "type": "number"
+ },
+ {
+  "key": "certApplicant",
+  "label": "증명 신청인 성명 또는 업체명",
+  "group": "증명서 발급신청인",
+  "scope": "cert",
+  "type": "text"
+ },
+ {
+  "key": "certRepresentative",
+  "label": "증명 신청업체 대표자",
+  "group": "증명서 발급신청인",
+  "scope": "cert",
+  "type": "text"
+ },
+ {
+  "key": "certPhone",
+  "label": "증명 신청인 전화번호",
+  "group": "증명서 발급신청인",
+  "scope": "cert",
+  "type": "text"
+ },
+ {
+  "key": "certDate",
+  "label": "증명 발급신청서 작성일",
+  "group": "증명서 발급신청인",
+  "scope": "cert",
+  "type": "date"
+ },
+ {
+  "key": "certAddress",
+  "label": "증명 신청인 주소",
+  "group": "증명서 발급신청인",
+  "scope": "cert",
+  "type": "text"
+ },
+ {
+  "key": "actualFrom",
+  "label": "실제 수집 시작일",
+  "group": "차수별 실제 수집량",
+  "scope": "cert",
+  "type": "date"
+ },
+ {
+  "key": "actualTo",
+  "label": "실제 수집 종료일",
+  "group": "차수별 실제 수집량",
+  "scope": "cert",
+  "type": "date"
+ },
+ {
+  "key": "actualVolume",
+  "label": "실제 수집 재적 (㎥)",
+  "group": "차수별 실제 수집량",
+  "scope": "cert",
+  "type": "number"
+ },
+ {
+  "key": "actualTotalSource",
+  "label": "계측자료상 합계 (톤)",
+  "group": "차수별 실제 수집량",
+  "scope": "cert",
+  "type": "number"
+ },
+ {
+  "key": "actualCon",
+  "label": "실제 침엽수 원료 (톤)",
+  "group": "차수별 실제 수집량",
+  "scope": "cert",
+  "type": "number"
+ },
+ {
+  "key": "actualBroad",
+  "label": "실제 활엽수 원료 (톤)",
+  "group": "차수별 실제 수집량",
+  "scope": "cert",
+  "type": "number"
+ },
+ {
+  "key": "supplyCompany",
+  "label": "공급처 업체명",
+  "group": "공급처와 제품 생산가능량",
+  "scope": "cert",
+  "type": "text"
+ },
+ {
+  "key": "supplyRepresentative",
+  "label": "공급처 대표자",
+  "group": "공급처와 제품 생산가능량",
+  "scope": "cert",
+  "type": "text"
+ },
+ {
+  "key": "supplyPhone",
+  "label": "공급처 전화번호",
+  "group": "공급처와 제품 생산가능량",
+  "scope": "cert",
+  "type": "text"
+ },
+ {
+  "key": "pelletT",
+  "label": "목재펠릿 생산가능량 (톤)",
+  "group": "공급처와 제품 생산가능량",
+  "scope": "cert",
+  "type": "number"
+ },
+ {
+  "key": "chipT",
+  "label": "목재칩 생산가능량 (톤)",
+  "group": "공급처와 제품 생산가능량",
+  "scope": "cert",
+  "type": "number"
+ },
+ {
+  "key": "certReceipt",
+  "label": "증명 신청 접수번호",
+  "group": "접수 및 증명서 발급 기록",
+  "scope": "cert",
+  "type": "text"
+ },
+ {
+  "key": "certReceiptDate",
+  "label": "증명 신청 접수일",
+  "group": "접수 및 증명서 발급 기록",
+  "scope": "cert",
+  "type": "date"
+ },
+ {
+  "key": "certIssuedNo",
+  "label": "증명서 발급번호",
+  "group": "접수 및 증명서 발급 기록",
+  "scope": "cert",
+  "type": "text"
+ },
+ {
+  "key": "certIssuedDate",
+  "label": "증명서 발급일",
+  "group": "접수 및 증명서 발급 기록",
+  "scope": "cert",
+  "type": "date"
+ },
+ {
+  "key": "certIssuer",
+  "label": "증명서 발급기관",
+  "group": "접수 및 증명서 발급 기록",
+  "scope": "cert",
+  "type": "text"
+ },
+ {
+  "key": "certIssuedT",
+  "label": "증명서 기재 원료 중량 (톤)",
+  "group": "접수 및 증명서 발급 기록",
+  "scope": "cert",
+  "type": "number"
+ },
+ {
+  "key": "surveyDate",
+  "label": "조사서 작성일",
+  "type": "date",
+  "group": "조사서 작성 정보",
+  "scope": "collect"
+ },
+ {
+  "key": "surveyor",
+  "label": "실제 조사서 작성자",
+  "type": "text",
+  "group": "조사서 작성 정보",
+  "scope": "collect"
+ },
+ {
+  "key": "surveyLicense",
+  "label": "작성자 자격번호",
+  "type": "text",
+  "group": "조사서 작성 정보",
+  "scope": "collect"
+ },
+ {
+  "key": "contractDate",
+  "label": "공급계약 체결일",
+  "type": "date",
+  "group": "공급계약 정보",
+  "scope": "cert"
+ },
+ {
+  "key": "collectorCompany",
+  "label": "계약서상 수집업체",
+  "type": "text",
+  "group": "공급계약 정보",
+  "scope": "cert"
+ },
+ {
+  "key": "collectorRep",
+  "label": "계약서상 수집자 대표",
+  "type": "text",
+  "group": "공급계약 정보",
+  "scope": "cert"
+ },
+ {
+  "key": "collectorAddress",
+  "label": "계약서상 수집자 주소",
+  "type": "text",
+  "group": "공급계약 정보",
+  "scope": "cert"
+ },
+ {
+  "key": "collectorReg",
+  "label": "수집업체 사업자등록번호",
+  "type": "text",
+  "group": "공급계약 정보",
+  "scope": "cert"
+ },
+ {
+  "key": "supplyAddress",
+  "label": "계약서상 공급처 주소",
+  "type": "text",
+  "group": "공급계약 정보",
+  "scope": "cert"
+ },
+ {
+  "key": "supplyReg",
+  "label": "공급처 사업자등록번호",
+  "type": "text",
+  "group": "공급계약 정보",
+  "scope": "cert"
+ },
+ {"key":"landType","label":"조사서 지목","type":"text","scope":"collect","group":"수집예정수량 조사"},
+ {"key":"treeAge","label":"조사서 임령","type":"text","scope":"collect","group":"수집예정수량 조사"},
+ {"key":"meanDbh","label":"평균 가슴높이 지름 (cm)","type":"number","scope":"collect","group":"수집예정수량 조사"},
+ {"key":"meanHeight","label":"평균 수고 (m)","type":"number","scope":"collect","group":"수집예정수량 조사"},
+ {"key":"surveyorGrade","label":"조사자 자격 등급","type":"text","scope":"collect","group":"수집예정수량 조사"},
+ {"key":"distributorCompany","label":"계약서상 유통자 업체명","type":"text","scope":"cert","group":"공급계약 정보"},
+ {"key":"distributorReg","label":"유통자 사업자등록번호","type":"text","scope":"cert","group":"공급계약 정보"},
+ {"key":"distributorAddress","label":"계약서상 유통자 주소","type":"text","scope":"cert","group":"공급계약 정보"},
+ {"key":"distributorRep","label":"계약서상 유통자 대표자","type":"text","scope":"cert","group":"공급계약 정보"},
+ {"key": "harvestPeriodText", "label": "허가기간 원문", "type": "text", "scope": "collect", "group": "신청서 원문 표기"},
+ {"key": "planPeriodText", "label": "수집예정기간 원문", "type": "text", "scope": "collect", "group": "신청서 원문 표기"},
+ {"key": "applyDateText", "label": "수집 신청일 원문", "type": "text", "scope": "collect", "group": "신청서 원문 표기"},
+ {"key": "harvestVolume", "label": "벌채 허가·신고 재적 (㎥)", "scope": "collect", "group": "벌채 허가·신고 및 산림사업", "type": "number"},
+ {"key":"grantor","label":"위임자 성명·업체명","scope":"collect","group":"위임장","type":"text"},
+ {"key":"grantorRepresentative","label":"위임자 대표자","scope":"collect","group":"위임장","type":"text"},
+ {"key":"grantorAddress","label":"위임자 주소","scope":"collect","group":"위임장","type":"text"},
+ {"key":"surveyDateText","label":"조사서 작성월 원문","scope":"collect","group":"수집예정수량 조사","type":"text"}
+]

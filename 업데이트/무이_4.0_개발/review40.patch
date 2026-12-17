@@ -1,0 +1,1719 @@
+diff -ruN -x __pycache__ -x 양식원본 base/app/mui/autodraft333.py dev/app/mui/autodraft333.py
+--- base/app/mui/autodraft333.py	2026-12-15 10:32:49.753580378 +0000
++++ dev/app/mui/autodraft333.py	2026-12-15 16:15:56.827614788 +0000
+@@ -28,12 +28,44 @@
+     return child
+ 
+ 
++READER = '4.0'
++DEFAULT_FORM = '기본'
++
++
++def form_of(mode, name):
++    """4.0: 양식(업체) 폴더 이름 → (업체 키, 화면에 보일 양식 이름). 수집신고는 신청 업체, 증명신청은 거래처 양식이다.
++
++    이름이 ‘기본’이거나 등록 업체와 맞지 않으면 기본값(수집 전주원목, 증명 포레스트 신청·거래처 자동 판별)이다.
++    """
++    text = str(name or '')
++    hits = [] if text == DEFAULT_FORM else companies.find(text)
++    if mode == 'collect':
++        hits = [k for k in hits if companies.value(k, 'collect', 'applicant')]
++        if len(hits) == 1:
++            return hits[0], companies.label(hits[0]) + ' 양식'
++        return None, '기본 · 전주원목 양식'
++    hits = [k for k in hits if k != companies.FOREST]
++    if len(hits) == 1 and cert.find_sample(hits[0]):
++        return hits[0], '포레스트 신청 · ' + companies.label(hits[0]) + ' 양식'
++    return None, '포레스트 신청 · 거래처 자동 판별'
++
++
++def is_form_folder(folder):
++    """양식(업체) 폴더: 이름에 번지 숫자가 없고 ‘기본’이거나 등록 업체 이름인 폴더. 비어 있어도 현장으로 보지 않는다."""
++    if re.search(r'\d', folder.name):
++        return False
++    return folder.name == DEFAULT_FORM or bool(companies.find(folder.name))
++
++
+ def bundle_folder(folder):
+     """업체 묶음 폴더인지 본다. 이름에 번지 숫자가 없고, 바로 아래에 파일 없이 번지가 적힌 현장 폴더만 있을 때다."""
+     if re.search(r'\d', folder.name):
+         return []
+     children = [c for c in sorted(folder.iterdir())
+                 if not uploads.housekeeping(c.name) and c.name != '__MACOSX']
++    if is_form_folder(folder):
++        # 4.0: 양식 폴더 안의 폴더는 이름과 상관없이 모두 현장이다. 폴더 밖에 놓인 파일은 현황표에서 따로 알린다.
++        return [c for c in children if c.is_dir()] or [None]
+     if not children or not all(c.is_dir() and re.search(r'\d', c.name) for c in children):
+         return []
+     return children
+@@ -54,7 +86,12 @@
+             inner = []
+         if inner:
+             for child in inner:
+-                yield child, folder.name+'/'+child.name
++                if child is not None:
++                    yield child, folder.name+'/'+child.name
++            if is_form_folder(folder):
++                for stray in sorted(folder.iterdir()):
++                    if stray.is_file() and not uploads.housekeeping(stray.name):
++                        yield stray, None
+         else:
+             yield folder, folder.name
+ 
+@@ -75,9 +112,15 @@
+         failed = bool(getattr(doc, 'error', ''))
+         unknown = doc.group == 'other' and not doc.subtype
+         used = bool(doc.in_scope) and not copy and not failed
++        scope = str(getattr(doc, 'scope', '') or '')
++        fill = scope.startswith('빈칸 채움')
++        compare = scope.startswith('비교용')
++        used = used or (fill and not failed)
+         note = ('읽지 못함' if failed else '같은 파일 사본' if copy else
++                '빈칸 채움에 사용(수량 계산은 공문·기초자료 기준)' if fill else
++                '함께 넣은 작성자료 · 작성 뒤 비교에 사용' if compare else
+                 '이번 현장 자료가 아니라서 제외' if not doc.in_scope else
+-                '종류를 알 수 없음' if unknown else '')
++                '종류를 알 수 없어 기타자료로 첨부' if unknown else '')
+         out.append(dict(name=str(getattr(doc, 'name', ''))[:120], role=classify.GROUPS.get(doc.group, '기타자료'),
+                         used=used, note=note))
+     return out
+@@ -128,6 +171,7 @@
+         self.checked = ''
+         self.seen = None
+         self.mutex = threading.Lock()
++        self.batch = dict(running=False, total=0, done=0, started='', ended='', note='')   # 4.0 자동실행
+ 
+     def open_folder(self, kind):
+         if kind not in (*KINDS, 'result'):
+@@ -167,6 +211,7 @@
+             board=self.board()
+         except (OSError,ValueError):
+             board=dict(rows=[],loose=[],counts={},checked=self.checked,warning='자동 폴더를 열 수 없습니다.')
++        board['batch']=dict(self.batch)
+         return dict(enabled=self.base.is_dir(), active=self.working, board=board,
+                     waiting=len(self.waiting), warning=self.warning,
+                     items=[{k:x[k] for k in ('name','mode','at','message','count','state','id','pdf') if k in x}
+@@ -190,6 +235,8 @@
+                 key=mode+'/'+name
+                 last=states.get(key,{})
+                 row=dict(mode=mode,kind=kind,name=name,key=key,count=0,at=last.get('at',''),files=[],message='')
++                row['form']=form_of(mode,name.split('/')[0] if '/' in name else '')[1]
++                row['title']=name.split('/')[-1]
+                 try:
+                     local_child(inbox,folder)
+                     inputs=file_list(folder)
+@@ -223,6 +270,10 @@
+                         row.update(state='queued',message='작성 파일이 없어 다시 작성합니다.')
+                 audit=last.get('audit') or {}
+                 row['site']=audit.get('site') or ''
++                shown=not (inputs is not None and (not last or changed)) if inputs is not None else False
++                row['stats']={k:v for k,v in (audit.get('stats') or {}).items() if v is not None} if shown else {}
++                row['needs']=list(audit.get('needs') or [])[:12] if shown else []
++                row['vendor']=audit.get('vendor') or ''
+                 row['label']=labels[row['state']]
+                 rows.append(row)
+         counts={}
+@@ -346,6 +397,125 @@
+             self.working = ''
+             self.mutex.release()
+ 
++    def run_all(self, mode=None, force=False):
++        """4.0 자동실행: 자동 폴더의 현장을 지금 한꺼번에 작성한다. force면 이미 작성한 현장도 다시 쓴다. 화면은 바로 돌아오고 뒤에서 처리한다."""
++        if mode not in (None, '', *KINDS):
++            raise ValueError('자동실행할 서류 종류를 확인하세요.')
++        if self.batch.get('running'):
++            raise ValueError('이미 자동실행 중입니다. 현황표에서 진행 상태를 확인하세요.')
++        self.open_folder('result')
++        modes=[mode] if mode else list(KINDS)
++        self.batch=dict(running=True,total=0,done=0,started=datetime.now(KST).strftime('%Y-%m-%d %H:%M:%S'),ended='',note='준비 중')
++
++        def work():
++            try:
++                if not self.mutex.acquire(timeout=120):
++                    self.batch.update(note='다른 작성이 끝나지 않아 시작하지 못했습니다. 잠시 뒤 다시 눌러 주세요.')
++                    return
++                try:
++                    local_child(self.base.parent,self.base)
++                    local_child(self.store,self.meta).mkdir(parents=True,exist_ok=True)
++                    with exclusive(self.meta/'자동작성.lock') as ok:
++                        if not ok:
++                            self.batch.update(note='다른 창에서 처리 중입니다.')
++                            return
++                        self.only_modes=set(modes)
++                        self.force_all=bool(force)
++                        self.waiting={}
++                        self._process(lambda:True)          # 1회차: 대상 확인
++                        self.batch.update(total=len(self.waiting),note='작성 중')
++                        self._process(lambda:True)          # 2회차: 작성
++                        self.batch.update(note='끝났습니다.')
++                except Exception as exc:
++                    self.batch.update(note='자동실행 중 오류 · '+type(exc).__name__)
++                finally:
++                    self.only_modes=None
++                    self.force_all=False
++                    self.working=''
++                    self.mutex.release()
++            finally:
++                self.batch.update(running=False,ended=datetime.now(KST).strftime('%Y-%m-%d %H:%M:%S'))
++        threading.Thread(target=work,daemon=True,name='eco-run-all').start()
++        return dict(ok=True,status=self.status())
++
++    def skeleton(self):
++        """4.0: 자동 폴더의 기본 구성을 만든다. 수집신고·증명신청 아래에 ‘기본’과 업체별 양식 폴더. 이미 있는 것은 그대로 둔다."""
++        self.open_folder('result')
++        made=[]
++        plan={'collect':[DEFAULT_FORM]+[k for k in companies.COMPANIES if companies.value(k,'collect','applicant') and k!=companies.FOREST],
++              'cert':[DEFAULT_FORM]+[k for k in companies.COMPANIES if k!=companies.FOREST and cert.find_sample(k)]}
++        for mode,names in plan.items():
++            inbox=local_child(self.base,self.base/KINDS[mode])
++            for name in names:
++                target=inbox/name
++                if not target.exists():
++                    local_child(inbox,target).mkdir()
++                    made.append(KINDS[mode]+'/'+name)
++        guide=self.base/'넣는 방법.txt'
++        if not guide.exists():
++            guide.write_text('\r\n'.join([
++                '에코에너지원 자동 폴더 넣는 방법',
++                '',
++                '1. 수집신고 또는 증명신청 폴더 안의 양식 폴더를 고릅니다.',
++                '   - 기본 : 수집신고는 전주원목 양식, 증명신청은 포레스트 신청(거래처는 자료에서 자동 판별)',
++                '   - 업체 이름 폴더 : 그 업체 양식으로 작성합니다.',
++                '2. 양식 폴더 안에 현장 이름으로 폴더를 만들고, 그 현장의 파일을 모두 넣습니다.',
++                '   - 수집신고 : 지자체 공문(신고수리증·허가증 포함), 기초자료(소반·재적·본수)',
++                '   - 증명신청 : 수집허가 공문·수집신청 서류, 계근 자료, 사진(위성 = 반출 전, 드론 = 반출 후), 세금계산서',
++                '3. 통합 OS의 자동화 센터에서 [자동실행]을 누르면 넣어 둔 현장을 한꺼번에 작성합니다.',
++                '4. 결과는 작성결과 폴더와 자동화 센터의 현황표에서 확인합니다.',
++                '',
++                '파일 이름은 자유입니다. 내용으로 종류를 읽습니다.']),'utf-8-sig')
++            made.append(guide.name)
++        return dict(ok=True,made=made,status=self.status())
++
++    def sheet(self):
++        """4.0: 현황표 엑셀. 자동 폴더의 현장 전부와 상태·주요 수치·확인할 항목."""
++        import io
++        from openpyxl import Workbook
++        from openpyxl.styles import Alignment, Font, PatternFill, Border, Side
++        board=self.board()
++        wb=Workbook()
++        ws=wb.active
++        ws.title='자동작성 현황표'
++        head=['구분','양식','현장 폴더','읽은 현장','상태','파일 수','쓴 파일','제외 파일','벌채 본수','수집 예정량(t)','공문 허가량(t)','계근량(t)',
++              '허가(승인)번호','확인할 항목','안내','작성 시각']
++        ws.append(['에코에너지원 자동작성 현황표 · '+datetime.now(KST).strftime('%Y-%m-%d %H:%M')])
++        ws.append(head)
++        thin=Side(style='thin',color='9AA5B1')
++        for row in board['rows']:
++            st=row.get('stats') or {}
++            files=row.get('files') or []
++            ws.append([row['kind'],row.get('form',''),row.get('title') or row['name'],row.get('site',''),row['label'],row['count'],
++                       sum(1 for f in files if f.get('used') is True) if row.get('read') else None,
++                       ', '.join(f['name'] for f in files if f.get('used') is False)[:300] if row.get('read') else '',
++                       st.get('fellingCount'),st.get('collectTotalT'),st.get('approvedTotalT'),st.get('weighTotalT'),
++                       st.get('approvalNo') or st.get('permitNo') or '',', '.join(row.get('needs') or []),row.get('message',''),row.get('at','')])
++        widths=[10,26,46,34,11,8,8,30,11,13,13,11,20,40,60,18]
++        for i,w in enumerate(widths,1):
++            ws.column_dimensions[ws.cell(row=2,column=i).column_letter].width=w
++        ws['A1'].font=Font(bold=True,size=13)
++        for c in ws[2]:
++            c.font=Font(bold=True,color='FFFFFF')
++            c.fill=PatternFill('solid',fgColor='334862')
++            c.alignment=Alignment(horizontal='center',vertical='center')
++            c.border=Border(left=thin,right=thin,top=thin,bottom=thin)
++        for r in ws.iter_rows(min_row=3,max_row=ws.max_row):
++            for c in r:
++                number=isinstance(c.value,(int,float))
++                c.alignment=Alignment(horizontal='right' if number else 'center' if c.column in (1,5,16) else 'left',vertical='center',
++                                      shrink_to_fit=number,wrap_text=c.column in (8,14,15))
++                c.border=Border(left=thin,right=thin,top=thin,bottom=thin)
++                if number and c.column in (10,11,12):
++                    c.number_format='#,##0.00'
++                elif number:
++                    c.number_format='#,##0'
++        ws.freeze_panes='A3'
++        ws.auto_filter.ref=f'A2:P{max(2,ws.max_row)}'
++        out=io.BytesIO()
++        wb.save(out)
++        return out.getvalue(),'자동작성 현황표 '+datetime.now(KST).strftime('%Y%m%d-%H%M')+'.xlsx'
++
+     def tick(self, owner=lambda:True):
+         if not self.base.is_dir() or not self.mutex.acquire(False):
+             return
+@@ -368,6 +538,8 @@
+         self.warning=''
+         found=set()
+         queue=[]
++        only=getattr(self,'only_modes',None)
++        force=getattr(self,'force_all',False)
+         for mode,kind in KINDS.items():
+             inbox=self.base/kind
+             if not inbox.is_dir():
+@@ -379,6 +551,10 @@
+                     continue
+                 key=mode+'/'+name
+                 previous=states.get(key,{})
++                if only is not None and mode not in only:
++                    if previous:
++                        found.add(key)
++                    continue
+                 try:
+                     local_child(inbox,folder)
+                     inputs=file_list(folder)
+@@ -394,12 +570,16 @@
+                          (self.base/previous['output']/previous['file']).is_file())
+                 # 구버전에서 미완료로 남았거나 필수 근거가 빠진 현장만 판독기를 교체한 뒤 한 번 다시 읽는다.
+                 stats=(previous.get('audit') or {}).get('stats') or {}
+-                old_gap=previous.get('reader')!='3.4.6' and (
++                old_gap=previous.get('reader')!=READER and (
+                     previous.get('state') in ('error','check') or
+                     mode=='cert' and (any(k in stats and not stats[k] for k in ('permitDate','permitNo','fellingCount','collectAreaM2'))
+                                       or not stats.get('approvalNo') or stats.get('weighTotalT') is None
+                                       or stats.get('approvedTotalT') is None) or
+                     mode=='collect' and (stats.get('collectTotalT') is None or any(k in stats and not stats[k] for k in ('fellingCount','fellingAreaM2'))))
++                if force and key in getattr(self,'_forced',set()):
++                    old_gap=False
++                elif force:
++                    old_gap=True
+                 if not old_gap and sig==previous.get('sig') and (present or
+                         (previous.get('state')=='error' and time.time()<previous.get('retry',0))):
+                     self.waiting.pop(key,None)
+@@ -415,7 +595,7 @@
+             self.working=name
+             self.seen=None
+             old_vendor=states.get(key,{}).get('vendor')
+-            row=dict(mode=mode,name=name,sig=sig,count=len(inputs),vendor=old_vendor,reader='3.4.6',inputs=stamp(inputs))
++            row=dict(mode=mode,name=name,sig=sig,count=len(inputs),vendor=old_vendor,reader=READER,inputs=stamp(inputs))
+             try:
+                 with tempfile.TemporaryDirectory(prefix='eco-autodraft-',ignore_cleanup_errors=True) as tmp:
+                     if self._signature(mode,file_list(folder),old_vendor)!=sig:
+@@ -440,6 +620,12 @@
+             states[key]=row
+             self._save(states)
+             self.waiting.pop(key,None)
++            if force:
++                self._forced=getattr(self,'_forced',set())|{key}
++            if self.batch.get('running'):
++                self.batch['done']=self.batch.get('done',0)+1
++        if force and not queue:
++            self._forced=set()
+         self.checked=datetime.now(KST).strftime('%Y-%m-%d %H:%M:%S')
+ 
+     def _generate(self,tmp,folder,mode,inputs):
+@@ -459,6 +645,12 @@
+         applicant=pref if pref and pref!='auto' and companies.get(pref) else None
+         # 폴더명·파일명에 남은 회차는 이번 신청의 차수를 지정하지 않는다.
+         args=dict(mode=mode,applicant=applicant,batch='',store_root=str(self.store))
++        # 4.0: 양식(업체) 폴더에 넣은 현장은 그 업체 양식으로 작성한다.
++        form=form_of(mode,label.split('/')[0] if '/' in label else '')[0]
++        if form and mode=='collect':
++            args['applicant']=form
++        elif form:
++            args['vendor']=form
+         analysis=pipeline.analyze(session['files'],**args)
+         try:
+             self.seen=roles(analysis)
+@@ -531,7 +723,7 @@
+         if weight.get('seen') is not None:info.append(info_weight)
+         if result.get('copies'):
+             info.append('동일 사본 '+str(result['copies'])+'건 중복 집계 방지')
+-        return dict(state='check' if notes else 'ready',count=result.get('inputCount',0),reader='3.4.6',
++        return dict(state='check' if notes else 'ready',count=result.get('inputCount',0),reader=READER,
+                     id=uuid.uuid4().hex, file=src.name,hash=hashlib.sha256(src.read_bytes()).hexdigest(),
+                     pdf=bool(result.get('pdfPath')),files=result.get('files') or [],
+                     audit=dict(site=result.get('site'), vendor=result.get('vendor'), batch=result.get('batch'),
+diff -ruN -x __pycache__ -x 양식원본 base/app/mui/automation34.py dev/app/mui/automation34.py
+--- base/app/mui/automation34.py	2026-12-15 10:32:49.753653371 +0000
++++ dev/app/mui/automation34.py	2026-12-15 16:15:56.826603109 +0000
+@@ -9,12 +9,11 @@
+  'forms':('수집신고·증명 결과 확인','변경'),
+  'morning':('전일 입고·마감 재고','07:00'),
+  'agenda':('일정·계약·수금 예정','08:00'),
+- 'dev':('개발 요청 준비','09:00'),
+  'tickets':('계근 신규 전표','매시간'),
+  'settle':('납품·정산·수금 확인','16:30'),
+  'journal':('오전·오후 업무일지','17:30'),
+- 'verify':('프로그램 변경분 검토','22:00'),
+- 'backup':('백업·누락 작업 확인','23:00')}
++ 'backup':('백업 확인','23:00')}
++REMOVED=('dev','verify')   # 4.0에서 없앤 업무. 저장된 설정에서도 뺀다. 지난 실행 결과 파일은 지우지 않는다.
+ GATED={'morning','agenda','tickets','settle'}
+ DAILY=('tickets','morning','forms','agenda','settle','journal')
+ TOOLS={'eco_receipts':'입고','eco_stock':'재고','eco_cash_plan':'수금계획'}
+@@ -109,6 +108,13 @@
+                     else:s=dict(jobs=[task(k) for k in JOBS],runs=[],sent=[],agents={},draft='',stopped=False)
+                     before=pack(s)
+                     # 기존 설정의 정식 업무명만 이전한다. 사용자 지정 이름과 저장 파일명은 그대로 둔다.
++                    gone={j['id'] for j in s['jobs'] if j.get('kind') in REMOVED}
++                    if gone:
++                        s['jobs']=[j for j in s['jobs'] if j['id'] not in gone]
++                        for x in s['sent']:
++                            if x.get('job') in gone and x.get('status') in ('인계 대기','예약 대기'):x['status']='취소'
++                    for j in s['jobs']:
++                        if j.get('kind')=='backup' and j.get('name')=='백업·누락 작업 확인':j['name']=JOBS['backup'][0]
+                     for j in s['jobs']:
+                         if j.get('kind')=='tickets' and j.get('name')=='카스 신규 전표':
+                             j['name']=JOBS['tickets'][0]
+diff -ruN -x __pycache__ -x 양식원본 base/app/mui/cert.py dev/app/mui/cert.py
+--- base/app/mui/cert.py	2026-12-15 10:32:49.766466447 +0000
++++ dev/app/mui/cert.py	2026-12-15 16:11:03.605928550 +0000
+@@ -982,6 +982,11 @@
+         book.save(str(out_path))
+         from .paper_style import polish
+         polish(out_path, 'cert')
++        try:
++            from . import style40
++            style40.finish(out_path, 'cert', [self.site_text(), getattr(self.parcel, 'display', lambda: '')() if getattr(self, 'parcel', None) else ''])
++        except Exception as exc:  # noqa: BLE001
++            self.L.note(f'마지막 서식 손질(셀에 맞춤·회색)을 건너뛰었습니다({type(exc).__name__}).', '서식')
+         return out_path
+ 
+     # ------------------------------------------------------------ layout helpers
+diff -ruN -x __pycache__ -x 양식원본 base/app/mui/cert_layout.py dev/app/mui/cert_layout.py
+--- base/app/mui/cert_layout.py	2026-12-15 10:32:49.754124444 +0000
++++ dev/app/mui/cert_layout.py	2026-12-15 16:11:03.613928550 +0000
+@@ -244,6 +244,18 @@
+         page.set(ref, value or None)
+     if not value:
+         return
++    # 4.0: 소재지는 줄바꿈하지 않고 ‘셀에 맞춤’으로 한 칸에 다 넣는다.
++    cell = page.cells()[ref]
++    cache = page.book.__dict__.setdefault('_photo_address_styles', {})
++    key = cell.get('s'), 'fit40'
++    if key not in cache:
++        cache[key] = str(page.book.xf_variant(cell.get('s'), horizontal='center', vertical='center', indent='0',
++                                              relativeIndent=None, textRotation='0', justifyLastLine=None,
++                                              wrapText=None, shrinkToFit='1'))
++    cell.set('s', cache[key])
++    page.dirty = True
++    page.book.touched.add(page.name)
++    return
+     _, left = parse_ref(ref)
+     right = next((last for start, col, _, last in page.merged
+                   if start == row and col == left), left)
+diff -ruN -x __pycache__ -x 양식원본 base/app/mui/collect.py dev/app/mui/collect.py
+--- base/app/mui/collect.py	2026-12-15 10:32:49.756231532 +0000
++++ dev/app/mui/collect.py	2026-12-15 16:11:03.613882334 +0000
+@@ -1372,6 +1372,8 @@
+         self._overrides(OVERRIDE_EARLY)
+         from . import field346
+         field346.resolve(self)
++        from . import fill40
++        fill40.early(self)
+         if self.name_doubt:
+             fh = L.facts.get('holder')
+             if fh is not None and fh.status == '직접입력':
+@@ -1460,6 +1462,9 @@
+         if not purpose and get('contractPurpose'):
+             purpose = get('contractPurpose')
+             psrc, how = L.facts['contractPurpose'].sources[0], '공사계약서 사업명'
++        hint40 = getattr(self, '_fill40', {}).get('purpose')
++        if not purpose and hint40:
++            purpose, psrc, how = hint40                    # 4.0: 모두베기 뒤 다른 수종 식재 계획 → 수종갱신
+         if not purpose and self.fire_damage != self.pine_wilt:
+             purpose = '산불 피해목' if self.fire_damage else '산림병해충 방제'
+             psrc = L.facts['fireDamage' if self.fire_damage else 'pineWilt'].sources[0]
+@@ -2056,6 +2061,12 @@
+         book.save(str(out_path))
+         from .paper_style import polish
+         polish(Path(out_path), 'collect')
++        try:
++            from . import style40
++            sites = [L.get('site'), self.site_text(), self.site_cell()] + [cp.get('site40') for cp in (self.comps or [])]
++            style40.finish(out_path, 'collect', [s for s in sites if s])
++        except Exception as exc:  # noqa: BLE001
++            L.note(f'마지막 서식 손질(셀에 맞춤)을 건너뛰었습니다({type(exc).__name__}).', '서식')
+         return out_path
+ 
+     def srow(self, r):
+@@ -2740,7 +2751,8 @@
+             r = 12 + k
+             sr = self._sref(cp['sheet'])
+             q = book[cp['sheet']]
+-            s.set(f'B{r}', f'{site} ({cp["label"]})' if site else f'({cp["label"]})')
++            site_k = cp.get('site40') or site                # 4.0: 소반마다 필지가 다르면 야장의 소재지
++            s.set(f'B{r}', f'{site_k} ({cp["label"]})' if site_k else f'({cp["label"]})')
+             s.set(f'F{r}', cp.get('jimok') or jimok)
+             s.set(f'H{r}', cp.get('standHa') or cp.get('areaHa'))
+             s.set(f'J{r}', cp.get('age'))
+@@ -2871,6 +2883,10 @@
+             rule, why = 'all', '산불피해목 벌채 근거'
+         elif is_pine:
+             rule, why = 'pine', '공문·야장의 재선충 방제 또는 감염목 처리 근거'
++        elif getattr(self, '_pine_chip40', None):
++            rule, why = 'pine', '공문·기초자료의 소나무류 파쇄 처리 조건(소나무류는 원목까지 수집 대상)'
++            self.L.note('소나무류를 파쇄해 처리하라는 조건이 있어 소나무류는 주산물까지 수집량에 넣었습니다(' + self._pine_chip40.label()
++                        + '). 다르게 하려면 수집 기준을 직접 고르세요.', '산식')
+         else:
+             rule, why = 'none', '일반 벌채'
+         self._pdf_basis = None
+diff -ruN -x __pycache__ -x 양식원본 base/app/mui/collect_extract.py dev/app/mui/collect_extract.py
+--- base/app/mui/collect_extract.py	2026-12-15 10:32:49.767388562 +0000
++++ dev/app/mui/collect_extract.py	2026-12-15 16:01:28.396068082 +0000
+@@ -1705,9 +1705,14 @@
+ 
+ # ---------------------------------------------------------------- 표준지재적조서 (PDF, 글자 위치로 표 읽기)
+ def _cellnum(text):
+-    """표 칸 글자를 숫자로: ‘0 .093 1’ → 0.0931, ‘1 6’ → 16."""
++    """표 칸 글자를 숫자로: ‘0 .093 1’ → 0.0931, ‘1 6’ → 16, ‘0 ● 1250’ → 0.1250."""
+     t = re.sub(r'\s+', '', str(text or '')).replace('O', '0').replace('o', '0').replace('l', '1').replace('I', '1')
+     t = t.strip('|[]')
++    # 4.0: 글자층이 소수점을 다른 기호로 적거나 빠뜨린 칸(0●1250, 05588)
++    t = re.sub(r'(?<=\d)[●•·˙ㆍ∙—–－_,:;\'’‘]+(?=\d)', '.', t)
++    t = re.sub(r'\.{2,}', '.', t)
++    if re.fullmatch(r'0\d{4}', t):
++        t = '0.' + t[1:]
+     if re.fullmatch(r'\d+', t):
+         return int(t)
+     if re.fullmatch(r'\d*\.\d+', t):
+@@ -1715,35 +1720,64 @@
+     return None
+ 
+ 
++def _merge_cells(runs, gap=9.0):
++    """4.0: 글자층이 한 칸을 여러 조각으로 나눠 적은 것을 칸 단위로 다시 붙인다. (x0, x1, 글자)"""
++    cells = []
++    for r in sorted(runs, key=lambda r: r[0]):
++        if cells and r[0] - cells[-1][1] <= gap:
++            if r[2] <= cells[-1][1] + 0.5 and compact(r[4]) and compact(r[4]) in compact(cells[-1][2]):
++                continue                                   # 같은 자리에 겹쳐 적힌 조각
++            cells[-1][1] = max(cells[-1][1], r[2])
++            cells[-1][2] += ' ' + r[4]
++        else:
++            cells.append([r[0], r[2], r[4]])
++    return cells
++
++
++def _plot_label(lc):
++    """‘임소반 : 1-0 1-0’이 ‘1-01-0’처럼 붙어 읽혀도 임반-보조임반-소반(-보조소반)으로 읽는다."""
++    head = lc.split('조사')[0].split('면적')[0]
++    nums = re.findall(r'(\d+)[—–\-~_]+(\d+)', head)
++    if len(nums) >= 2:
++        a, b, c, d = int(nums[0][0]), int(nums[0][1]), int(nums[1][0]), int(nums[1][1])
++    else:
++        m = re.search(r'(\d+)[—–\-~_]+(\d)(\d+)[—–\-~_]+(\d+)', head)
++        if not m:
++            return None
++        a, b, c, d = (int(x) for x in m.groups())
++    return f'{a}-{b}-{c}' + (f'-{d}' if d else '')
++
++
+ def _plot_page(page):
+     """표준지재적조서 한 쪽: 수종, 표준지면적, 면적, 측정행(경급·수고·본수·단재적·재적), 계."""
+     lines = page.get('lines') or []
+     c = compact(page.get('text') or '')
+     if '단재적' not in c or not ('경급' in c or '표준' in c) or '제거량산출서' in c:
+         return None
+-    info = dict(rows=[], species=None, plotM2=None, areaHa=None, label=None, total=None, haVol=None, totalVol=None)
++    info = dict(rows=[], species=None, plotM2=None, areaHa=None, label=None, total=None, haVol=None, totalVol=None, lost=[])
+     width = page.get('width') or 595.0
+     for l in lines:
+         lc = compact(l['text'])
+         m = re.search(r'수종+:?([가-힣]{2,8})$', lc)
+         if m and not info['species'] and m[1] not in ('본수재적', '재적', '본수'):
+             info['species'] = m.group(1)
+-        m = re.search(r'표준.{0,8}면적(?:\(\d+%\))?:?(\d{2,5}(?:\.\d+)?|0\.\d+)', lc)
+-        if m and not info['plotM2']:
+-            v = float(m.group(1))
+-            info['plotM2'] = v * 10000 if v < 1 else v
+-        m = re.search(r'면적+:?(\d{1,3}\.\d{1,4})(?:ha)?', lc)
+-        if m and '표준' not in lc and not info['areaHa']:
++        rest = lc
++        m = re.search(r'표준.{0,8}면적+적*(?:\(\d+%\))?[:：.]*(\d{2,5}(?:\.\d+)?|0\.\d+)(?:ha|㎡|m2)?', lc)
++        if m:
++            if not info['plotM2']:
++                v = float(m.group(1))
++                info['plotM2'] = v * 10000 if v < 1 else v
++            rest = lc[m.end():]                             # 같은 줄 오른쪽의 ‘면적 : 0.90ha’
++        m = re.search(r'면적+적*[:：.]*(\d{1,3}\.\d{1,4})(?:ha)?', rest)
++        if m and '표준' not in rest and not info['areaHa']:
+             info['areaHa'] = float(m.group(1))
+-        if ('소반' in lc or '임반' in lc) and not info['label']:
+-            nums = re.findall(r'(\d+)[—–\-~_]+(\d+)', lc.split('면적')[0])
+-            if len(nums) >= 2:
+-                info['label'] = f'{int(nums[0][0])}-{int(nums[0][1])}-{int(nums[1][0])}' + (f'-{int(nums[1][1])}' if int(nums[1][1]) else '')
++        if '반' in lc and not info['label'] and '경영계획' not in lc.split('조사')[0][-12:]:
++            info['label'] = _plot_label(lc)
+     # 표 줄: 맨 왼쪽 숫자가 경급(짝수 4~80)
+     cand = []
+     total = None
+     for l in lines:
+-        cells = [(r[0], r[2], _cellnum(r[4]), r[4]) for r in l['runs']]
++        cells = [(x0, x1, _cellnum(t), t) for x0, x1, t in _merge_cells(l['runs'])]
+         nums = [(x0, x1, v) for x0, x1, v, _ in cells if v is not None]
+         left = compact(''.join(t for x0, x1, v, t in cells if x0 < width * 0.2))
+         if left.startswith('계') or left.endswith('계'):
+@@ -1757,7 +1791,7 @@
+         first = min(nums)
+         if isinstance(first[2], int) and 4 <= first[2] <= 80 and first[2] % 2 == 0 and first[0] < width * 0.35:
+             cand.append((l['mid'], sorted(nums)))
+-    if len(cand) < 2:
++    if len(cand) < 2 and not (cand and total):
+         return None
+     # 열 자리: 단재적(0.xxxx) 칸의 x가 기준
+     unit_x = sorted(x0 for _, nums in cand for x0, x1, v in nums[1:] if isinstance(v, float) and v < 5 and x0 < width * 0.62)
+@@ -1765,6 +1799,7 @@
+         return None
+     ux = unit_x[0]
+     dx = min(nums[0][0] for _, nums in cand)
++    pending = []
+     for mid, nums in cand:
+         dbh = nums[0][2]
+         rest = nums[1:]
+@@ -1784,16 +1819,61 @@
+             n = vol / unit
+             if abs(n - round(n)) < 0.02 and round(n) >= 1:
+                 count = int(round(n))
+-        if not count or not height:
++        if not unit and not vol and not count and not height:
+             continue
+         ok = None
+-        if unit and vol:
++        if unit and vol and count:
+             ok = abs(count * unit - vol) <= 0.0006 * max(1, count)
+-        info['rows'].append(dict(dbh=dbh, height=height, count=count, unitVol=unit, vol=vol if vol is not None else (count * unit if unit else None), ok=ok))
++        row = dict(dbh=dbh, height=height, count=count, unitVol=unit, vol=vol, ok=ok)
++        info['rows'].append(row)
++        if not count:
++            pending.append(row)
++    # 4.0: 본수 칸이 안 읽힌 줄은 ‘계’ 본수에서 읽힌 줄을 뺀 나머지가 줄 수와 같을 때만 1본씩으로 본다.
++    if pending:
++        known = sum(r['count'] for r in info['rows'] if r['count'])
++        if total and total.get('count') and total['count'] - known == len(pending):
++            for r in pending:
++                r['count'] = 1
++                r['fromTotal'] = True
++        else:
++            info['lost'] += [r for r in pending]
++            info['rows'] = [r for r in info['rows'] if r['count']]
++    for r in info['rows']:
++        if r.get('vol') is None and r.get('unitVol'):
++            r['vol'] = r['count'] * r['unitVol']
+     info['total'] = total
+     return info if info['rows'] else None
+ 
+ 
++def _plot_heights(infos, ledger, name):
++    """4.0: 수고 칸이 안 읽힌 줄은 양식의 단재적표에서 (경급, 단재적)이 가리키는 수고가 하나일 때만 채운다."""
++    need = [(x, r) for x in infos for r in x['rows'] if not r.get('height')]
++    if not need:
++        return
++    lookup = {}
++    try:
++        from .templates333 import collect_template
++        path = collect_template()
++        lookup = forest_tables.unit_tables(path, path.stat().st_mtime_ns)
++    except Exception:
++        lookup = {}
++    for x, r in need:
++        hs = set()
++        if r.get('unitVol'):
++            hs = {h for _, dbh, h in lookup.get(round(r['unitVol'] * 10000), ()) if dbh == r['dbh']}
++        if len(hs) == 1:
++            r['height'] = hs.pop()
++            ledger.note(f"{name} {x['page']}쪽 {x['species']} 경급 {r['dbh']}: 수고 칸이 읽히지 않아 단재적 {r['unitVol']:.4f}에 해당하는 "
++                        f"수고 {r['height']}m로 적었습니다.", '판독')
++        else:
++            x['lost'].append(r)
++    for x in infos:
++        x['rows'] = [r for r in x['rows'] if r.get('height')]
++        if x['lost']:
++            ledger.note(f"{name} {x['page']}쪽 {x['species']}: 읽지 못해 수량표에 넣지 못한 줄이 {len(x['lost'])}개 있습니다(경급 "
++                        + ', '.join(str(r['dbh']) for r in x['lost']) + '). 원본과 대조하세요.', '판독')
++
++
+ def read_design_plots(doc, ledger):
+     """스캔본(글자층 있는 PDF)의 수종별 표준지재적조서를 읽어 소반 단위로 묶는다.
+ 
+@@ -1833,9 +1913,16 @@
+             found.append(info)
+     if not found:
+         return []
++    _plot_heights(found, ledger, name)
++    found = [x for x in found if x['rows']]
++    if not found:
++        return []
+     groups, order = {}, []
++    last = None
+     for info in found:
+-        key = info['label'] or '1-0-1'
++        # 4.0: 소반 표시가 안 읽힌 쪽은 바로 앞 쪽의 소반을 잇는다.
++        key = info['label'] or last or '1-0-1'
++        last = key
+         if key not in groups:
+             groups[key] = []
+             order.append(key)
+diff -ruN -x __pycache__ -x 양식원본 base/app/mui/fill40.py dev/app/mui/fill40.py
+--- base/app/mui/fill40.py	1970-01-01 00:00:00.000000000 +0000
++++ dev/app/mui/fill40.py	2026-12-15 16:06:06.116708516 +0000
+@@ -0,0 +1,354 @@
++"""4.0: 글자 사이가 벌어지거나 줄이 갈린 스캔 공문·허가증·야장에서 앞 단계가 놓친 칸을 다시 찾아 채운다.
++
++앞 단계가 이미 확인한 값은 건드리지 않는다. 여기서 채운 값은 근거 위치와 함께 ‘판독’ 메모를 남긴다.
++"""
++import datetime as _dt
++import re
++
++from .ledger import Source
++
++_WORK = '모두베기|골라베기|솎아베기|모수작업|왜림작업|수익간벌|위생간벌|택벌|개벌'
++_DATE = r'(20\d\d)[.\-/년](\d{1,2})[.\-/월](\d{1,2})'
++_PROV = ('서울특별시|부산광역시|대구광역시|인천광역시|광주광역시|대전광역시|울산광역시|세종특별자치시|경기도|강원특별자치도|강원도|'
++         '충청북도|충청남도|전북특별자치도|전라북도|전라남도|경상북도|경상남도|제주특별자치도|충북|충남|전북|전남|경북|경남')
++
++
++def tight(text):
++    return re.sub(r'\s+', '', str(text or ''))
++
++
++def _docs(case, groups=('permit', 'design')):
++    for d in getattr(case, 'docs', []) or []:
++        if getattr(d, 'in_scope', True) and getattr(d, 'group', '') in groups and not getattr(d, 'wrong_round', False):
++            yield d
++
++
++def _pages(doc):
++    try:
++        return list(doc.all_page_texts())
++    except Exception:  # noqa: BLE001
++        return []
++
++
++def _clean_line(line):
++    """겹쳐 적힌 조각(‘길 길’, ‘북특 북특별 특별’)을 한 번만 남긴 줄 글자."""
++    out, right = [], None
++    for r in sorted(line.get('runs') or [], key=lambda r: r[0]):
++        t = tight(r[4])
++        if not t:
++            continue
++        if right is not None and r[0] < right - 0.5:
++            joined = ''.join(out)
++            keep = ''
++            for k in range(len(t), 0, -1):                 # 앞 조각의 끝과 겹치는 부분은 버린다
++                if joined.endswith(t[:k]):
++                    keep = t[k:]
++                    break
++            else:
++                keep = '' if t in joined[-len(t) - 2:] else t
++            if keep:
++                out.append(keep)
++        else:
++            out.append(t)
++        right = max(right or 0, r[2])
++    return ''.join(out)
++
++
++def _period(case):
++    for d in _docs(case, ('permit',)):
++        for i, text in enumerate(_pages(d)):
++            t = tight(text)
++            for m in re.finditer(r'(?:허가기간|사업기간|벌채기간|신고기간|작업기간)간?[:：]?' + _DATE + r'[.일~∼〜˜\-–—부터까지]{0,5}' + _DATE, t):
++                try:
++                    a = _dt.date(int(m[1]), int(m[2]), int(m[3]))
++                    b = _dt.date(int(m[4]), int(m[5]), int(m[6]))
++                except ValueError:
++                    continue
++                if a <= b and (b - a).days <= 366 * 6:
++                    return a, b, Source(d.name, f'{i + 1}쪽 허가(사업)기간', sha256=d.sha256)
++    return None
++
++
++def _work(case):
++    """기초자료 야장의 벌채종. 허가증 아래 기재요령(‘모수작업의 경우…’)은 작업종이 아니다."""
++    found = []
++    for d in _docs(case, ('design', 'permit')):
++        for i, text in enumerate(_pages(d)):
++            t = re.sub(r'(?:모수작업|친환경벌채)의경우', '', tight(text))
++            for m in re.finditer(r'(?:벌채종|작업종|벌채방법|벌채종류|작업종류)(?:\(벌채율\))?[:：]?(' + _WORK + ')', t):
++                found.append((m[1], Source(d.name, f'{i + 1}쪽 벌채종 ‘{m[1]}’', sha256=d.sha256)))
++            if d.group == 'design':
++                for m in re.finditer(r'(' + _WORK + r')후[가-힣]{1,8}(?:을|를)?식재', t):
++                    found.append((m[1], Source(d.name, f'{i + 1}쪽 조사자 의견 ‘{m[0][:20]}’', sha256=d.sha256)))
++    kinds = list(dict.fromkeys(k for k, _ in found))
++    if len(kinds) == 1:
++        return kinds[0], found[0][1]
++    return None
++
++
++def _footnote_only(case, word):
++    """word가 허가증 기재요령 문장에만 나오는지."""
++    seen = False
++    for d in _docs(case):
++        for text in _pages(d):
++            t = tight(text)
++            if word in t:
++                seen = True
++                if word in re.sub(re.escape(word) + '의경우', '', t):
++                    return False
++    return seen
++
++
++def _birth(case):
++    hits = {}
++    for d in _docs(case, ('permit',)):
++        for i, text in enumerate(_pages(d)):
++            for m in re.finditer(r'생년월일[:：]?(\d{6})[-–—~]?([1-4])(?!\d)', tight(text)):
++                hits[(m[1], m[2])] = Source(d.name, f'{i + 1}쪽 허가증 생년월일', sha256=d.sha256)
++    if len(hits) == 1:
++        return next(iter(hits.items()))
++    return None
++
++
++def _space_address(t):
++    """붙어 읽힌 주소를 행정구역 단위로 띄운다. 형식이 낯설면 그대로 둔다."""
++    m = re.match(r'(' + _PROV + r')([가-힣]{1,4}?[시군])([가-힣]{1,4}?구)?(.+)$', t)
++    if not m:
++        return None
++    rest = m[4]
++    r = re.match(r'([가-힣]{1,5}?[읍면])?([가-힣0-9]{1,10}?(?:로|길)(?:\d+번?길)?)(\d[\d\-]*)(.*)$', rest)
++    if r:
++        tail = r[4]
++        tail = re.sub(r'^[,.]?', ', ', tail) if tail else ''
++        tail = re.sub(r'(동|층)(?=\d)', r'\1 ', tail)
++        parts = [m[1], m[2], m[3], r[1], r[2], r[3]]
++        return ' '.join(p for p in parts if p) + tail
++    r = re.match(r'([가-힣]{1,5}?[읍면동])([가-힣]{1,5}?리)?(산?\d[\d\-]*)(.*)$', rest)
++    if r:
++        tail = (' ' + r[4].lstrip(',. ')) if r[4] else ''
++        return ' '.join(p for p in (m[1], m[2], m[3], r[1], r[2], r[3]) if p) + tail
++    return None
++
++
++def _address(case, holder):
++    """허가증의 성명 바로 아래 주소 줄, 없으면 공문 ‘신청인 : 이름(주소)’."""
++    name = tight(holder)
++    if len(name) < 2:
++        return None
++    for d in _docs(case, ('permit',)):
++        for i, page in enumerate(getattr(d, 'pages', None) or []):
++            lines = [_clean_line(l) for l in page.get('lines') or []]
++            for k, lc in enumerate(lines):
++                cands = []
++                if '성명' in lc and name in lc and '생년월일' in lc:
++                    cands = lines[k + 1:k + 3]
++                m = re.search(r'(?:신청인|신고인|수허가자)[:：]?' + re.escape(name) + r'\((.+?)\)', lc)
++                if m:
++                    cands = [m[1]]
++                for cand in cands:
++                    a = re.search(r'(?:' + _PROV + r').+', cand)
++                    if a and re.search(r'\d', a[0]) and '산림소재지' not in cand:
++                        fixed = _space_address(a[0])
++                        if fixed:
++                            return fixed, Source(d.name, f'{i + 1}쪽 성명·주소', sha256=d.sha256)
++    return None
++
++
++def _replant(case):
++    """모두베기 뒤 다른 수종을 심는 계획이면 수종갱신."""
++    for d in _docs(case, ('design', 'permit')):
++        for i, text in enumerate(_pages(d)):
++            t = tight(text)
++            m = (re.search(r'(?:모두베기|개벌)후([가-힣]{1,8}?)(?:을|를)?식재', t) if d.group == 'design'
++                 else re.search(r'조림계획획?[:：]?(?:자력|대행|위탁)?조림\(([가-힣,·]{1,12})\)', t))
++            if m and not re.search('소나무|해송|곰솔|리기다', m[1]):
++                return m[1], Source(d.name, f'{i + 1}쪽 ‘{m[0][:24]}’', sha256=d.sha256)
++    return None
++
++
++def _pine_chip(case):
++    """소나무류는 원목까지 파쇄해 처리하라는 조건(재선충 반출금지 구역의 벌채)."""
++    for d in _docs(case, ('permit', 'design')):
++        for i, text in enumerate(_pages(d)):
++            t = tight(text)
++            m = (re.search(r'소나무류(?:원목)?.{0,12}파쇄', t)
++                 or re.search(r'재선충병?방제지침.{0,40}소나무.{0,12}파쇄', t))
++            if m and not re.search('제외|아님|해당없음', t[max(0, m.start() - 6):m.end() + 8]):
++                return Source(d.name, f'{i + 1}쪽 ‘{m[0][:36]}’', sha256=d.sha256)
++    return None
++
++
++def _survey_pages(case):
++    """산림조사야장 쪽마다 소반·소재지·임령·경급·수고."""
++    out = {}
++    for d in _docs(case, ('design',)):
++        for i, page in enumerate(getattr(d, 'pages', None) or []):
++            lines = [tight(l.get('text')) for l in page.get('lines') or []]
++            if not any('산림조사야장' in x for x in lines[:4]):
++                continue
++            rec = dict(src=Source(d.name, f'{i + 1}쪽 산림조사야장', sha256=d.sha256))
++            for lc in lines:
++                m = re.search(r'임반[:：]?(\d+)[\-–—](\d+)소반[:：]?(\d+)[\-–—](\d+)', lc)
++                if m and 'label' not in rec:
++                    a, b, c, e = (int(x) for x in m.groups())
++                    rec['label'] = f'{a}-{b}-{c}' + (f'-{e}' if e else '')
++                m = re.search(r'산림소재지[:：]?(.+?)(?:조사자|$)', lc)
++                if m and 'site' not in rec and re.search(r'\d', m[1]):
++                    rec['site'] = m[1]
++                for key, word in (('age', '임령'), ('height', '수고'), ('dbh', '경급')):
++                    m = re.search(word + r'[:：]?(\d{1,3})/(\d{1,3})[~∼〜˜\-–—](\d{1,3})', lc)
++                    if m and key not in rec:
++                        rec[key] = f'{int(m[1])}/{int(m[2])}~{int(m[3])}'
++            if rec.get('label'):
++                out.setdefault(rec['label'], rec)
++    return out
++
++
++def _stand(case):
++    """조사서 일반현황의 임령·평균 흉고·평균 수고와 소반별 소재지를 야장에서 채운다."""
++    L = case.L
++    comps = getattr(case, 'comps', None) or []
++    pages = _survey_pages(case)
++    if not comps or not pages:
++        return
++    labels = {'age': ('ageText', '임령'), 'dbh': ('avgDbh', '평균가슴높이지름(㎝)'), 'height': ('avgHeight', '평균수고(m)')}
++    sites = {}
++    for cp in comps:
++        rec = pages.get(str(cp.get('label')))
++        if not rec:
++            continue
++        filled = []
++        for k, (fact, lab) in labels.items():
++            if rec.get(k) and not cp.get(k):
++                cp[k] = rec[k]
++                filled.append(lab)
++                if len(comps) == 1 and not L.get(fact):
++                    L.put(fact, rec[k], lab, rec['src'], status='확인', note='4.0: 산림조사야장')
++        if filled:
++            L.note(f"소반 {cp['label']}의 {', '.join(filled)}을(를) 산림조사야장에서 채웠습니다({rec['src'].label()}).", '판독')
++        if rec.get('site'):
++            sites[cp['label']] = rec['site']
++    if len(comps) > 1 and len({tight(v) for v in sites.values()}) > 1:
++        from . import parcel
++        main = str(L.get('site') or '')
++        prov = re.match(r'(' + _PROV + r')\s', main)
++        for cp in comps:
++            raw = sites.get(cp['label'])
++            if not raw:
++                continue
++            try:
++                p = parcel.parse(raw)
++                text = parcel.site_address(p) if p else None
++            except Exception:  # noqa: BLE001
++                text = None
++            if text:
++                if prov and not re.match(_PROV, text):
++                    text = prov[1] + ' ' + text
++                cp['site40'] = text
++        if any(cp.get('site40') for cp in comps):
++            L.note('소반마다 필지가 달라 조사서 일반현황의 소재지를 야장의 산림소재지대로 나눠 적었습니다: '
++                   + ', '.join(f"{cp['label']} {cp['site40']}" for cp in comps if cp.get('site40')), '판독')
++
++
++def _from_review(case):
++    """같은 폴더에 함께 넣은 작성자료(예: 지원 엑셀)는 계산에는 쓰지 않되, 공문·기초자료에서 끝내 못 찾은 칸을 채우는 데 쓴다."""
++    docs = getattr(case, 'review40', None) or []
++    if not docs:
++        return
++    from . import independent343, parcel
++    L = case.L
++    get = L.get
++    for d in docs:
++        try:
++            prior = independent343._read(d, 'collect')
++        except Exception:  # noqa: BLE001
++            continue
++        if not prior:
++            continue
++        try:
++            theirs = parcel.parse(str((prior.get('site') or ('',))[0] or ''))
++            if theirs and getattr(case, 'parcel', None) and theirs.key != case.parcel.key:
++                L.note(f'{d.name}: 소재지가 이번 현장과 달라 빈칸 채움에 쓰지 않았습니다.', '선택')
++                continue
++        except Exception:  # noqa: BLE001
++            pass
++
++        def val(key):
++            v = (prior.get(key) or (None,))[0]
++            return None if v in (None, '', '-', 'ㅡ', '미확인') or str(v).startswith('#') else v
++
++        used = []
++
++        def put(fact, label, value, key, note='4.0: 함께 넣은 작성자료의 값(공문·기초자료에서 찾지 못한 칸)'):
++            L.put(fact, value, label, Source(d.name, prior[key][1], sha256=d.sha256), status='기존작성본', note=note)
++            used.append(label)
++        if not get('permitPeriod') and val('permitPeriod') and re.search(_DATE, tight(val('permitPeriod'))):
++            put('permitPeriod', '허가기간', str(val('permitPeriod')).strip(), 'permitPeriod')
++        if not get('workType') and val('workType'):
++            put('workType', '작업종', tight(val('workType')), 'workType')
++        if not get('collectPeriod') and val('collectPeriod'):
++            put('collectPeriod', '수집기간', str(val('collectPeriod')).strip(), 'collectPeriod', note='첨부 자료의 명시 항목')
++        if 'purpose' not in getattr(case, '_fill40', {}):
++            marks = ' '.join(str(val(k) or '') for k in ('purpose1', 'purpose2', 'purpose3', 'purpose4'))
++            checked = [tight(x) for x in re.findall(r'\[\s*[√✓✔Vv∨]\s*\]\s*([^\[]+)', marks)]
++            if checked:
++                from .collect import PURPOSES
++                picked = [p_ for p_ in PURPOSES if tight(p_) in checked]
++                if picked:
++                    case._fill40['purpose'] = (' · '.join(picked), Source(d.name, prior['purpose1'][1], sha256=d.sha256),
++                                               '함께 넣은 작성자료의 벌채목적 표시')
++        for fact, label in (('ageText', '임령'), ('avgDbh', '평균가슴높이지름(㎝)'), ('avgHeight', '평균수고(m)')):
++            comps = getattr(case, 'comps', None) or []
++            if len(comps) <= 1 and not get(fact) and val(fact):
++                put(fact, label, val(fact), fact)
++                if comps and not comps[0].get({'ageText': 'age', 'avgDbh': 'dbh', 'avgHeight': 'height'}[fact]):
++                    comps[0][{'ageText': 'age', 'avgDbh': 'dbh', 'avgHeight': 'height'}[fact]] = val(fact)
++        for key, fact, label in (('delegatorId', 'delegatorId', '위임인 생년월일'), ('delegatorAddress', 'delegatorAddress', '위임인 주소')):
++            if key in prior and not get(fact) and not (fact == 'delegatorId' and (get('holderBirth') or get('delegatorBirth6'))) and val(key):
++                same = tight((prior.get('holder') or prior.get('delegatorName') or ('',))[0]) == tight(get('holder'))
++                if same:
++                    put(fact, label, val(key), key)
++        if used:
++            L.note(f"{d.name}: 공문·기초자료에서 찾지 못한 {', '.join(dict.fromkeys(used))} 칸을 이 파일의 값으로 채웠습니다. 수량 계산에는 쓰지 않았습니다.", '선택')
++            d.scope = '빈칸 채움에 사용 · 수량 계산에서는 제외'
++
++
++def early(case):
++    L = case.L
++    get = L.get
++    found = case._fill40 = {}
++    try:
++        if not get('permitPeriod'):
++            p = _period(case)
++            if p:
++                a, b, src = p
++                L.put('permitPeriod', f'{a:%Y.%m.%d} ~ {b:%Y.%m.%d}', '허가기간', src, status='확인',
++                      note='4.0: 허가증의 허가(사업)기간 줄에서 다시 읽음', override=True)
++                L.note('허가기간을 허가증의 기간 줄에서 다시 읽어 채웠습니다. 원본과 한 번 대조하세요.', '판독')
++        w = _work(case)
++        current = tight(get('workType'))
++        if w and (not current or (current != w[0] and _footnote_only(case, current))):
++            L.put('workType', w[0], '작업종', w[1], status='확인', note='4.0: 기초자료 야장의 벌채종', override=True)
++            if current:
++                L.note(f'작업종 ‘{current}’은 허가증 아래 기재요령 문장에서 읽힌 것이라 쓰지 않고, 기초자료 야장의 벌채종 ‘{w[0]}’로 적었습니다.', '판독')
++        if not get('holderBirth') and not get('delegatorBirth6') and not get('delegatorId'):
++            b = _birth(case)
++            if b:
++                L.put('delegatorBirth6', b[0], '위임인 생년월일(앞자리)', b[1], status='확인', note='4.0: 허가증 생년월일 칸')
++        if not get('delegatorAddress') and get('holder'):
++            a = _address(case, get('holder'))
++            if a:
++                L.put('delegatorAddress', a[0], '위임인 주소', a[1], status='확인',
++                      note='4.0: 허가증·공문의 신청인 주소. 글자 사이가 벌어진 스캔이라 띄어쓰기를 다시 맞춤')
++                L.note('위임인 주소를 허가증·공문의 신청인 주소에서 채웠습니다. 띄어쓰기를 다시 맞췄으니 원본과 한 번 대조하세요.', '판독')
++        _stand(case)
++        r = _replant(case)
++        if r:
++            found['purpose'] = ('수종갱신', r[1], f'벌채 후 ‘{r[0]}’ 식재 계획')
++        _from_review(case)
++        chip = _pine_chip(case)
++        if chip and not getattr(case, 'pine_wilt', False) and not getattr(case, 'fire_damage', False):
++            case._pine_chip40 = chip
++            case.main_rule = None
++    except Exception as exc:  # noqa: BLE001
++        L.note(f'보완 판독 중 오류가 있어 건너뛰었습니다({type(exc).__name__}).', '판독')
+diff -ruN -x __pycache__ -x 양식원본 base/app/mui/pipeline.py dev/app/mui/pipeline.py
+--- base/app/mui/pipeline.py	2026-12-15 10:32:49.760054514 +0000
++++ dev/app/mui/pipeline.py	2026-12-15 16:06:06.117712043 +0000
+@@ -415,6 +415,7 @@
+     checks = []
+     if a['mode'] == 'collect':
+         case = CollectCase(docs, options, str(lookup_root or store.root), a['target'], a['vendor'], a['applicant'], L)
++        case.review40 = list(a.get('comparisonDocs') or [])      # 4.0: 함께 넣은 작성자료는 빈칸 채움에만 쓴다
+         say('공문·기초자료 읽는 중')
+         case.read()
+         say('값 판단하는 중')
+diff -ruN -x __pycache__ -x 양식원본 base/app/mui/seal_size345.py dev/app/mui/seal_size345.py
+--- base/app/mui/seal_size345.py	2026-12-15 10:32:49.761186832 +0000
++++ dev/app/mui/seal_size345.py	2026-12-15 16:09:10.310644388 +0000
+@@ -23,6 +23,70 @@
+     raise ValueError('직인 위치가 시트의 표시 범위를 벗어났습니다.')
+ 
+ 
++CONTRACT = '2.공급계약서'
++MAIN = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
++
++
++def print_scale(book, name):
++    """4.0: 이 시트가 A4 한 장에 찍힐 때의 실제 배율(1.0 = 100%). ‘한 쪽에 맞춤’이면 인쇄 영역 크기로 계산한다."""
++    import re
++    try:
++        sh = book[name]
++        tree = sh.tree
++        setup = tree.find(MAIN+'pageSetup')
++        prop = tree.find(MAIN+'sheetPr/'+MAIN+'pageSetUpPr')
++        fit = prop is not None and prop.get('fitToPage') in ('1', 'true')
++        if not fit:
++            return max(0.1, min(4.0, int((setup.get('scale') if setup is not None else None) or 100)/100))
++        area = None
++        names = book.workbook.find(MAIN+'definedNames')
++        index = str(book.sheet_order.index(name))
++        for entry in (names if names is not None else []):
++            if entry.get('name') == '_xlnm.Print_Area' and entry.get('localSheetId') == index:
++                area = (entry.text or '').split('!')[-1].replace('$', '').split(',')[0]
++        if not area:
++            dim = tree.find(MAIN+'dimension')
++            area = dim.get('ref') if dim is not None else None
++        m = re.fullmatch(r'([A-Z]+)(\d+):([A-Z]+)(\d+)', area or '')
++        if not m:
++            return 1.0
++        def col(t):
++            n = 0
++            for ch in t:
++                n = n*26+ord(ch)-64
++            return n
++        width = sum(sh.col_emu(i) for i in range(col(m[1]), col(m[3])+1))
++        height = sum(sh.row_emu(i) for i in range(int(m[2]), int(m[4])+1))
++        margins = tree.find(MAIN+'pageMargins')
++        def inch(k, default):
++            try:
++                return float(margins.get(k)) if margins is not None and margins.get(k) else default
++            except ValueError:
++                return default
++        landscape = setup is not None and setup.get('orientation') == 'landscape'
++        pw, ph = (297, 210) if landscape else (210, 297)
++        avail_w = pw*36000-(inch('left', .7)+inch('right', .7))*914400
++        avail_h = ph*36000-(inch('top', .75)+inch('bottom', .75))*914400
++        fw = int((setup.get('fitToWidth') if setup is not None else None) or 1)
++        fh = int((setup.get('fitToHeight') if setup is not None else None) or 1)
++        scale = 1.0
++        if fw and width:
++            scale = min(scale, avail_w*fw/width)
++        if fh and height:
++            scale = min(scale, avail_h*fh/height)
++        return max(0.1, scale)
++    except Exception:
++        return 1.0
++
++
++def side_for(book, name):
++    """4.0: 인쇄했을 때 공급계약서의 직인과 같은 크기가 되도록 시트 배율 차이만큼 보정한 한 변."""
++    if name == CONTRACT or not book.has_sheet(CONTRACT):
++        return SIDE
++    ratio = print_scale(book, CONTRACT)/print_scale(book, name)
++    return int(SIDE*max(0.8, min(2.0, ratio)))
++
++
+ def arrange(book, name, pic, row=None):
+     """계약서에서는 직인란 가운데, 신청·위임·계측 시트에서는 원본 서명 위치가 중심이다."""
+     part = book.drawing_of(name)
+@@ -42,12 +106,12 @@
+         left = sum(sh.col_emu(i) for i in range(1,10))+(width-side)//2
+         top = sum(sh.row_emu(i) for i in range(1,row))+(height-side)//2
+     else:
+-        side = SIDE
++        side = side_for(book, name)
+         def origin(axis, fn, size):
+             start = _coord(fr,axis,fn)
+             end = _coord(to,axis,fn) if to is not None else start + size
+             return max(0, (start + max(start,end)-side)//2)
+-        width, height = pic['ext'] or (SIDE,SIDE)
++        width, height = pic['ext'] or (side,side)
+         left = origin('col',sh.col_emu,width)
+         top = origin('row',sh.row_emu,height)
+     _set(fr,'col',sh.col_emu,left)
+diff -ruN -x __pycache__ -x 양식원본 base/app/mui/style40.py dev/app/mui/style40.py
+--- base/app/mui/style40.py	1970-01-01 00:00:00.000000000 +0000
++++ dev/app/mui/style40.py	2026-12-15 16:11:03.605310858 +0000
+@@ -0,0 +1,169 @@
++"""4.0: 완성된 작성본의 마지막 손질.
++
++- 숫자 칸은 ‘셀에 맞춤’으로 바꿔 인쇄·PDF에서 ###이 나오지 않게 한다.
++- 소재지 주소 칸은 줄바꿈 대신 ‘셀에 맞춤’으로 한 칸에 다 들어가게 한다.
++- 증명 발급신청서의 회색 칸은 연한 회색으로 맞춘다.
++값·수식·테두리·글꼴은 건드리지 않고 정렬 속성과 채움색만 바꾼다.
++"""
++import copy
++import os
++import re
++import tempfile
++import zipfile
++
++from lxml import etree as ET
++
++NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'
++REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
++PKG = 'http://schemas.openxmlformats.org/package/2006/relationships'
++Q = lambda t: '{%s}%s' % (NS, t)
++LIGHT_GREY = 'D9D9D9'           # 증명 발급신청서 회색 칸(샘플의 C0C0C0보다 연한 회색)
++DARK_GREYS = ('C0C0C0', 'BFBFBF', 'B2B2B2')
++
++
++def tight(t):
++    return re.sub(r'\s+', '', str(t or ''))
++
++
++def _site_keys(sites):
++    keys = set()
++    for s in sites or ():
++        t = tight(s)
++        if len(t) < 5:
++            continue
++        keys.add(t)
++        # 시·도를 뺀 꼴, 첫 필지까지만 적힌 꼴도 같은 주소 칸으로 본다.
++        m = re.match(r'(?:[가-힣]+(?:도|특별시|광역시|특별자치시)|전북|전남|경북|경남|충북|충남)(.{5,})$', t)
++        if m:
++            keys.add(m[1])
++        m = re.search(r'[가-힣]+[읍면동][가-힣0-9]*?[리동가]?산?\d+(?:-\d+)?', t)
++        if m and len(m[0]) >= 6:
++            keys.add(m[0])
++    return sorted(keys, key=len, reverse=True)
++
++
++def _xml(root):
++    return ET.tostring(root, encoding='UTF-8', xml_declaration=True, standalone=True)
++
++
++def finish(path, kind, sites=()):
++    """path의 통합문서를 제자리에서 손질한다. 실패하면 원본을 그대로 둔다. 바꾼 칸 수를 돌려준다."""
++    path = str(path)
++    done = dict(numbers=0, addresses=0, grey=0)
++    with zipfile.ZipFile(path) as z:
++        names = z.namelist()
++        if 'xl/styles.xml' not in names or 'xl/workbook.xml' not in names:
++            return done
++        parts = {n: z.read(n) for n in names}
++        infos = {i.filename: i for i in z.infolist()}
++    styles = ET.fromstring(parts['xl/styles.xml'])
++    cell_xfs = styles.find(Q('cellXfs'))
++    if cell_xfs is None:
++        return done
++    xfs = cell_xfs.findall(Q('xf'))
++    made = {}
++
++    def variant(s, wrap_off_only=False):
++        key = int(s or 0)
++        if key >= len(xfs):
++            return s
++        if key not in made:
++            new = copy.deepcopy(xfs[key])
++            al = new.find(Q('alignment'))
++            if al is None:
++                al = ET.Element(Q('alignment'))
++                new.insert(0, al)
++            if al.get('shrinkToFit') in ('1', 'true') and al.get('wrapText') not in ('1', 'true'):
++                made[key] = key
++            else:
++                al.set('shrinkToFit', '1')
++                al.attrib.pop('wrapText', None)
++                if al.get('horizontal') in ('justify', 'distributed', 'fill'):
++                    al.set('horizontal', 'center')
++                al.attrib.pop('justifyLastLine', None)
++                new.set('applyAlignment', '1')
++                cell_xfs.append(new)
++                made[key] = len(cell_xfs.findall(Q('xf'))) - 1
++        return str(made[key])
++
++    # 공유 문자열
++    shared = []
++    if 'xl/sharedStrings.xml' in parts:
++        sst = ET.fromstring(parts['xl/sharedStrings.xml'])
++        for si in sst.findall(Q('si')):
++            shared.append(''.join(t.text or '' for t in si.iter(Q('t')) if t.getparent().tag != Q('rPh')))
++    keys = _site_keys(sites)
++    wb = ET.fromstring(parts['xl/workbook.xml'])
++    rels = ET.fromstring(parts['xl/_rels/workbook.xml.rels'])
++    target = {r.get('Id'): r.get('Target') for r in rels}
++    for sheet in wb.find(Q('sheets')):
++        if sheet.get('state') in ('hidden', 'veryHidden'):
++            continue
++        t = target.get(sheet.get('{%s}id' % REL), '')
++        part = t.lstrip('/') if t.startswith('/') else 'xl/' + t
++        if part not in parts:
++            continue
++        tree = ET.fromstring(parts[part])
++        data = tree.find(Q('sheetData'))
++        if data is None:
++            continue
++        changed = False
++        for c in data.iter(Q('c')):
++            typ = c.get('t')
++            v = c.find(Q('v'))
++            f = c.find(Q('f'))
++            number = typ in (None, 'n') and (v is not None and (v.text or '').strip() != '' or f is not None)
++            address = False
++            if not number and keys:
++                text = None
++                if typ == 's' and v is not None and (v.text or '').isdigit() and int(v.text) < len(shared):
++                    text = shared[int(v.text)]
++                elif typ == 'str' and v is not None:
++                    text = v.text
++                elif typ == 'inlineStr':
++                    text = ''.join(x.text or '' for x in c.iter(Q('t')))
++                if text:
++                    tt = tight(text)
++                    # 주소가 칸의 대부분일 때만(긴 본문 문장 속의 주소는 건드리지 않는다)
++                    address = any(k in tt and len(tt) <= len(k) + 28 for k in keys)
++            if not (number or address):
++                continue
++            old = c.get('s') or '0'
++            if number and (v is None or (v.text or '').strip() == ''):
++                # 값이 아직 계산되지 않은 수식 칸은 글일 수도 있으니 줄바꿈이 켜진 칸은 그대로 둔다.
++                k = int(old)
++                al = xfs[k].find(Q('alignment')) if k < len(xfs) else None
++                if al is not None and al.get('wrapText') in ('1', 'true'):
++                    continue
++            new = variant(old)
++            if new != old:
++                c.set('s', new)
++                changed = True
++                done['addresses' if address else 'numbers'] += 1
++        if changed:
++            parts[part] = _xml(tree)
++    if kind == 'cert':
++        fills = styles.find(Q('fills'))
++        for fg in (fills.iter(Q('fgColor')) if fills is not None else ()):
++            rgb = (fg.get('rgb') or '').upper()
++            if rgb[-6:] in DARK_GREYS or fg.get('indexed') == '22':
++                fg.attrib.clear()
++                fg.set('rgb', 'FF' + LIGHT_GREY)
++                done['grey'] += 1
++    if not any(done.values()):
++        return done
++    cell_xfs.set('count', str(len(cell_xfs.findall(Q('xf')))))
++    parts['xl/styles.xml'] = _xml(styles)
++    fd, tmp = tempfile.mkstemp(suffix='.xlsx', dir=os.path.dirname(path) or '.')
++    os.close(fd)
++    try:
++        with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as out:
++            for n in names:
++                info = infos[n]
++                out.writestr(zipfile.ZipInfo(n, date_time=info.date_time), parts[n],
++                             compress_type=zipfile.ZIP_STORED if n == 'mimetype' else zipfile.ZIP_DEFLATED)
++        os.replace(tmp, path)
++    finally:
++        if os.path.exists(tmp):
++            os.remove(tmp)
++    return done
+diff -ruN -x __pycache__ -x 양식원본 base/app/mui/versions344.py dev/app/mui/versions344.py
+--- base/app/mui/versions344.py	2026-12-15 10:32:49.753049229 +0000
++++ dev/app/mui/versions344.py	2026-12-15 16:23:49.151255243 +0000
+@@ -4,7 +4,7 @@
+ from pathlib import Path
+ from zipfile import ZipFile, BadZipFile
+ 
+-_VERSION=r'[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}'
++_VERSION=r'[0-9]{1,3}\.[0-9]{1,3}(?:\.[0-9]{1,3})?'
+ _NAME=re.compile(r'에코에너지원_루미무이_통합OS_('+_VERSION+r')_업데이트(?: \(\d+\)|_[0-9a-f]{12})?\.cmd',re.I)
+ 
+ def _update_version(path):
+diff -ruN -x __pycache__ -x 양식원본 base/app/server.py dev/app/server.py
+--- base/app/server.py	2026-12-15 10:33:03.113101315 +0000
++++ dev/app/server.py	2026-12-15 16:15:56.829774535 +0000
+@@ -48,7 +48,7 @@
+ REGISTERED = ROOT / '양식원본' / '증명' / '등록'
+ SESSIONS = {}
+ LOCK = threading.Lock()
+-VERSION = '루미 × 무이 통합 OS 3.4.8'
++VERSION = '루미 × 무이 통합 OS 4.0'
+ APP_MODE = bool(os.environ.get('MUI_APP'))   # 실행 파일(.exe)로 켠 경우
+ LAST_PING = [time.time()]
+ STATE_FILE = WORK / 'server.json'
+@@ -722,13 +722,15 @@
+                 self._local_only()
+                 mod = bids332 if path=='/api/bids332' else cash332
+                 return self.send_json(mod.snapshot(STORE.root,self.q()))
+-            if path in ('/api/bids332.xlsx','/api/cash332.xlsx','/api/bids332-source','/api/forms333/file'):
++            if path in ('/api/bids332.xlsx','/api/cash332.xlsx','/api/bids332-source','/api/forms333/file','/api/forms333/sheet'):
+                 origin=self.headers.get('Origin')
+                 if ((self.headers.get('Host') or '').split(':')[0] not in ('127.0.0.1','localhost')
+                     or origin and urlparse(origin).hostname not in ('localhost','127.0.0.1')
+                     or self.headers.get('Sec-Fetch-Site')=='cross-site'):
+                     raise PermissionError('이 PC의 통합관리에서 열어 주세요.')
+                 query=self.q()
++                if path=='/api/forms333/sheet':
++                    return self.xlsx26(*DRAFTS.sheet())
+                 if path=='/api/forms333/file':
+                     doc=DRAFTS.download(query.get('id'),query.get('kind'))
+                     return self.send_file(doc,name=doc.name)
+@@ -1190,6 +1192,15 @@
+                     raise ValueError('다시 작성할 폴더를 선택하세요.')
+                 j=self.jbody()
+                 return self.send_json(DRAFTS.retry(j.get('mode'),j.get('name')))
++            if path=='/api/forms333/run':
++                if not 0<int(self.headers.get('Content-Length') or 0)<=512:
++                    raise ValueError('자동실행할 서류 종류를 확인하세요.')
++                j=self.jbody()
++                return self.send_json(DRAFTS.run_all(j.get('mode') or None,j.get('force') is True))
++            if path=='/api/forms333/skeleton':
++                if int(self.headers.get('Content-Length') or 0)>512:
++                    raise ValueError('요청을 확인하세요.')
++                return self.send_json(DRAFTS.skeleton())
+             if path=='/api/forms333/pdf':
+                 if not 0<int(self.headers.get('Content-Length') or 0)<=512:
+                     raise ValueError('작성본을 선택하세요.')
+diff -ruN -x __pycache__ -x 양식원본 base/app/web/automation34.css dev/app/web/automation34.css
+--- base/app/web/automation34.css	2026-12-15 16:22:13.973790966 +0000
++++ dev/app/web/automation34.css	2026-12-15 16:22:13.974318897 +0000
+@@ -70,3 +70,21 @@
+ .ac-files td b{color:var(--warn)}
+ #auto34 a.btn{text-decoration:none;display:inline-flex;align-items:center}
+ @media(max-width:850px){.ac-site>summary{grid-template-columns:1fr}.ac-site>div{padding-left:20px}}
++/* 4.0 서류 자동작성 · 현황표 */
++.ac-runbox{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:18px 22px}
++.ac-runbox p{margin:4px 0 0;color:var(--mut)}
++#auto34 .ac-runbox .btn:not(.sub){padding:12px 26px;font-size:1.06rem}
++.ac-check{display:flex;align-items:center;gap:7px;white-space:nowrap}
++.ac-check input{width:17px;height:17px;accent-color:var(--brand)}
++.ac-folders>span{flex:1}
++.ac-sheet{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
++.ac-sheet table{width:100%;border-collapse:collapse;min-width:980px}
++.ac-sheet th{padding:11px 10px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line);color:var(--mut);font-weight:600}
++.ac-sheet td{padding:10px;border-top:1px solid var(--line2);vertical-align:middle;overflow-wrap:anywhere}
++.ac-sheet td.c{text-align:center;white-space:nowrap}
++.ac-sheet td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
++.ac-sheet td small{display:block;color:var(--mut);font-size:.88rem}
++.ac-srow{cursor:pointer}
++.ac-srow:hover{background:var(--hover)}
++.ac-sdetail td{background:var(--surface2)}
++.ac-sdetail .ac-actions{margin-top:10px}
+diff -ruN -x __pycache__ -x 양식원본 base/app/web/automation34.js dev/app/web/automation34.js
+--- base/app/web/automation34.js	2026-12-15 10:32:49.762682721 +0000
++++ dev/app/web/automation34.js	2026-12-15 16:17:16.852450226 +0000
+@@ -1,9 +1,9 @@
+ // 자동화 센터 | 값과 외부 검토 결과는 모두 문자로만 표시한다.
+ const Center34=(()=>{
+   const endpoint='/api/automation', root=()=>$('#auto34');
+-  const labels={local:'프로그램',muru:'프로그램 + 무루',mui:'프로그램 → 무이',lumi:'프로그램 → 루미'};
++  const labels={local:'프로그램',muru:'프로그램 + 무루 요약'};
+   const days=['월','화','수','목','금','토','일'];
+-  let tab='jobs',s,timer,revision=0;
++  let tab='forms',s,timer,revision=0,force=false;
+   const btn=(op,title,id='',main=false)=>`<button type="button" class="btn ${main?'':'sub'}" data-ac="${op}" data-id="${esc(id)}">${esc(title)}</button>`;
+   const opts=(pairs,val)=>Object.entries(pairs).map(([k,v])=>`<option value="${esc(k)}" ${k===val?'selected':''}>${esc(v)}</option>`).join('');
+   const tag=st=>`<span class="ac-tag" data-warn="${['확인 필요','실패','기한 지남'].includes(st)}">${esc(st)}</span>`;
+@@ -22,31 +22,51 @@
+     return `<table class="ac-files"><thead><tr><th>파일</th><th>읽은 종류</th><th>이번 서류</th></tr></thead><tbody>${r.files.map(f=>
+       `<tr><td>${esc(f.name)}</td><td>${esc(f.role||(r.read?'':'아직 읽기 전'))}</td><td>${f.used===true?'사용':f.used===false?'<b>제외</b>':''}${f.note?' · '+esc(f.note):''}</td></tr>`).join('')}</tbody></table>`;
+   }
+-  function boardRow(r){
++  const num=(v,d=0)=>typeof v==='number'?v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d}):'';
++  function sheetRow(r){
+     const link=(kind,title)=>`<a class="btn sub" href="/api/forms333/file?id=${encodeURIComponent(r.id)}&kind=${kind}" download>${title}</a>`;
+     const retry=r.at&&!['working','empty','sync'].includes(r.state)?`<button type="button" class="btn sub" data-ac="redo" data-id="${esc(r.key)}">다시 작성</button>`:'';
+-    return `<details class="ac-site" data-key="${esc(r.key)}" ${opened.has(r.key)?'open':''}><summary>
+-      <span class="ac-tag" data-warn="${stateWarn(r.state)}">${esc(r.label)}</span><b>${esc(r.name)}${['error','empty','sync','queued'].includes(r.state)&&r.message?'<small>'+esc(clean(r.message))+'</small>':''}</b>
+-      <span>${esc(kinds[r.mode])} · 파일 ${r.count}개${r.at?' · '+esc(r.at.slice(5,16)):''}</span></summary>
+-      <div><p>${esc(clean(r.message))}${r.retryAt?' · '+esc(r.retryAt)+' 이후 자동으로 다시 시도':''}</p>
+-      ${r.site?'<p>읽은 현장 · '+esc(r.site)+'</p>':''}${fileRows(r)}
+-      <div class="ac-actions">${r.id?link('xlsx','엑셀 받기')+(r.pdf?link('pdf','PDF 받기'):''):''}${retry}</div></div></details>`;
++    const st=r.stats||{},files=r.files||[];
++    const used=r.read?files.filter(f=>f.used===true).length+' / '+r.count:String(r.count);
++    const out=files.filter(f=>f.used===false).length;
++    const qty=r.mode==='collect'?num(st.collectTotalT,2):num(st.weighTotalT,2);
++    const open=opened.has(r.key);
++    return `<tr class="ac-srow" data-ac="more" data-id="${esc(r.key)}" aria-expanded="${open}">
++      <td class="c">${esc(kinds[r.mode])}</td><td>${esc(r.form||'')}</td>
++      <td><b>${esc(r.title||r.name)}</b>${r.site&&r.site!==(r.title||r.name)?'<small>'+esc(r.site)+'</small>':''}</td>
++      <td class="c"><span class="ac-tag" data-warn="${stateWarn(r.state)}">${esc(r.label)}</span></td>
++      <td class="c">${esc(used)}${out?'<small>제외 '+out+'</small>':''}</td>
++      <td class="n">${r.mode==='collect'?num(st.fellingCount):''}</td><td class="n">${qty}</td>
++      <td>${esc((r.needs||[]).slice(0,4).join(', '))}${(r.needs||[]).length>4?' 외 '+((r.needs||[]).length-4)+'건':''}</td>
++      <td class="c">${r.at?esc(r.at.slice(5,16)):''}</td></tr>
++      ${open?`<tr class="ac-sdetail"><td colspan="9"><p>${esc(clean(r.message))}${r.retryAt?' · '+esc(r.retryAt)+' 이후 자동으로 다시 시도':''}</p>
++        ${fileRows(r)}<div class="ac-actions">${r.id?link('xlsx','엑셀 받기')+(r.pdf?link('pdf','PDF 받기'):''):''}${retry}</div></td></tr>`:''}`;
+   }
+   function board(){
+     const b=forms?.board;
+     if(!b)return '<p class="ac-hint">자동 폴더 상태를 읽지 못했습니다. 새로고침을 눌러 주세요.</p>';
+-    const c=b.counts||{},n=k=>c[k]||0;
+-    const order={working:0,error:1,sync:2,empty:3,queued:4,check:5,ready:6};
+-    const rows=[...b.rows].sort((x,y)=>order[x.state]-order[y.state]||x.name.localeCompare(y.name,'ko'));
+-    const src=weigh?.sources||[];
+-    return `<div class="ac-top"><div><h3>자동 폴더에 넣은 자료</h3>
+-      <p>현장 폴더 ${b.rows.length}개 · 작성 완료 ${n('ready')} · 확인 필요 ${n('check')} · 대기·작성 중 ${n('queued')+n('working')} · 실패 ${n('error')} · 자료 없음 ${n('empty')+n('sync')}${b.checked?' · 마지막 확인 '+esc(b.checked.slice(5,16)):' · 아직 확인 전'}</p></div>
+-      <div class="ac-actions">${btn('inbox','수집신고 폴더','collect')}${btn('inbox','증명신청 폴더','cert')}${btn('inbox','작성 결과 폴더','result')}</div></div>
++    const c=b.counts||{},n=k=>c[k]||0,bt=b.batch||{};
++    const order={working:0,queued:1,error:2,sync:3,empty:4,check:5,ready:6};
++    const rows=[...b.rows].sort((x,y)=>x.mode.localeCompare(y.mode)||String(x.form).localeCompare(String(y.form),'ko')||order[x.state]-order[y.state]||x.name.localeCompare(y.name,'ko'));
++    const todo=n('queued')+n('error');
++    const run=bt.running?`<span class="ac-tag">자동실행 중 · ${bt.done||0} / ${bt.total||0}곳</span>`:
++      btn('runall','자동실행','',true)+btn('runall','수집신고만','collect')+btn('runall','증명신청만','cert');
++    return `<section class="ac-runbox"><div><h3>서류 자동작성</h3>
++        <p>자동 폴더에 넣어 둔 현장을 한꺼번에 작성합니다. 현장 폴더 ${b.rows.length}개 · 작성 완료 ${n('ready')} · 확인 필요 ${n('check')} · 작성 대기 ${n('queued')+n('working')} · 실패 ${n('error')} · 자료 없음 ${n('empty')+n('sync')}</p>
++        <p>${bt.running?esc(bt.note||'작성 중'):bt.ended?'최근 자동실행 '+esc(bt.ended.slice(5,16))+' · '+esc(bt.note||''):'[자동실행]은 새로 넣었거나 자료가 바뀐 현장만 작성합니다.'}</p></div>
++      <div class="ac-actions">${run}${bt.running?'':`<label class="ac-check"><input type="checkbox" data-force ${force?'checked':''}> 이미 작성한 현장도 다시 작성</label>`}</div></section>
++      <div class="ac-actions ac-folders">${btn('inbox','수집신고 폴더','collect')}${btn('inbox','증명신청 폴더','cert')}${btn('inbox','작성 결과 폴더','result')}${btn('skeleton','기본 폴더 만들기')}<span></span>
++        <a class="btn sub" href="/api/forms333/sheet" download>현황표 받기(엑셀)</a></div>
+       ${b.warning?'<p class="ac-hint">'+esc(b.warning)+'</p>':''}
+       ${b.loose?.length?'<p class="ac-hint">현장 폴더 밖에 있어 처리하지 않는 파일 '+b.loose.length+'개 · '+esc(b.loose.slice(0,5).join(', '))+' · 현장 이름으로 폴더를 만들어 그 안에 넣어 주세요.</p>':''}
+-      <p>넣는 방법 · 수집신고 또는 증명신청 폴더 안에 현장별 폴더를 넣습니다. 업체 이름 폴더(예: 전주원목) 안에 현장 폴더를 모아 넣어도 현장마다 따로 작성합니다. 30초마다 폴더를 확인합니다.</p>
+-      <section class="ac-list">${rows.length?rows.map(boardRow).join(''):'<p class="ac-hint">자동 폴더가 비어 있습니다.</p>'}</section>
+-      <h3>계근 파일</h3>
++      <h3>현황표</h3>
++      ${rows.length?`<div class="ac-sheet"><table><thead><tr><th>구분</th><th>양식</th><th>현장</th><th>상태</th><th>쓴 파일</th><th>본수</th><th>수량(t)</th><th>확인할 항목</th><th>작성</th></tr></thead>
++        <tbody>${rows.map(sheetRow).join('')}</tbody></table></div>`:'<p class="ac-hint">자동 폴더가 비어 있습니다. [기본 폴더 만들기]를 누른 뒤 양식 폴더 안에 현장 폴더를 넣어 주세요.</p>'}
++      <p>넣는 방법 · 수집신고 또는 증명신청 폴더 안의 양식 폴더(기본 또는 업체 이름)에 현장 이름으로 폴더를 만들고 그 현장 파일을 모두 넣습니다. 기본은 수집신고 전주원목 양식, 증명신청 포레스트 신청입니다. 파일 이름은 자유이고 내용으로 종류를 읽습니다. 수량은 수집신고는 수집 예정량, 증명신청은 계근량입니다. 줄을 누르면 파일별 사용 내역이 열립니다.</p>`;
++  }
++  function weighBox(){
++    const src=weigh?.sources||[];
++    return `<h3>계근 파일</h3>
+       ${weigh?`<p>${weigh.checked?'마지막 확인 '+esc(weigh.checked.slice(5,16))+' · ':''}읽은 파일 ${src.length}개${weigh.lastTicket?' · 최근 전표 '+esc(weigh.lastTicket):''} · 계근대 DB 직접 연결은 아직 확인 전이며 지금은 내보낸 엑셀·CSV 파일만 읽습니다.</p>
+         <section class="ac-list">${src.length?`<table class="ac-files"><thead><tr><th>파일</th><th>종류</th><th>읽은 행</th><th>제외</th><th>최근 일자</th></tr></thead><tbody>${src.map(x=>
+           `<tr><td>${esc(x.name)}</td><td>${esc(x.kind||'')}</td><td>${esc(x.rows??'')}</td><td>${esc(x.excluded??'')}</td><td>${esc(x.day||'')}</td></tr>`).join('')}</tbody></table>`:'<p class="ac-hint">읽은 계근 파일이 없습니다. 계근 자료 폴더에 엑셀이나 CSV를 넣어 주세요.</p>'}</section>
+@@ -71,18 +91,6 @@
+         ${!running&&!s.stopped&&r?.aiPending&&j.owner==='muru'?btn('summary','요약만 재시도',j.id):''}
+       </div></article>`;
+   }
+-  function agents(){
+-    return `<div class="ac-hint">담당 앱이 작업 폴더의 요청을 읽고 결과를 돌려줘야 연결을 확인할 수 있습니다. 담당 앱의 예약은 별도로 설정하세요. 외부 앱에서 구독 사용량이 발생할 수 있습니다.</div>
+-      <div class="ac-pair">${Object.entries(s.agents).map(([w,a])=>{
+-        const waiting=s.sent.some(x=>x.actor===w&&x.job==='test'&&['예약 대기','인계 대기'].includes(x.status));
+-        return `<article class="card"><h2>${esc(a.name)} · ${w==='mui'?'개발 점검':'검산·검토'}</h2>
+-        ${tag(!a.enabled?'연결 꺼짐':waiting?'테스트 답변 대기':a.proof?'테스트 통과':'테스트 필요')}
+-        <p>${esc(a.at)} · 하루 ${a.limit}건 이내 ${a.proof?' · 최근 통과 '+esc(a.proof):''}</p>
+-        <div class="ac-actions">${btn('config',a.enabled?'연결 설정':'처음 연결하기',w,true)}${btn('folder','작업 폴더',w)}${btn('copy','지시문 복사',w)}
+-        ${a.enabled?(!waiting?btn('test','연결 테스트',w):'')+btn('off','연결 해제',w):''}</div></article>`;}).join('')}</div>
+-      <h2>인계 이력</h2>${s.sent.length?s.sent.map(x=>`<article class="card"><div class="ac-actions"><b>${esc(s.agents[x.actor].name)} · ${esc(x.job==='test'?'연결 테스트':clean(s.jobs.find(j=>j.id===x.job)?.name))}</b>
+-        ${tag(titleStatus(x.status))} ${esc(x.sent||x.at)}</div><small>작업 ${esc(x.id)} · ${esc(clean(x.reason))}</small>${x.review?'<pre>'+esc(x.review)+'</pre>':''}</article>`).join(''):'<p>아직 인계한 업무가 없습니다.</p>'}`;
+-  }
+   function quick(){
+     const m=s.overview||{},granted=m.allowed||[];
+     const allowed=granted.includes('eco_receipts');
+@@ -98,7 +106,6 @@
+         ${m.warning?'<br>'+esc(m.warning):''}</p>
+         <div class="ac-actions">${scanning?tag('검사 중'):btn('scan','계근 파일 검사')}
+           ${j&&j.owner==='local'&&allowed&&!s.stopped&&!busy(j)&&!scanning?btn('run','계근 신규 전표',j.id,true):''}</div></div>
+-      <div><h3>서류 자동작성</h3><p>${forms?.board?(c=>'현장 폴더 '+forms.board.rows.length+'개 · 완료 '+(c.ready||0)+' · 확인 필요 '+(c.check||0)+' · 대기 '+((c.queued||0)+(c.working||0))+' · 실패 '+(c.error||0))(forms.board.counts||{}):'현장별 폴더를 넣으면 서류를 작성합니다.'}</p><div class="ac-actions">${btn('tab','넣은 자료 현황','files',true)}${btn('inbox','수집신고','collect')}${btn('inbox','증명신청','cert')}${btn('inbox','작성 결과','result')}</div></div>
+       </section>
+       <div class="ac-actions ac-access"><span>${esc(access)}</span>${btn('jump','읽기 설정','settings')}<span>Windows 로그인 시 통합 OS · ${s.startup===null?'상태 확인 필요':s.startup?'자동 시작 켜짐':'자동 시작 꺼짐'}</span>${s.startup===null?'':btn('startup',s.startup?'자동 시작 끄기':'자동 시작 켜기')}</div>`;
+   }
+@@ -122,23 +129,25 @@
+     const next=s.jobs.map(j=>j.next).filter(t=>t&&/^\d/.test(t)).sort()[0];
+     const review=s.jobs.filter(j=>['확인 필요','실패'].includes(j.status)||j.enabled&&j.accessNeeded?.length);
+     const enabled=s.jobs.filter(j=>j.enabled).length;
+-    const metrics=[['예약 중',enabled+'개'],['대기·실행 중',s.jobs.filter(busy).length],['오늘 완료',s.counts['완료']],
+-      ['점검할 업무',review.length],['다음 예약',next?next.slice(5):(s.jobs.some(j=>j.enabled&&j.at==='변경')?'변경 시':'없음')]];
++    const c=forms?.board?.counts||{},n=k=>c[k]||0;
++    const metrics=[['현장 폴더',boardRows().length+'곳'],['작성 완료',n('ready')],['확인 필요',n('check')],
++      ['대기·실패',n('queued')+n('working')+n('error')],['예약 업무',enabled?enabled+'개 켜짐'+(next?' · '+next.slice(5):''):'꺼짐']];
+     const daily=s.jobs.filter(j=>everyday.includes(j.kind)).sort((a,b)=>everyday.indexOf(a.kind)-everyday.indexOf(b.kind));
+     const extra=s.jobs.filter(j=>!everyday.includes(j.kind));
+     const group=(name,jobs)=>jobs.length?`<h3>${name}</h3><section class="ac-list">${jobs.map(card).join('')}</section>`:'';
+-    root().innerHTML=`<header class="ac-top"><div><h2>자동화 센터</h2><p>${esc(s.today)} · 한국 시간 · ${s.stopped?'전체 중지 상태':enabled?'예약 사용 중':'예약 꺼짐'}</p></div>
+-      <div class="ac-actions">${btn('sample','전표 계산 테스트')}${btn('new','업무 추가')}${btn('stop','전체 중지')}</div></header>
++    root().innerHTML=`<header class="ac-top"><div><h2>자동화 센터</h2><p>${esc(s.today)} · 한국 시간 · 서류 자동작성과 예약 업무</p></div>
++      <div class="ac-actions">${btn('refresh','새로고침')}</div></header>
+       ${s.warning?'<p class="ac-hint">'+esc(s.warning)+'</p>':''}
+       <section class="ac-metrics">${metrics.map(([k,v])=>`<div><small>${k}</small><strong>${esc(v)}</strong></div>`).join('')}</section>
+-      <nav class="ac-tabs">${[['jobs','업무 목록'],['files','자동 폴더 '+boardRows().length+(boardRows().some(r=>['error','empty','sync'].includes(r.state))?' !':'')],['attention','확인 필요 '+review.length],['runs','실행 결과'],['agents','무이·루미 연결']].map(([k,v])=>`<button type="button" data-ac="tab" data-id="${k}" aria-pressed="${tab===k}">${v}</button>`).join('')}<span></span>${btn('refresh','새로고침')}${btn('folder','결과 폴더')}</nav>
+-      ${tab==='files'?board():tab==='agents'?agents():tab==='runs'?(s.runs.length?s.runs.map(r=>`<div class="ac-run"><b>${esc(clean(r.name))}</b>${tag(r.status)}<span>${esc(r.at)}</span>${btn('result','결과 열기',r.id)}</div>`).join(''):'<p class="ac-hint">실행한 업무가 없습니다. 테스트 전표는 실적에 포함되지 않습니다.</p>'):
+-       tab==='attention'?`<div class="ac-actions">${btn('jump','읽기 설정','settings')}${btn('jump','입찰·낙찰','bids332')}${btn('jump','원재료 입고','intake')}</div>${group('최근 결과와 권한 확인',review)||'<p class="ac-hint">현재 표시할 경고가 없습니다. 실행 전인 업무는 업무 목록에서 확인하세요.</p>'}`:
++      <nav class="ac-tabs">${[['forms','서류 자동작성'],['jobs','예약 업무'+(review.length?' · 확인 '+review.length:'')],['runs','실행 결과']].map(([k,v])=>`<button type="button" data-ac="tab" data-id="${k}" aria-pressed="${tab===k}">${v}</button>`).join('')}<span></span>${tab==='forms'?'':btn('folder','결과 폴더')}</nav>
++      ${tab==='forms'?board():tab==='runs'?(s.runs.length?s.runs.map(r=>`<div class="ac-run"><b>${esc(clean(r.name))}</b>${tag(r.status)}<span>${esc(r.at)}</span>${btn('result','결과 열기',r.id)}</div>`).join(''):'<p class="ac-hint">실행한 예약 업무가 없습니다.</p>'):
+         `${quick()}
+-        <div class="ac-top"><p>${s.stopped?'전체 중지 상태입니다. 필요한 업무만 이어하기로 켜세요.':'예약은 이 PC가 켜져 있고 Windows에 로그인한 동안 실행됩니다.'}</p>
+-        <div class="ac-actions">${s.stopped?'':btn('bundle','선택 실행','once')}${btn('bundle','일상 업무 예약','schedule',true)}</div></div>
+-        ${group('일상 업무',daily)}${group('프로그램·백업',extra)}
++        <div class="ac-top"><p>${s.stopped?'전체 중지 상태입니다. 필요한 업무만 이어하기로 켜세요.':'예약은 이 PC가 켜져 있고 Windows에 로그인한 동안 실행됩니다. 모두 기본은 꺼짐이며 필요한 것만 켭니다.'}</p>
++        <div class="ac-actions">${s.stopped?'':btn('bundle','선택 실행','once')}${btn('bundle','일상 업무 예약','schedule',true)}${enabled?btn('stop','전체 중지'):''}</div></div>
++        ${group('일상 업무',daily)}${group('백업',extra)}
++        ${weighBox()}
+         <p>PC가 꺼졌거나 절전 중이면 다시 시작한 뒤 최근 회차만 처리하고 놓친 횟수를 표시합니다. 계근대 로그인과 파일 내보내기는 별개입니다.</p>`}`;
++    const f=root().querySelector('[data-force]');if(f)f.onchange=()=>{force=f.checked;};
+   }
+ 
+   async function load(){
+@@ -163,12 +172,13 @@
+           timer=setTimeout(poll,8000);return;
+         }
+         load().catch(x=>showErr(x.message));
+-      },8000);
++      },forms?.board?.batch?.running?3000:8000);
+     }
+   }
+   async function act(body){await post(endpoint,body);await load();}
+   function edit(j){
+-    const k=j?.kind||'morning', at=j?.at||'07:00';
++    if(!j)return;
++    const k=j.kind, at=j.at||'07:00';
+     const select=(title,key,pairs,v)=>`<label class="f">${title}<select name="${key}">${opts(pairs,v)}</select></label>`;
+     const html=`<div class="ac-form">
+       ${j?'':select('업무 종류','kind',s.kinds,k)}
+@@ -177,11 +187,11 @@
+       ${select('실행 조건','when',{'day':'지정 시각','매시간':'매시간 정각','변경':'자동작성 결과 변경'},at.includes(':')?'day':at)}
+       <label class="f">시각<input name="time" type="time" value="${at.includes(':')?esc(at):'07:00'}"></label>
+       <div class="ac-week">${days.map((d,i)=>`<label><input type="checkbox" value="${i}" ${!j||j.days.includes(i)?'checked':''}>${d}</label>`).join('')}</div>
+-      ${select('실행 담당','owner',labels,j?.owner||'local')}
++      ${select('실행 담당','owner',labels,labels[j?.owner]?j.owner:'local')}
+       ${select('결과 폴더','folder',{'업무별':'업무별','날짜별':'날짜별','보고용':'보고용'},j?.folder||'업무별')}
+       <label><input type="checkbox" name="notify" ${j?.notify===false?'':'checked'}> 확인 필요·실패 시 Windows 알림</label>
+       <label><input type="checkbox" name="enabled" ${j?.enabled?'checked':''}> 예약 실행 켜기</label></div>
+-      <p>원장 확정·발송·결제는 자동으로 처리하지 않습니다. 무루는 로컬 Gemma 4 12B로 주요 항목을 골라 줍니다. 무이·루미는 별도 연결 시 업무 종류·날짜·건수와 변경 코드 파일명만 인계합니다.</p>`;
++      <p>원장 확정·발송·결제는 자동으로 처리하지 않습니다. 무루 요약은 로컬 Gemma 4 12B로 주요 항목을 골라 줍니다.</p>`;
+     const field=(c,n)=>c.el.querySelector('[name="'+n+'"]');
+     modal({title:j?'업무 설정':'업무 추가',html,wide:true,onOpen:c=>{
+       const kind=field(c,'kind'),when=field(c,'when');
+@@ -196,20 +206,27 @@
+         days:[...c.el.querySelectorAll('.ac-week input:checked')].map(x=>Number(x.value))});
+     }}]});
+   }
+-  function connect(w){
+-    const a=s.agents[w];
+-    modal({title:a.name+' 연결 설정',html:`<p>① 작업 폴더를 열고 지시문을 복사하세요. ② 해당 앱이 로컬 예약을 지원하면 아래 시각 이후로 등록하세요. ③ 인계를 허용한 뒤 ‘연결 테스트’을 누르세요.</p>
+-      <p>기존 설정을 저장하면 이전 대기가 취소됩니다. 업무 종류·일자·건수와 변경 코드 파일명만 전달합니다. 원문·계정 정보·금액은 보내지 않습니다. 외부 앱의 사용 권한과 구독 한도를 확인하세요.</p>
+-      <div class="ac-form"><label class="f">인계 시작 시각<input type="time" value="${esc(a.at)}"></label><label class="f">하루 허용 건수<input type="number" value="${a.limit}" min="1" max="12"></label></div>
+-      <p><label><input type="checkbox" ${a.enabled?'checked':''}> 위 범위의 인계를 허용합니다</label></p><pre>${esc(a.folder)}</pre>`,buttons:[
+-        {label:'취소',cls:'sub'},{label:'저장',run:c=>act({op:'agent',actor:w,at:c.el.querySelector('input[type=time]').value,limit:Number(c.el.querySelector('input[type=number]').value),enabled:c.el.querySelector('input[type=checkbox]').checked})}]});
+-  }
+   async function click(e){
+     const b=e.target.closest('[data-ac]');if(!b||b.disabled)return;
+     const {ac:op,id}=b.dataset;
+     b.disabled=true;
+     try{
+       if(op==='tab'){tab=id;render();return;}
++      if(op==='more'){if(e.target.closest('a,button:not([data-ac=more])'))return;opened.has(id)?opened.delete(id):opened.add(id);render();return;}
++      if(op==='runall'){
++        const what=id?kinds[id]:'수집신고와 증명신청';
++        if(!await confirmBox(what+' 자동 폴더의 현장을 지금 작성합니다. '+(force?'이미 작성한 현장도 모두 다시 작성합니다. ':'새로 넣었거나 자료가 바뀐 현장만 작성합니다. ')+'이전 작성본은 작성 결과 폴더에 그대로 남습니다.','자동실행'))return;
++        const out=await post('/api/forms333/run',{mode:id||'',force});
++        if(out.status)forms=out.status;
++        toast('자동실행을 시작했습니다. 현황표에서 진행 상태를 볼 수 있습니다.');
++        render();setTimeout(()=>load().catch(()=>{}),2500);return;
++      }
++      if(op==='skeleton'){
++        const out=await post('/api/forms333/skeleton',{});
++        if(out.status)forms=out.status;
++        toast(out.made?.length?'기본 폴더 '+out.made.length+'개를 만들었습니다.':'기본 폴더가 이미 있습니다.');
++        render();return;
++      }
+       if(op==='refresh'){loginChecked=0;return await act({op:'refresh'});}
+       if(op==='bundle')return bundle(id);
+       if(op==='jump'&&['intake','bids332','settings'].includes(id))return go(id,id==='settings'?'ai':undefined);
+@@ -249,27 +266,19 @@
+         toast('통합 OS 자동 시작을 '+(enable?'켰습니다.':'껐습니다.'));
+         return;
+       }
+-      if(op==='new'||op==='edit')return edit(s.jobs.find(j=>j.id===id));
+-      if(op==='config')return connect(id);
+-      if(op==='copy'){
+-        try{await navigator.clipboard.writeText(s.agents[id].prompt);toast('예약 지시문을 복사했습니다.');}
+-        catch(_){modal({title:'예약 지시문',html:'<textarea rows="10" readonly>'+esc(s.agents[id].prompt)+'</textarea>'});}
+-        return;
+-      }
+-      if(op==='off'){const a=s.agents[id];return await act({op:'agent',actor:id,at:a.at,limit:a.limit,enabled:false});}
+-      if(op==='sample'||op==='result'){
+-        const trial=op==='sample',r=trial?null:s.runs.find(x=>x.id===id);
+-        const d=trial?await post(endpoint,{op}):r?.data;
++      if(op==='edit')return edit(s.jobs.find(j=>j.id===id));
++      if(op==='result'){
++        const r=s.runs.find(x=>x.id===id);
++        const d=r?.data;
+         const lines=d?[d.title,d.asof,...d.lines,...d.issues,...d.sources,r?.ai,r?.aiPending?'AI 요약 대기':'']:[r?.note];
+-        return modal({title:trial?'전표 계산 테스트 · 가상 자료':clean(r.name),wide:true,html:'<pre class="ac-result">'+esc(lines.filter(Boolean).map(clean).join('\n'))+'</pre>',buttons:[
++        return modal({title:clean(r.name),wide:true,html:'<pre class="ac-result">'+esc(lines.filter(Boolean).map(clean).join('\n'))+'</pre>',buttons:[
+           {label:'닫기',cls:'sub'},...(r?.path?[{label:'결과 파일 열기',run:()=>post(endpoint,{op:'open',id})}]:[])]});
+       }
+-      if(op==='stop'&&!await confirmBox('센터 예약과 인계를 모두 끕니다. 기존 폴더 자동작성과 자료 갱신 설정은 유지됩니다.','전체 중지',true))return;
++      if(op==='stop'&&!await confirmBox('예약 업무를 모두 끕니다. 서류 자동작성과 자료 갱신 설정은 유지됩니다.','전체 중지',true))return;
+       await act({op,id,actor:id});
+-      if(op==='test')toast('테스트 진행 상태를 인계 이력에서 확인하세요.');
+     }catch(x){toast(x.message,'bad');}finally{b.disabled=false;}
+   }
+   return {load};
+ })();
+-page('automation',{el:'pageAutomation',title:'자동화 센터',sub:'예약 업무와 실행 결과',icon:'calendar',load:Center34.load});
++page('automation',{el:'pageAutomation',title:'자동화 센터',sub:'서류 자동작성 · 현황표 · 예약 업무',icon:'calendar',load:Center34.load});
+ 
+diff -ruN -x __pycache__ -x 양식원본 base/app/web/index.html dev/app/web/index.html
+--- base/app/web/index.html	2026-12-15 10:33:03.113303073 +0000
++++ dev/app/web/index.html	2026-12-15 16:15:56.830765520 +0000
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="color-scheme" content="dark light">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+-<title>에코에너지원 전용 ERP + AI 업무관리 시스템 · 루미 × 무이 통합 OS 3.4.8</title>
++<title>에코에너지원 전용 ERP + AI 업무관리 시스템 · 루미 × 무이 통합 OS 4.0</title>
+ <link rel="icon" href="data:,">
+ <link rel="stylesheet" href="/web/app.css">
+ <link rel="stylesheet" href="/web/desk.css">
+@@ -42,7 +42,7 @@
+ <aside>
+   <div class="brand">
+     <div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c3-5 6-8 11-10"/></svg></div>
+-    <div title="에코에너지원 전용 ERP + AI 업무관리 시스템"><b>에코에너지원</b><span id="ver">루미 × 무이 통합 OS 3.4.8</span></div>
++    <div title="에코에너지원 전용 ERP + AI 업무관리 시스템"><b>에코에너지원</b><span id="ver">루미 × 무이 통합 OS 4.0</span></div>
+   </div>
+   <button type="button" id="menuButton" aria-controls="nav" aria-expanded="false"><span data-icon="menu"></span>메뉴</button>
+   <nav id="nav" aria-label="업무 메뉴"></nav>
+diff -ruN -x __pycache__ -x 양식원본 "base/\353\243\250\353\257\270\353\254\264\354\235\264_4.0_\352\260\234\353\260\234\354\235\270\352\263\204.md" "dev/\353\243\250\353\257\270\353\254\264\354\235\264_4.0_\352\260\234\353\260\234\354\235\270\352\263\204.md"
+--- "base/\353\243\250\353\257\270\353\254\264\354\235\264_4.0_\352\260\234\353\260\234\354\235\270\352\263\204.md"	1970-01-01 00:00:00.000000000 +0000
++++ "dev/\353\243\250\353\257\270\353\254\264\354\235\264_4.0_\352\260\234\353\260\234\354\235\270\352\263\204.md"	2026-12-15 16:24:04.694731517 +0000
+@@ -0,0 +1,81 @@
++# 루미 × 무이 통합 OS 4.0 개발인계
++
++- 작성: 무이(Claude), 2026-12-16 새벽. 기준 설치본 3.4.8 → 4.0.
++- 지시: 밍굴 2026-12-16 00:55 (도장 크기, 소재지·숫자 셀에 맞춤, 동심리 산65 본수, 갑지 회색, 자동실행·현황표, 자동화 센터 정리, 양식 폴더, 넣은 파일 모두 사용, 버전 4).
++- 묶음: `에코에너지원_루미무이_통합OS_4.0_업데이트.cmd` (3.4.8에서만 적용, 적용 전 백업·R로 복구). 바뀐 파일 17개.
++
++## 1. 바뀐 파일
++
++| 파일 | 내용 |
++| --- | --- |
++| app/mui/collect_extract.py | 표준지재적조서 판독 보강: 쪼개진 소수(0●1250), 붙은 소반 표기(1-01-0), '표준지면적적' 같은 겹친 글자, 한 줄짜리 표, 본수·수고가 빠진 줄 복구(`_merge_cells`, `_plot_label`, `_plot_page`, `_plot_heights`) |
++| app/mui/fill40.py (새 파일) | 공문·허가증·야장에서 허가기간, 작업종, 위임인 생년월일·주소, 벌채목적 근거, 소반별 임령·흉고·수고·소재지를 읽어 빈칸 채움. 함께 넣은 기존 작성자료는 수량 계산에는 쓰지 않고 아직 빈 칸에만 사용(`_from_review`) |
++| app/mui/collect.py | `fill40.early` 연결, 벌채목적 근거 사용, 소나무류 파쇄 조건이 있으면 소나무류 주산물 포함, 소반별 소재지, 저장 뒤 `style40.finish` |
++| app/mui/pipeline.py | 비교용으로 분리한 작성자료를 `case.review40`으로 넘김 |
++| app/mui/seal_size345.py | 시트별 인쇄 배율 계산(`print_scale`), 공급계약서와 인쇄 크기가 같아지는 한 변(`side_for`) |
++| app/mui/style40.py (새 파일) | 저장한 엑셀 후처리: 숫자·수식 칸과 소재지 칸을 '셀에 맞춤'(줄바꿈 해제), 증명 서류의 진한 회색(C0C0C0 등)을 D9D9D9로 |
++| app/mui/cert.py, cert_layout.py | `style40.finish` 연결, 사진대지 소재지 한 줄 셀에 맞춤 |
++| app/mui/autodraft333.py | 양식 폴더(기본·업체 이름), `run_all`(자동실행), `skeleton`(기본 폴더 만들기), `sheet`(현황표 엑셀), 현황 줄에 양식·본수·수량·확인 항목 |
++| app/mui/automation34.py | 업무 종류에서 '개발 요청 준비', '프로그램 변경분 검토' 삭제(저장된 설정에서도 제외, 지난 결과 파일은 보존), 백업은 '백업 확인' 하나 |
++| app/server.py | POST `/api/forms333/run`, POST `/api/forms333/skeleton`, GET `/api/forms333/sheet`, 버전 표시 4.0 |
++| app/web/automation34.js, .css | 자동화 센터 화면 재구성: 서류 자동작성(자동실행·현황표) / 예약 업무 / 실행 결과. '무이·루미 연결', '업무 추가', '전표 계산 테스트' 제거 |
++| app/web/index.html, 버전.json | 4.0 표시 |
++| app/mui/versions344.py | 두 자리 버전(4.0)도 설치 버전·업데이트 파일로 인식 |
++
++DB·원장 구조 변경 없음. 보관함·자동작성 폴더의 기존 파일은 건드리지 않음.
++
++## 2. 동심리 산65 외 1필지 (본수 2본) 원인과 결과
++
++- 원인: 기초자료 PDF의 글자층에서 본수 '1'이 빠지고 소수가 쪼개져 있었고, 표준지 면적 표기와 소반 표기를 읽지 못해 두 소반이 한 덩어리로 묶였음.
++- 수정 뒤(컨테이너에서 실제 자료로 작성): 1-0-1 표준지 33본 → 743본, 2-0-1 표준지 42본 → 630본, 합계 1,373본. 재적 184.09 + 110.70 = 294.79㎥(공문 294.79㎥와 같음). 수량표 시트 2개.
++- 함께 채운 칸: 허가번호 산림공원과-5761, 허가일 2026.03.30, 허가기간 2026.03.30 ~ 2026.12.31, 벌채목적 수종갱신, 작업종 모두베기, 수종, 소반별 임령·흉고·수고·소재지, 위임인 생년월일·주소.
++- 제출본과 다른 점(밍굴 판단 필요)
++  - 제출본 본수 2,082본 중 동심리 1,452본은 수량표 수식(본수 ÷ ha당 재적 × 10000)에서 나온 값. 표준지 기준(33본 ÷ 0.04ha × 0.9ha)으로는 743본. 관전리 630본은 같음.
++  - 수집 예정량: 앱 321.57t(침엽 315.84, 활엽 5.73), 제출본 338.44t.
++  - 수집기간: 앱 기본은 벌채 종료일 + 60일. 제출본은 '수집승인일로부터 2026.12.30'. 제출 작성자료를 같이 넣으면 그 값을 씀.
++- 무이 판단(근거 1곳): 공문의 '소나무류 원목 및 지엽은 파쇄 후 이동' 조건이 있으면 소나무류를 주산물까지 수집량에 포함. 제출본도 소나무 주산물을 포함하고 있어 그렇게 맞춤.
++
++## 3. 서식
++
++- 갑지·계측증명서 직인: 공급계약서와 인쇄 크기가 같도록 시트 배율만큼 키움. 밍굴의 12-16 00:37 작성본에 적용해 LibreOffice로 PDF 변환 후 측정: 갑지 12.5mm → 약 18~24mm, 계약서 16~19mm, 계측증명서 10~12mm → 16~18mm. LibreOffice는 가로세로 비율이 Excel과 달라 정확한 값은 밍굴컴 Excel 출력으로 확인 필요.
++- 회색: 샘플 원본과 3.4.8 작성본 모두 C0C0C0이라 '샘플보다 진하다'는 차이는 파일에서 재현하지 못함. 더 연한 D9D9D9로 바꿈(무이 선택). 값은 `style40.LIGHT_GREY` 한 곳.
++- 셀에 맞춤: 밍굴 작성본에서 숫자 28칸, 소재지 6칸 적용. 수집신청은 허가신청서·조사서의 소재지와 숫자 칸.
++
++## 4. 자동 폴더와 자동화 센터
++
++- 폴더 구성: `자동작성\수집신고\{기본, 전주원목, 강현우드, …}\현장 폴더`, `자동작성\증명신청\{기본, 전주원목, 강현우드}\현장 폴더`. 기본 = 수집신고 전주원목 양식, 증명신청 포레스트 신청(거래처는 자료에서 판별). 업체 이름 폴더에 넣으면 그 업체 양식. 양식 폴더 없이 바로 넣은 현장도 예전처럼 기본으로 처리.
++- 증명신청 업체 폴더는 샘플이 있는 업체만 만든다(현재 전주원목·강현우드).
++- 자동실행: 새로 넣었거나 바뀐 현장만 작성. '이미 작성한 현장도 다시 작성'을 켜면 전부. 진행 수 표시, 현황표 화면·엑셀.
++- 기존의 30초 자동 확인은 그대로 동작.
++
++## 5. 시험
++
++| 항목 | 결과 |
++| --- | --- |
++| 동심리 실제 자료 작성(본수·재적·빈칸) | PASS (컨테이너) |
++| 자동 폴더: 기본 구성, 양식별 신청인, 자동실행, 중복 실행 거절, 다시 작성, 현황표, 파일 이름 무관 사용 | PASS 13/13 |
++| 자동화 센터 저장 설정 이전(삭제 업무 제거, 백업 유지, 지난 결과 보존) | PASS 6/6 |
++| 기존 현장 27곳 전후 대조(제출본 연결 끔) | 3.4.8 524/924 → 4.0 524/924, 작성 26·오류 1 동일(나빠진 곳 없음, 좋아진 곳도 없음) |
++| 직인 크기·회색·셀에 맞춤(밍굴 작성본에 적용 후 PDF) | PASS (LibreOffice 기준), ### 없음 |
++| 묶음 적용·복구 | 리눅스 사본에서 PASS (확인 → 적용 → 복구 → 다시 적용, 파일 17개) |
++| Windows 실행, 실제 화면, Excel PDF 출력, 증명서 처음부터 작성 | NOT RUN |
++| 서버 전체 기동 | NOT RUN (컨테이너 사본에 일부 모듈 없음. 구문 검사만) |
++
++## 6. 미해결·위험
++
++- 스캔+손글씨 기초자료(함평 등), 자동 폴더의 '읽지 못함' PDF 2건(부안 산림조사서, 옥석리 기초자료)은 그대로.
++- 소나무류 파쇄 규칙과 벌채목적 수종갱신 판단은 동심리 1곳 근거.
++- 샘플 없는 업체(퍼스트에너지·형제원목·로그앤비) 증명 양식 없음. 자동 폴더의 3자 계약 유통자 지정 없음.
++- 화면은 구문 검사만 했고 실제 브라우저에서 보지 못함.
++- 카스 DB 연동은 조회 전용 SQL 계정 대기.
++
++## 7. 복구
++
++업데이트 파일을 실행해 R을 누르면 3.4.8로 돌아간다. 4.0에서 새로 생긴 fill40.py, style40.py는 복구 때 제거된다. 자동 폴더에 만든 양식 폴더와 '넣는 방법.txt'는 남는다(지워도 무방).
++
++## 8. 루미 재검증 항목
++
++1. 밍굴컴에서 동심리 자료를 자동 폴더 '기본'에 넣고 자동실행 → 본수 1,373, 재적 294.79 확인.
++2. 증명서 한 건을 Excel로 PDF 출력해 갑지·계약서 직인 지름 비교.
++3. 자동화 센터 세 탭 화면과 현황표 엑셀.
++4. 소나무류 파쇄 규칙을 다른 재선충·파쇄 조건 현장에서 검산.
+diff -ruN -x __pycache__ -x 양식원본 "base/\353\262\204\354\240\204.json" "dev/\353\262\204\354\240\204.json"
+--- "base/\353\262\204\354\240\204.json"	2026-12-15 10:33:03.113629752 +0000
++++ "dev/\353\262\204\354\240\204.json"	2026-12-15 16:15:56.831353400 +0000
+@@ -1 +1 @@
+-{"name": "루미 × 무이 통합 OS", "version": "3.4.8", "basis": "2026-12-15"}
+\ No newline at end of file
++{"name": "루미 × 무이 통합 OS", "version": "4.0", "basis": "2026-12-16"}
+\ No newline at end of file

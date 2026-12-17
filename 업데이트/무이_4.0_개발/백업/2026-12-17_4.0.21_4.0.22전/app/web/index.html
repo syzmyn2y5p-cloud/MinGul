@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에코에너지원 전용 ERP + AI 업무관리 시스템 · 루미 × 무이 통합 OS 4.0.21</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/web/app.css">
+<link rel="stylesheet" href="/web/desk.css">
+<link rel="stylesheet" href="/web/centers.css">
+<link rel="stylesheet" href="/web/present.css">
+<link rel="stylesheet" href="/web/contracts2.css">
+<link rel="stylesheet" href="/web/assistant2.css">
+<link rel="stylesheet" href="/web/categories.css">
+<link rel="stylesheet" href="/web/ledger-view.css">
+<link rel="stylesheet" href="/web/insights.css">
+<link rel="stylesheet" href="/web/clarity.css">
+<link rel="stylesheet" href="/web/field.css">
+<link rel="stylesheet" href="/web/categories24.css">
+<link rel="stylesheet" href="/web/photo24.css">
+<link rel="stylesheet" href="/web/theme25.css">
+<link rel="stylesheet" href="/web/forms25.css">
+<link rel="stylesheet" href="/web/list25.css">
+<link rel="stylesheet" href="/web/pc26.css">
+<link rel="stylesheet" href="/web/koen26.css">
+<link rel="stylesheet" href="/web/audit26.css">
+<link rel="stylesheet" href="/web/pellet29.css">
+<link rel="stylesheet" href="/web/names30.css">
+<link rel="stylesheet" href="/web/quick33.css">
+<link rel="stylesheet" href="/web/compare33.css">
+<link rel="stylesheet" href="/web/verify33.css">
+<link rel="stylesheet" href="/web/health33.css">
+<link rel="stylesheet" href="/web/hub33.css">
+<link rel="stylesheet" href="/web/cas331.css">
+<link rel="stylesheet" href="/web/cash332.css">
+<link rel="stylesheet" href="/web/bids332.css">
+<link rel="stylesheet" href="/web/mcp332.css">
+<link rel="stylesheet" href="/web/automation34.css">
+<link rel="stylesheet" href="/web/home414.css">
+<link rel="stylesheet" href="/web/ui415.css">
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c3-5 6-8 11-10"/></svg></div>
+    <div title="에코에너지원 전용 ERP + AI 업무관리 시스템"><b>에코에너지원</b><span id="ver">루미 × 무이 통합 OS 4.0.21</span></div>
+  </div>
+  <button type="button" id="menuButton" aria-controls="nav" aria-expanded="false"><span data-icon="menu"></span>메뉴</button>
+  <nav id="nav" aria-label="업무 메뉴"></nav>
+  <div class="foot" id="navFoot"></div>
+</aside>
+
+<div class="wrap">
+<div class="top">
+  <h1 id="pageTitle"></h1><span class="sub" id="pageSub"></span>
+  <span class="right"><button type="button" class="desk-find" id="deskFind" aria-label="업무 파일 검색"><span data-icon="search"></span>검색·보고서</button>
+    <button type="button" class="desk-find" id="workAssistant" aria-keyshortcuts="Control+k" aria-label="업무 도우미" title="업무 도우미"><span data-icon="message"></span>업무 도우미 <kbd>Ctrl K</kbd></button>
+    <span id="topLedger"></span><span id="libTop"></span>
+    <button class="who" id="who" title="내 설정" aria-label="내 설정"></button>
+    <button class="iconbtn" id="topLock" title="화면 잠그기" aria-label="화면 잠그기" data-icon="lock"></button></span>
+</div>
+<div id="err" class="err hidden" role="alert"></div>
+
+<!-- ============================================================ 홈 -->
+<main id="pageReports" class="one hidden"><div id="reportCenter" class="center-view"></div></main>
+<main id="pageHub33" class="one hidden"><div id="hub33"></div></main>
+<main id="pageAgenda" class="one hidden"><div id="agenda" class="center-view"></div></main>
+<main id="pageEnvironment" class="one hidden"><div id="environment" class="center-view"></div></main>
+<main id="pageEco" class="one hidden"><div id="eco" class="center-view"></div></main>
+<main id="pageSources" class="one hidden"><div id="sources" class="center-view"></div></main>
+<main id="pagePresentation" class="one hidden"><div id="presentation"></div></main>
+<main id="pageDaily" class="one hidden"><div id="daily"></div></main>
+<main id="pageBrowse" class="one hidden"><div id="browse"></div></main>
+<main id="pageHome" class="one hidden"><div id="home"></div></main>
+
+<!-- ============================================================ 서류 작성 -->
+<main id="pageNew" class="hidden">
+<div class="steps" id="steps" style="grid-column:1/-1;margin:0"></div>
+<div>
+  <div class="card" data-step="1">
+    <h2><span class="n">1</span>업무와 신청인</h2>
+    <div class="seg" id="mode"><button data-v="collect" class="on" aria-pressed="true">수집허가 신청</button><button data-v="cert" aria-pressed="false">증명 발급신청</button></div>
+    <div class="grid">
+      <label class="f" data-info="applicant">신청인<select id="applicant"><option value="auto">신청인 확인 중</option></select></label>
+      <label class="f" data-info="receipt">접수일 (위임일·작성일)<input type="date" id="receipt"></label>
+      <label class="f collectOnly" data-info="term">수집기간<select id="term"></select></label>
+      <label class="f certOnly hidden" data-info="batch">증명 차수<select id="batch"><option value="" selected>없음</option><option value="1차">1차</option><option value="2차">2차</option><option value="3차">3차</option><option value="4차">4차</option><option value="5차">5차</option><option value="6차">6차</option><option value="custom">직접 입력 (7차 이상)</option></select></label>
+      <label id="batchCustom" class="f hidden">차수 직접 입력 (차)<input id="batchNumber" type="number" min="7" placeholder="예) 7" max="9999" step="1" inputmode="numeric"></label>
+      <label class="f" data-info="site">소재지 (자동 인식값 수정)<input type="text" id="target"></label>
+    </div>
+    <div class="grid" id="certRow" style="margin-top:12px">
+      <label class="f" data-info="sample">증명 양식<select id="sample"><option value="">거래처별 양식</option></select></label>
+      <label class="f" data-info="sampleFile">원본 양식 등록(.xls/.xlsx)<input type="file" id="sampleFile" accept=".xls,.xlsx"></label>
+    </div>
+    <section class="certOnly hidden" id="contract344" aria-labelledby="contractTitle344">
+      <div class="contract344-head"><h3 id="contractTitle344">공급계약서</h3>
+        <span id="contractKind344" role="status">2자 계약</span>
+        <span class="contract344-buyer">공급처 <b>포레스트</b></span></div>
+      <div class="contract344-parties">
+        <div>
+          <label class="f" data-info="collector">수집자<select id="certCollector"><option value="">첨부 서류에서 수집자 확인</option></select></label>
+          <input type="text" id="certCollectorName" class="hidden" aria-label="수집자 성명 또는 상호" placeholder="수집자 성명 또는 상호" maxlength="64" autocomplete="off">
+        </div>
+        <div>
+          <label class="f" data-info="distributor">유통자 (선택)<select id="certDistributor"><option value="">없음</option></select></label>
+          <input type="text" id="certDistributorName" class="hidden" aria-label="유통자 성명 또는 상호" placeholder="유통자 성명 또는 상호" maxlength="64" autocomplete="off">
+        </div>
+      </div>
+      <p class="note" id="certLicenses345">원목생산업 등록증은 수집자, 제재업 등록증은 공급처 기준입니다. 위임받은 유통자가 있으면 선택하세요.</p>
+    </section>
+    <div class="live333" id="formSource333" role="status"></div>
+  </div>
+
+  <div class="card" data-step="2">
+    <h2><span class="n">2</span>현장 파일</h2>
+    <div class="field341">
+      <div class="pathrow"><input type="search" id="fieldQuery341" maxlength="90" aria-label="현장 검색" placeholder="현장명·지번·업체 검색"><button type="button" id="fieldFind341" class="btn sub">현장 찾기</button></div>
+      <div id="fieldMatches341" aria-live="polite"></div>
+      <div class="note">선택한 현장의 하위 폴더까지 함께 읽습니다.</div>
+    </div>
+    <div class="drop" id="drop"><b>공문과 재적·소반 기초자료를 넣으세요. 산지개발·숲가꾸기는 공사계약서도 읽습니다.</b>
+      <div class="bar" style="justify-content:center;margin:14px 0 0"><button class="btn sub" id="pickFiles">파일 선택</button><button class="btn sub" id="pickDir">폴더 선택</button></div>
+      <div class="pathrow"><input type="text" id="pathIn" aria-label="현장 폴더 경로" placeholder="폴더 경로 붙여넣기"><button class="btn sub" id="pathAdd">경로로 넣기</button></div>
+      <input type="file" id="files" multiple class="hidden"><input type="file" id="dir" webkitdirectory multiple class="hidden">
+      <div class="note">현장 폴더를 통째로 넣으면 됩니다. 기존 작성본(엑셀)을 같이 넣으면 다른 칸을 찾아 기존 값으로 고칩니다.</div>
+      <div class="note collectOnly">벌채 신고수리증과 변경 공문, 붙임 서류도 함께 넣어 주세요.</div>
+    </div>
+    <section id="photoPick" class="certOnly hidden" aria-labelledby="photoPickTitle">
+      <h3 id="photoPickTitle">사진대지</h3>
+      <div class="ph-pick-grid">
+        <div>
+          <button type="button" class="btn sub" id="pickSatellite">반출 전 위성사진 선택</button>
+          <input type="file" class="hidden" id="photoSatellite" multiple accept=".jpg,.jpeg,.png,.tif,.tiff,.bmp,.webp">
+          <span id="photoBeforeCount" role="status"></span>
+        </div>
+        <div>
+          <button type="button" class="btn sub" id="pickDrone">반출 후 드론사진 선택</button>
+          <input type="file" class="hidden" id="photoDrone" multiple accept=".jpg,.jpeg,.png,.tif,.tiff,.bmp,.webp">
+          <span id="photoAfterCount" role="status"></span>
+        </div>
+      </div>
+      <p class="note">위성사진은 반출 전, 드론사진은 반출 후로 분류합니다. 자료 확인에서 직접 바꿀 수 있습니다.</p>
+    </section>
+    <details id="auto333">
+      <summary>폴더 자동작성 <span id="draftState333"></span></summary>
+      <p>입력 폴더 안에 현장별 하위 폴더를 만들고 자료를 넣으세요. 파일 변경이 멈추면 작성결과 폴더에 엑셀과 PDF를 준비합니다. 발급 실적에는 합산하지 않습니다.</p>
+      <div class="bar"><button class="btn sub" id="draftIn333">입력 폴더 열기</button><button class="btn sub" id="draftOut333">작성결과 열기</button></div>
+      <div id="draftLog333" aria-live="polite"></div>
+    </details>
+    <div class="files" id="fileList"></div>
+    <div class="bar" style="margin-top:12px">
+      <button class="btn" id="analyze" disabled>자료 확인</button>
+      <button class="btn sub" id="reset">새 신청</button>
+      <span class="busy" id="busy" role="status"></span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="previewCard" data-step="3">
+    <h2><span class="n">3</span>자료 확인 결과</h2>
+    <div id="preview"></div>
+    <div class="bar" style="margin-top:14px"><button class="btn" id="generate">서류 작성</button><span class="note" style="margin:0">작성한 뒤에도 값과 수량표를 고쳐서 다시 만들 수 있습니다.</span></div>
+  </div>
+
+  <div class="card hidden" id="resultCard" data-step="4">
+    <h2><span class="n">4</span>작성 결과</h2>
+    <div id="result"></div>
+  </div>
+
+  <div class="card hidden" id="editCard" data-step="5">
+    <h2><span class="n">5</span>입력값 수정</h2>
+    <div id="edit"></div>
+  </div>
+</div>
+<div class="side">
+  <div class="card">
+    <h2>신청 요약</h2>
+    <dl class="kv" id="summary"></dl>
+    <details class="form-help">
+      <summary>첨부 자료와 작성 기준</summary>
+      <ul class="rules collectOnly">
+        <li>지자체 공문과 소반별 재적·수량 자료를 한 현장씩 넣어 주세요.</li>
+        <li>면적·본수·재적은 공문과 붙임의 변경 내용을 우선합니다.</li>
+        <li>최초 벌채·매각 번호와 일자를 확인할 원문도 넣어 주세요.</li>
+        <li>접수일을 위임일과 작성일로 사용합니다.</li>
+      </ul>
+      <ul class="rules certOnly">
+        <li>해당 차수의 계근자료와 최초·변경 수집허가 공문을 넣어 주세요.</li>
+        <li>업체 양식을 선택하거나 직인이 들어 있는 원본을 등록하세요. 같은 이름의 다른 파일은 별도로 보관합니다.</li>
+        <li>세금계산서와 현장 사진은 넣은 장수에 맞춰 출력합니다.</li>
+      </ul>
+    </details>
+  </div>
+</div>
+</main>
+
+<!-- ============================================================ 보관함 -->
+<main id="pageArc" class="one hidden">
+  <div class="card">
+    <div class="grid">
+      <label class="f">저장 연도<select id="aYear"></select></label>
+      <label class="f">업체<select id="aVendor"><option value="">전체</option></select></label>
+      <label class="f">소재지<input type="text" id="aSite" placeholder="일부만 입력해도 됩니다"></label>
+      <label class="f">업무<select id="aKind"><option value="">전체</option><option value="collect">수집허가 신청</option><option value="cert">증명신청</option></select></label>
+      <label class="f">&nbsp;<button class="btn sub" id="aSearch">찾기</button></label>
+    </div>
+    <div class="bar">
+      <button class="btn danger small" id="aDelete" disabled>선택 삭제</button>
+      <span class="note" id="aSelInfo" style="margin:0"></span>
+    </div>
+    <div id="aConfirm" class="confirm hidden"></div>
+    <div id="arcList" style="margin-top:8px"></div>
+  </div>
+  <div class="card hidden" id="arcDetailCard"><div id="arcDetail"></div></div>
+</main>
+
+<!-- ============================================================ 현장 통계 -->
+<main id="pageStat" class="one hidden">
+  <div class="card">
+    <h2>현장 통계 <span class="note" style="font-weight:400;margin:0">보관함 작성본과 과거 제출본</span></h2>
+    
+    <div class="grid" style="margin-top:12px">
+      <label class="f">기준 연도<select id="stYear"></select></label>
+      <label class="f">업체·신청인<select id="stVendor"><option value="">전체</option></select></label>
+      <label class="f">업무<select id="stKind"><option value="">전체</option><option value="수집허가 신청">수집허가 신청</option><option value="증명신청">증명신청</option></select></label>
+      <label class="f">현장·허가번호<input type="text" id="stQ" placeholder="일부만 입력"></label>
+      <label class="f">&nbsp;<a class="btn sub" id="stXlsx" href="/api/stats.xlsx?year=current">엑셀로 받기</a></label>
+    </div>
+    <div class="note" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      2025년까지의 기록
+      <button class="plain-link" type="button" id="stPastCollect">벌채 허가연도별 통계</button>
+      <button class="plain-link" type="button" id="stPastCert">계측 종료연도별 통계</button>
+    </div>
+    <p id="stExcluded" class="note hidden"></p>
+    <div class="stat" id="stTot"></div>
+    <section class="ix-panel" id="stGraph" aria-label="현장별 집계 그래프" hidden></section>
+    <div class="ix-details"><h3 id="stCaption">상세 내역</h3>
+      <button class="btn sub small" type="button" id="stColumns" aria-pressed="false" aria-controls="stList">전체 항목 보기</button>
+      <button class="plain-link" type="button" id="stReset">조회 조건 초기화</button>
+    </div>
+    <div id="stList" class="scroll" style="margin-top:10px"></div>
+    <p class="note">수집 신청 중량과 증명서의 허가량·계근 합계는 각각 톤(t) 단위입니다. 연도는 접수일·원본 작성일을 따르며, 접수일이 없는 이전 보관본에는 저장일을 표시합니다.</p>
+  </div>
+</main>
+
+<!-- ============================================================ 자료 폴더 -->
+<main id="pageLib" class="one hidden">
+  <section class="card perm404" id="permits404">
+    <div class="perm404-head">
+      <h2>원본 허가증·등록증</h2>
+      <span class="perm404-stat" id="permStat404"></span>
+      <input id="permQ404" type="search" placeholder="이름으로 찾기 (예: 원목생산업, 포레스트)" aria-label="허가증 찾기">
+      <button class="btn sub" id="permRefresh404">새로 읽기</button>
+    </div>
+    <p class="note">PDF와 사진은 “보기”를 누르면 새 탭에서 바로 열립니다. 한글(HWP)·엑셀 파일은 “열기”로 이 PC의 프로그램에서 엽니다. 원본 파일은 옮기거나 고치지 않습니다.</p>
+    <div id="permList404"></div>
+    <details class="perm404-dirs">
+      <summary>허가증 폴더 바꾸기</summary>
+      <label class="f">허가증 폴더 (한 줄에 하나, 비우면 바탕화면 ‘1.에코에너지원 자료\허가증’)<textarea id="permDirs404" placeholder="C:\Users\...\Desktop\1.에코에너지원 자료\허가증"></textarea></label>
+      <div class="bar"><button class="btn" id="permSave404">저장하고 다시 읽기</button></div>
+    </details>
+  </section>
+  <div class="card">
+    <h2>이 PC의 자료 폴더</h2>
+    <div id="libStat"></div>
+    <p class="note">업체별 목재생산업 등록증과 도장을 찾습니다. 과거 신청서는 조회용입니다. 새로 작성할 때는 이번 현장 자료를 넣어 주세요. 비워 두면 바탕화면의 미이용·서류양식·에코에너지원 자료 폴더와 무이 폴더의 바로가기를 자동으로 씁니다.</p>
+    <label class="f">자료 폴더 (한 줄에 하나, 비우면 자동)<textarea id="libFolders" placeholder="C:\Users\...\Desktop\13.미이용 수집신청서"></textarea></label>
+    <div class="bar"><button class="btn" id="libSave">저장하고 다시 읽기</button><span class="busy" id="libBusy"></span></div>
+    <div class="note" id="libRoots"></div>
+  </div>
+</main>
+
+<!-- ============================================================ 원재료 입고 -->
+<main id="pageIntake" class="one hidden">
+  <section class="card" id="cas331"></section>
+  <div class="card">
+    <h2>입고 원장에 저장한 전표</h2>
+    <div class="bar" style="margin-top:0">
+      <a class="btn sub small" id="inXlsx" href="/api/intake/report.xlsx">엑셀로 받기</a>
+      <span class="note" id="inLedgerNote" style="margin:0"></span>
+    </div>
+    <div class="tiles" id="inTiles"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">1</span>계근 파일 선택</h2>
+    <div class="drop" id="inDrop"><b>계근대에서 내보낸 계근 CSV 또는 엑셀(.xlsx, .xls) 사본을 끌어 놓으세요</b>
+      <div class="bar" style="justify-content:center;margin:14px 0 0"><button class="btn sub" id="inPick">파일 선택</button></div>
+      <input type="file" id="inFile" accept=".csv,.txt,.tsv,.xlsx,.xlsm,.xls" class="hidden">
+      <div class="note">계근 파일 사본을 읽고, 전표를 저장하면 선택한 자료에 반영합니다.</div>
+    </div>
+    <div id="inFileInfo"></div>
+    <span class="busy" id="inBusy"></span>
+  </div>
+
+  <div class="card hidden" id="inMapCard">
+    <h2><span class="n">2</span>열·단위 맞춤과 원본 미리보기</h2>
+    <div class="grid">
+      <label class="f">시트<select id="inSheet"></select></label>
+      <label class="f">머리글 행 번호<input type="number" id="inHeaderRow" min="1" step="1"></label>
+    </div>
+    <div id="inMapNotes"></div>
+    <h3 class="sub">전표를 구분하고 중량을 읽는 열 (* 는 꼭 필요)</h3>
+    <div class="mapgrid" id="inMapMain"></div>
+    <details style="margin-top:12px"><summary class="note" style="cursor:pointer">함께 남길 열 (계근시각·납품업체·소재지·품목 등)</summary><div class="mapgrid" id="inMapMore" style="margin-top:10px"></div></details>
+    <h3 class="sub">원본 앞부분 <span class="note" style="font-weight:400">(왼쪽 숫자는 원본 행 번호, 색칠한 줄이 머리글)</span></h3>
+    <div class="scroll" id="inRaw"></div>
+    <div class="bar" style="margin-top:14px"><button class="btn" id="inPreviewBtn">전표 판별하기</button><span class="note" style="margin:0">아직 저장하지 않습니다. 행마다 정상·중복·보류를 먼저 보여 줍니다.</span></div>
+  </div>
+
+  <div class="card hidden" id="inResCard">
+    <h2><span class="n">3</span>전표별 판별 결과</h2>
+    <div id="inResHead"></div>
+    <div class="chips" id="inChips"></div>
+    <div class="scroll" id="inResTable"></div>
+    <div id="inAcks"></div>
+    <div class="bar" style="margin-top:14px"><button class="btn" id="inCommitBtn">선택한 정상 전표 저장</button><span class="note" id="inCommitNote" style="margin:0"></span></div>
+  </div>
+
+  <div class="card hidden" id="inDoneCard">
+    <h2><span class="n">4</span>저장 결과</h2>
+    <div id="inDone"></div>
+  </div>
+
+  <div class="card">
+    <h2>입고 목록</h2>
+    <div class="bar" style="margin-top:0">
+      <div class="seg" id="inTabs" style="margin:0"><button data-v="cats" class="on">분류별</button><button data-v="tickets">입고 전표</button><button data-v="years">연도·월별</button><button data-v="stats">통계</button><span class="note" style="margin:0 6px;align-self:center">|</span><button data-v="holds">보류</button><button data-v="prices">단가표</button><button data-v="batches">가져오기 기록</button></div>
+      <span id="inFilters" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <select id="inBy" class="hidden" style="width:130px"><option value="supplier">업체별</option><option value="item">품목별</option><option value="cat1">구분별</option><option value="cat2">분류별</option><option value="origin">소재지별</option><option value="month">월별</option><option value="day">일별</option><option value="supplierItem">업체·품목별</option><option value="priceBasis">단가 근거별</option></select>
+        <select id="inYear" style="width:110px" title="연도별로 끊어 보기"><option value="">전체 연도</option></select>
+        <input type="text" id="inQ" placeholder="전표번호·업체·소재지·품목" style="width:220px">
+        <span class="note" style="margin:0">영업일</span><input type="date" id="inFrom" style="width:150px"><span class="note" style="margin:0">부터</span><input type="date" id="inTo" style="width:150px"><span class="note" style="margin:0">까지</span>
+      </span>
+    </div>
+    <div class="scroll" id="inList"></div>
+    <p class="note" id="inListNote"></p>
+  </div>
+  <div class="card hidden" id="inDetailCard"><div id="inDetail"></div></div>
+</main>
+
+<!-- ============================================================ 새 화면(스크립트가 채움) -->
+<main id="pagePermits" class="one hidden"><div id="permitDesk"></div></main>
+<main id="pageAlloc" class="one hidden"><div id="alloc"></div></main>
+<main id="pagePellet29" class="one hidden"><div id="pellet29"></div></main>
+<main id="pageContacts" class="one hidden"><section id="contacts415" class="card"></section></main>
+<main id="pageProd" class="one hidden"><section id="prod412" class="card"></section><div id="prod"></div></main>
+<main id="pageCashplan" class="one hidden"><section id="cash332"></section></main>
+<main id="pageBids332" class="one hidden"><section id="bids332"></section></main>
+<main id="pageAwards332" class="one hidden"><section id="awards332"></section></main>
+<main id="pageContracts2" class="one hidden"><div id="contracts2"></div></main>
+<main id="pageContract" class="one hidden"><div id="contract"></div></main>
+<main id="pageMgmt" class="one hidden"><div id="mgmt"></div></main>
+<main id="pageAutomation" class="one hidden"><section id="auto34"></section></main>
+<main id="pageSettings" class="one hidden"><div id="settings"></div></main>
+</div>
+
+<div class="progress float hidden" id="progress" role="status"><span class="spin"></span><span class="t" id="progText"></span><span class="s" id="progSec"></span></div>
+<div id="toasts" aria-live="polite"></div>
+
+<div id="lock" class="hidden" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="box">
+    <div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <h2 id="lockTitle">에코에너지원 통합관리</h2>
+    <p><span id="lockVer"></span></p>
+    <label class="lock-label" for="lockPw">비밀번호</label>
+    <input type="password" id="lockPw" autocomplete="off" aria-describedby="lockMsg lockHint" placeholder="비밀번호를 입력하세요" aria-label="비밀번호">
+    <button class="btn" id="lockBtn">잠금 해제</button>
+    <div class="msg" id="lockMsg" role="alert"></div>
+    <div class="hint" id="lockHint"></div>
+  </div>
+</div>
+
+<script src="/web/core.js"></script>
+<script src="/web/charts.js"></script>
+<script src="/web/insights.js"></script>
+<script src="/web/live333.js"></script><script src="/web/forms.js"></script>
+<script src="/web/intake.js"></script>
+<script src="/web/cas331.js"></script>
+<script src="/web/ops.js"></script>
+<script src="/web/product412.js"></script>
+<script src="/web/ui415.js"></script>
+<script src="/web/field.js"></script>
+<script src="/web/home.js"></script>
+<script src="/web/desk.js"></script>
+<script src="/web/reports.js"></script>
+<script src="/web/centers.js"></script>
+<script src="/web/present.js"></script>
+<script src="/web/contracts2.js"></script>
+<script src="/web/mcp332.js"></script>
+<script src="/web/assistant2.js"></script>
+<script src="/web/categories24.js"></script>
+<script src="/web/photo24.js"></script>
+<script src="/team-assets/bridge.js"></script>
+<script src="/web/pc26.js"></script>
+<script src="/web/koen26.js"></script>
+<script src="/web/audit26.js"></script>
+<script src="/web/pellet29.js"></script>
+<script src="/web/quick33.js"></script>
+<script src="/web/compare33.js"></script>
+<script src="/web/verify33.js"></script>
+<script src="/web/health33.js"></script>
+<script src="/web/hub33.js"></script>
+<script src="/web/cash332.js"></script>
+<script src="/web/bids332.js"></script>
+<script src="/web/automation34.js"></script>
+<script>page('cashplan',{el:'pageCashplan',title:'회사 수금계획',sub:'월별 예상 수량·단가 · 인센티브와 페널티 반영',icon:'trend',load:arg=>window.loadCash332(arg)});try {wireForms();} catch(e) {console.error('서류 초기화 실패',e);window.formInitFailed=true;} boot();</script>
+</body>
+</html>

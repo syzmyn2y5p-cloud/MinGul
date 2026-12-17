@@ -1,0 +1,42 @@
+{
+  "version": "3.1",
+  "from": "3.0.2",
+  "files": {
+    "app/lumiteam/engine.py": {
+      "old": "a4e034a05cb23114e5a6e0ac74ae82a6cc85a9dff50f152cd2abe5c0867c98b7",
+      "new": "f7abf0ab54a61ad7c4e69337fc1ae888f997664560f85b91602cdb6580af4e37"
+    },
+    "app/lumiteam/formal29.py": {
+      "old": "3386a36c07c1b85eb0616389d3802db0755a5dda501e63e9adac0bf45ef47189",
+      "new": "fa998c17a1671c0590127c197b77826db044be5644da598e8b6e1e91c2b8c72b"
+    },
+    "app/lumiteam/verified.py": {
+      "old": "49f0b1beb7d7629c16af2e1ed3ba95ad21c990bae170157937c43d9770623823",
+      "new": "d5afd09c1f457ba0c5cc33b2e826d0a061effff285d2d51ba59ed23689496b4f"
+    },
+    "app/lumiteam/web/desk.js": {
+      "old": "ecbaeef51abe60788943dd5cb78ce50dbf55cc3787734c645ae8707cd580bbb6",
+      "new": "6fde799e66a1d3e8dae7295995124a36af2bb8bdda7728aa1bc2d03a36b7ee6f"
+    },
+    "app/lumiteam/web/team.css": {
+      "old": "0895659d7ffcdfedb44c9a7a199b060de7c284fca7775034a05f612e6211ca97",
+      "new": "100154eea15ec7fa3e57f96a382329e9ed19b3d41933930e1e59df71f549443c"
+    },
+    "app/server.py": {
+      "old": "ee54fa06ea0a9ffbbffb79f03673dacae18e988d9880e780b50e10b19717be7f",
+      "new": "58f3e6d8a5b55983bfe11a7ba0e5bef556ae5a9aac086022df5234fcefa3aec4"
+    },
+    "app/web/index.html": {
+      "old": "b5633ec47d10112803759c6a580064a9ea456b48aedb5ac508d7ce1fd263d24e",
+      "new": "8aa5a32ea293f83307011dc619039930eb8e02d254df79fa4bce2d97b807a543"
+    },
+    "사용안내.md": {
+      "old": "53fb8a6bbcbf37a76367739290d4c18f99315caed6aac8556a7feb6524948a6f",
+      "new": "2cb934f715f86c0e3c21627a4d614d099265ce749fff88b7baf270e027969313"
+    },
+    "버전.json": {
+      "old": "aefdbec4c40e8f51bdf253e8886c3fb558107091d98142aef28719246ff17f40",
+      "new": "23347c57cc8a566ff3b3fa61cdb332d6d1865dccfb5eb17551e0f1695fa496b6"
+    }
+  }
+}

@@ -1,0 +1,136 @@
+[
+  {
+    "id": "imsil79-collect",
+    "mode": "collect",
+    "site": "임실군 삼계면 세심리 산79",
+    "vendorId": "전주원목",
+    "caseNote": "선택한 산79 수집 작성본의 계획량은 22,000㎡·721.94㎥·628.07톤입니다. 같은 필지의 2026년 4월 30일 수집허가증에는 28,000㎡·605.90톤이 기재돼 있습니다.",
+    "sourceDir": "13.미이용 수집신청서/전주원목/80. 전북 임실군 삼계면 세심리 산79 - 송운학",
+    "files": [
+      {
+        "name": "미이용산림바이오매스 수집신고 - 임실군 삼계면 세심리 산79.xlsx",
+        "category": "baseline",
+        "role": "당시 작성한 수집 계획 · 산79 신청서 및 수량표",
+        "size": 11588509,
+        "sha256": "c1e9655fc808ea3a6c1fd6996749883571da7e9671cc59320c39c0b44f63f9ea",
+        "source": "미이용산림바이오매스 수집신고 - 임실군 삼계면 세심리 산79.xlsx",
+        "sourceSha256": "c1e9655fc808ea3a6c1fd6996749883571da7e9671cc59320c39c0b44f63f9ea"
+      },
+      {
+        "name": "공문 및 신고수리증 - 전북 임실군 삼계면 세심리 산79 - 송운학.pdf",
+        "category": "permit",
+        "role": "산림사업 신고수리 공문·신고수리증",
+        "size": 461646,
+        "sha256": "2784ba02ec5d9671f6ee98723760e500f5551786f35af2837d2265633c3bfed2",
+        "source": "공문 및 신고수리증 - 전북 임실군 삼계면 세심리 산79 - 송운학.pdf",
+        "sourceSha256": "2784ba02ec5d9671f6ee98723760e500f5551786f35af2837d2265633c3bfed2"
+      },
+      {
+        "name": "기초자료  - 전북 임실군 삼계면 세심리 산79 - 송운학.pdf",
+        "category": "design",
+        "role": "산림사업 신고서·벌채 현장 조사자료",
+        "size": 979891,
+        "sha256": "bc56f9ebae155feb4653d6386c67a87c64cf2bb03a4fbbd0835d3cce9bc7897f",
+        "source": "기초자료  - 전북 임실군 삼계면 세심리 산79 - 송운학.pdf",
+        "sourceSha256": "bc56f9ebae155feb4653d6386c67a87c64cf2bb03a4fbbd0835d3cce9bc7897f"
+      },
+      {
+        "name": "전주원목 원목생산업등록증.pdf",
+        "category": "other",
+        "role": "수집신청인 전주원목의 목재생산업 등록증 · 원목생산업",
+        "size": 33066,
+        "sha256": "f255eddce4d2e207a601101db839a4306966641b7aa42f704bb54580993f0fa4",
+        "source": "전주원목 원목생산업등록증.pdf",
+        "sourceLocation": "vendor",
+        "sourceSha256": "f255eddce4d2e207a601101db839a4306966641b7aa42f704bb54580993f0fa4"
+      }
+    ]
+  },
+  {
+    "id": "imsil79-cert",
+    "mode": "cert",
+    "site": "임실군 삼계면 세심리 산79",
+    "vendorId": "전주원목",
+    "caseNote": "산79 수집허가증은 605.90톤, 계근자료와 기존 발급신청서는 782.15톤입니다. 176.25톤 차이의 관련 변경허가·정산 근거를 확인하세요.",
+    "sourceDir": "15.미이용 인증서/전주원목/0.인증서 완료/전북 임실군 삼계면 세심리 산79",
+    "files": [
+      {
+        "name": "미이용산림바이오매스 증명 발급신청서 - 전북 임실군 삼계면 세심리 산79.xls",
+        "category": "baseline",
+        "role": "기존 산79 증명 발급신청서 · 수집·공급 정보",
+        "size": 641024,
+        "sha256": "323a61b5c3f0b939c5d91b5fefe963da3bbe8fee294b255471395ddbf76e19f9",
+        "source": "미이용산림바이오매스 증명 발급신청서 - 전북 임실군 삼계면 세심리 산79.xls",
+        "sourceSha256": "323a61b5c3f0b939c5d91b5fefe963da3bbe8fee294b255471395ddbf76e19f9"
+      },
+      {
+        "name": "계근데이터_전북 임실군 삼계면 세심리 산79.xlsx",
+        "category": "weigh",
+        "role": "산79 계근 36건 · 실중량 합계",
+        "size": 14091,
+        "sha256": "cff05d1def67b863fa7047b0b85c0f20ab23e6a42afd7d11a5cf950cf8edf17e",
+        "source": "계근데이터_전북 임실군 삼계면 세심리 산79.xlsx",
+        "sourceSha256": "cff05d1def67b863fa7047b0b85c0f20ab23e6a42afd7d11a5cf950cf8edf17e"
+      },
+      {
+        "name": "5-5 전자세금계산서_전북 임실군 삼계면 세심리 산79_782.15톤_2026.05.29.JPG",
+        "category": "tax",
+        "role": "산79 전자세금계산서",
+        "size": 85204,
+        "sha256": "47df43a6e841c50503ff1345bb407cf1cd08b93de23560bf149aeeb7c25d6937",
+        "source": "5-5 전자세금계산서_전북 임실군 삼계면 세심리 산79_782.15톤_2026.05.29.JPG",
+        "sourceSha256": "47df43a6e841c50503ff1345bb407cf1cd08b93de23560bf149aeeb7c25d6937"
+      },
+      {
+        "name": "미이용산림바이오매스 수집허가증 - 세심리 산79 (원본 3쪽 발췌).pdf",
+        "category": "permit",
+        "role": "수집허가증 · 다필지 원본에서 산79 해당 3쪽 발췌",
+        "size": 1428428,
+        "sha256": "7c41344b9bd40851a9593ccfba79e77b74499f9f6f21a2b32e40347882a56274",
+        "source": "미이용산림바이오매스 수집허가증(세심 산77외3필).pdf",
+        "sourceSha256": "1abfe307a5825970103564e248151018ad43ec21221e6930efbb546a88bec76b",
+        "page": 3
+      },
+      {
+        "name": "공급계약서 - 세심리 산79 (원본 2쪽 발췌).pdf",
+        "category": "contract",
+        "role": "공급계약서 · 산79 기존 발급신청서 2쪽 발췌",
+        "size": 143381,
+        "sha256": "7dffdc4da940befc189b15cabe388a17157c45e05ad9a53a288398511c819929",
+        "source": "미이용산림바이오매스 증명 발급신청서 - 전북 임실군 삼계면 세심리 산79.pdf",
+        "sourceSha256": "10ba7f1cd8b89ddd8ec0854d79a203d23762f3168eafe6a5249948dbf777b984",
+        "page": 2
+      },
+      {
+        "name": "원목생산업 등록증 - 전주원목 (산79 원본 3쪽 발췌).pdf",
+        "category": "other",
+        "role": "전주원목 목재생산업 등록증 · 원목생산업",
+        "size": 71992,
+        "sha256": "d97b6f201f5e902e57c18c96dd99a30bcb44f0a85abfb7a76220758b5cb792e5",
+        "source": "미이용산림바이오매스 증명 발급신청서 - 전북 임실군 삼계면 세심리 산79.pdf",
+        "sourceSha256": "10ba7f1cd8b89ddd8ec0854d79a203d23762f3168eafe6a5249948dbf777b984",
+        "page": 3
+      },
+      {
+        "name": "제재업 등록증 - 포레스트 (산79 원본 4쪽 발췌).pdf",
+        "category": "other",
+        "role": "포레스트 목재생산업 등록증 · 제재업",
+        "size": 33217,
+        "sha256": "d9ce2ce7a723810052a4092982fa4f5d5e065d20fd60095d07dac86a3fadff11",
+        "source": "미이용산림바이오매스 증명 발급신청서 - 전북 임실군 삼계면 세심리 산79.pdf",
+        "sourceSha256": "10ba7f1cd8b89ddd8ec0854d79a203d23762f3168eafe6a5249948dbf777b984",
+        "page": 4
+      },
+      {
+        "name": "사진대지 - 세심리 산79 (원본 7쪽 발췌).pdf",
+        "category": "photo",
+        "role": "반출 전·후 사진대지 · 산79 기존 발급신청서 7쪽 발췌",
+        "size": 4538004,
+        "sha256": "ef0fcd9ac2b6ef1a901b4ef9e82a0a05657ec2b65d39219035ee375e70885a77",
+        "source": "미이용산림바이오매스 증명 발급신청서 - 전북 임실군 삼계면 세심리 산79.pdf",
+        "sourceSha256": "10ba7f1cd8b89ddd8ec0854d79a203d23762f3168eafe6a5249948dbf777b984",
+        "page": 7
+      }
+    ]
+  }
+]

@@ -1,0 +1,267 @@
+/* 검정 화면. 세이지는 조작과 현재 위치에, 계열색은 비교 수치와 그래프에 쓴다. */
+@media screen {
+  html[data-theme=dark] {
+    --bg: #000000;
+    --surface: #151614;
+    --surface2: #1f201e;
+    --field: #10110f;
+    --field-line: #696b63;
+    --th: #262724;
+    --line: #383a34;
+    --line2: #30312d;
+    --hover: #282a25;
+    --ink: #f3f2eb;
+    --mut: #c3c4bb;
+    --faint: #a7a99e;
+    --brand: #c6d1ab;
+    --brand-h: #d9e2c4;
+    --brand-soft: #282e22;
+    --brand-ink: var(--ink);
+    --on-brand: #141810;
+    --accent: var(--brand);
+    --side: #0b0c0a;
+    --side-ink: #e1e2d9;
+    --side-mut: var(--faint);
+    --side-on: var(--brand-soft);
+    --side-mark: var(--brand);
+    --r: 9px;
+    --ok: #b1d7b5;
+    --ok-soft: #213226;
+    --amber: #f1ca8c;
+    --amber-soft: #3b2e1e;
+    --warn: #ffafa4;
+    --warn-soft: #422623;
+    --warn-line: #a3675d;
+
+    --c1: #94c6ed;
+    --c2: #8ad4b7;
+    --c3: #edb580;
+    --c4: #c1b0e5;
+    --c5: #eb9fad;
+    --c6: #d9d485;
+    --c-grid: #3c3e38;
+    --c-axis: #96998e;
+    --c-gray: var(--mut);
+    --c-track: var(--line);
+  }
+
+  /* 탐색 메뉴 */
+  html[data-theme=dark] aside .brand .logo {
+    background: transparent;
+    color: var(--brand);
+    border: 1px solid var(--field-line);
+    border-radius: 7px;
+  }
+  html[data-theme=dark] aside .brand b { color: var(--ink); }
+  html[data-theme=dark] #nav .sec {
+    font-weight: 650;
+    font-size: .84rem;
+    letter-spacing: .01em;
+    padding-inline: 20px;
+  }
+  html[data-theme=dark] #nav .sec:hover { color: var(--ink); }
+  html[data-theme=dark] aside button.nav { border-radius: 5px; }
+  html[data-theme=dark] aside button.nav svg.i { color: var(--mut); }
+  html[data-theme=dark] aside button.nav:hover { background: var(--surface2); }
+  html[data-theme=dark] aside button.nav.on {
+    color: var(--brand);
+    background: var(--side-on);
+    font-weight: 700;
+  }
+  html[data-theme=dark] aside button.nav.on svg.i { color: currentColor; }
+  html[data-theme=dark] aside button.nav.on::before { top: 7px; bottom: 7px; }
+  html[data-theme=dark] .menu-filter {
+    background: var(--surface);
+    color: var(--mut);
+    border-color: var(--line);
+    border-radius: 6px;
+  }
+  html[data-theme=dark] .menu-filter:focus-within { border-color: var(--brand); }
+  html[data-theme=dark] .top .desk-find,
+  html[data-theme=dark] .top #workAssistant {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line);
+    border-radius: 6px;
+  }
+  html[data-theme=dark] .top .desk-find:hover,
+  html[data-theme=dark] .top #workAssistant:hover { border-color: var(--brand); }
+
+  /* 공통 조작 */
+  html[data-theme=dark] :is(.card h2, .panel h3, .desk-title h2, .modal h3) {
+    letter-spacing: -.025em;
+    line-height: 1.4;
+  }
+  html[data-theme=dark] :is(.btn, input, select, textarea),
+  html[data-theme=dark] input::file-selector-button { border-radius: 6px; }
+  html[data-theme=dark] .btn.sub:not(:disabled, .on, .danger, .ghost) {
+    background: var(--surface2);
+    border-color: var(--field-line);
+    color: var(--ink);
+  }
+  html[data-theme=dark] .btn.sub:not(:disabled, .on, .danger, .ghost):hover {
+    background: var(--hover);
+    border-color: var(--brand);
+  }
+  html[data-theme=dark] :is(.seg, .mini-tabs) {
+    border-radius: 7px;
+    background: var(--field);
+    border-color: var(--line);
+    gap: 3px;
+  }
+  html[data-theme=dark] :is(.seg, .mini-tabs, .case-tabs) button {
+    border-radius: 4px;
+    font-weight: 550;
+  }
+  html[data-theme=dark] :is(.seg, .mini-tabs, .case-tabs) button:not(.on, :disabled):hover {
+    background: var(--surface2);
+    color: var(--ink);
+  }
+  html[data-theme=dark] :is(.seg, .mini-tabs) button.on {
+    background: var(--brand);
+    color: var(--on-brand);
+    font-weight: 700;
+  }
+  html[data-theme=dark] .seg button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+  html[data-theme=dark] :is(.case-tabs, .setnav) button.on {
+    color: var(--brand);
+    background: var(--brand-soft);
+    font-weight: 700;
+  }
+  html[data-theme=dark] :is(.tabs, .source-tabs) button.on {
+    color: var(--brand);
+    border-bottom-color: var(--brand);
+  }
+  html[data-theme=dark] .source-tabs button:not(.on):hover { color: var(--ink); }
+
+  /* 신청 단계와 입력칸 */
+  html[data-theme=dark] #steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  html[data-theme=dark] #steps .st {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid var(--line);
+    border-radius: 0;
+    padding: 3px 2px 11px;
+    font-weight: 550;
+    color: var(--mut);
+    gap: 9px;
+  }
+  html[data-theme=dark] #steps .st i {
+    background: var(--surface2);
+    color: var(--mut);
+    flex: none;
+  }
+  html[data-theme=dark] #steps .st.now {
+    color: var(--ink);
+    border-color: var(--brand);
+    font-weight: 700;
+  }
+  html[data-theme=dark] #steps .st.now i { background: var(--brand); color: var(--on-brand); }
+  html[data-theme=dark] #steps .st.done i { background: var(--brand-soft); color: var(--brand); }
+  html[data-theme=dark] #pageNew [data-step] h2 .n {
+    color: var(--brand);
+    background: var(--brand-soft);
+    border-radius: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  html[data-theme=dark] #pageNew [data-step] > h2 { gap: 10px; margin-bottom: 16px; }
+  html[data-theme=dark] #pageNew #mode { margin-bottom: 19px; }
+  html[data-theme=dark] #pageNew label[data-info] { font-weight: 600; gap: 7px; }
+  html[data-theme=dark] #pageNew label[data-info] :is(input, select) { font-weight: 400; }
+  html[data-theme=dark] #pageNew #drop {
+    border-radius: 7px;
+    border-color: var(--field-line);
+    background: var(--field);
+  }
+  html[data-theme=dark] #pageNew #drop:is(:hover, :focus-within, .over) {
+    background: var(--surface2);
+    border-color: var(--brand);
+  }
+  html[data-theme=dark] #pageNew #pickFiles:enabled {
+    color: var(--on-brand);
+    background: var(--brand);
+    border-color: var(--brand);
+  }
+  html[data-theme=dark] #pageNew #pickFiles:enabled:hover { background: var(--brand-h); }
+  html[data-theme=dark] #pageNew #pickFiles:disabled {
+    color: var(--faint);
+    background: var(--surface2);
+    border-color: var(--line);
+  }
+  html[data-theme=dark] #preview [data-evidence] {
+    border-top: 1px solid var(--line);
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+  html[data-theme=dark] #preview [data-evidence] h3 { font-size: .97rem; margin-bottom: 6px; }
+  html[data-theme=dark] #summary { row-gap: 0; }
+  html[data-theme=dark] #summary :is(dt, dd) { padding-block: 10px; }
+  html[data-theme=dark] #summary dd:first-of-type,
+  html[data-theme=dark] #pageNew .form-help summary { color: var(--brand); }
+  html[data-theme=dark] #pageNew .card { scroll-margin-top: 6rem; }
+
+  /* 수치와 경고의 의미가 있는 곳에만 별도 색상을 쓴다. */
+  html[data-theme=dark] #home :is(.ledger-link, .progress-row, .source-link) { --tone: var(--brand); }
+  html[data-theme=dark] .work-ribbon .i,
+  html[data-theme=dark] .k-label i {
+    background: var(--surface2);
+    color: var(--mut);
+    border-radius: 6px;
+  }
+  html[data-theme=dark] .work-ribbon button b,
+  html[data-theme=dark] .report-choices button .i { color: var(--mut); }
+  html[data-theme=dark] :is(.work-ribbon, .report-choices) button:hover,
+  html[data-theme=dark] .kpi:is(:hover, :focus-visible) {
+    border-color: var(--brand);
+    color: var(--ink);
+  }
+  html[data-theme=dark] #stTot {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+  html[data-theme=dark] #stTot .tile .v { overflow-wrap: anywhere; }
+  html[data-theme=dark] #stTot .tile .u { white-space: nowrap; }
+  html[data-theme=dark] #stList tr > td.n { color: var(--ink); }
+  html[data-theme=dark] #contracts2 .cc-tag { color: var(--mut); }
+  html[data-theme=dark] #contracts2 .cc-tag:is([data-group="변경요청"], [data-group="추가계약 확인"]) { color: var(--amber); }
+  html[data-theme=dark] #contracts2 .cc-state.closed { color: var(--ok); }
+  html[data-theme=dark] #contracts2 .cc-new summary { color: var(--brand); }
+
+  html[data-theme=dark] #assist-panel {
+    color: var(--ink);
+    background: var(--surface);
+    border-color: var(--line);
+  }
+  html[data-theme=dark] #assist-panel :is(a, code) { color: var(--brand); }
+  html[data-theme=dark] #assist-panel :focus-visible { outline-color: var(--brand); }
+  html[data-theme=dark] #presentation {
+    --pr-bg: var(--side);
+    --pr-panel: var(--surface);
+    --pr-line: var(--line);
+    --pr-base: var(--ink);
+    --pr-note: var(--mut);
+    --pr-blue: var(--c1);
+    --pr-teal: var(--c2);
+    --pr-orange: var(--c3);
+    --pr-lilac: var(--c4);
+    --pr-rose: var(--c5);
+    --pr-gold: var(--c6);
+  }
+  html[data-theme=dark] #presentation .pr-tabs button[aria-pressed=true] {
+    background: var(--brand-soft);
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+  html[data-theme=dark] #presentation [data-pr-show] { background: var(--brand); color: var(--on-brand); }
+  html[data-theme=dark] #presentation :is(button, select):focus-visible { outline-color: var(--brand); }
+  html[data-theme=dark] #presentation button:enabled:hover { border-color: var(--brand); }
+}
+
+@media screen and (max-width: 680px) {
+  html[data-theme=dark] #steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-theme=dark] #steps .st { gap: 6px; padding-block: 5px 8px; }
+}

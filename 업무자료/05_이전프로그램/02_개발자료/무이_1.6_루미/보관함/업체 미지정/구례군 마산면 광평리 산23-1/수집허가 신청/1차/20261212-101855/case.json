@@ -1,0 +1,98 @@
+{
+ "vendor": "업체 미지정",
+ "vendorId": null,
+ "site": "구례군 마산면 광평리 산23-1",
+ "kind": "collect",
+ "kindLabel": "수집허가 신청",
+ "batch": "1차",
+ "applicant": "유한회사 전주원목",
+ "zipName": "미이용 산림바이오매스 수집허가 신청 - 구례군 마산면 광평리 산23-1.zip",
+ "xlsxName": "미이용 산림바이오매스 수집허가 신청 - 구례군 마산면 광평리 산23-1.xlsx",
+ "reviewName": "입력근거 검토표 - 구례군 마산면 광평리 산23-1.xlsx",
+ "counts": {
+  "확인": 31,
+  "계산": 9,
+  "서식근거": 1,
+  "회사원장": 15,
+  "판단": 1,
+  "미확인": 1
+ },
+ "needs": [
+  {
+   "label": "위임자 도장",
+   "status": "미확인",
+   "need": "박석근 도장 이미지가 업체 도장 폴더에 없습니다. 위임자 본인 도장을 직접 찍거나, 받은 도장 이미지를 ‘16.원재료 업체 도장’ 폴더에 이름으로 넣어 주세요(프로그램은 남의 도장을 새로 만들지 않습니다).",
+   "cells": []
+  }
+ ],
+ "verify": {
+  "xlsxIdentical": true,
+  "attachCount": 6,
+  "attachExpected": 6,
+  "attachHashesMatch": true
+ },
+ "attachments": [
+  {
+   "name": "경영계획(광평리 산23-1).pdf",
+   "sha256": "10b8104e02797d5239fdc305313ffda71c039a944d9dbbfc25989409697a8e7b",
+   "size": 2952397,
+   "group": "design"
+  },
+  {
+   "name": "공문 및 신고수리증 - 전남 구례군 마산면 광평리 산23-1.pdf",
+   "sha256": "daa042d11864a9320d8dcf828fa54855f7d190332784e2cc5f08df8315479f09",
+   "size": 703811,
+   "group": "permit"
+  },
+  {
+   "name": "기초자료- 전남 구례군 마산면 광평리 산23-1.xls",
+   "sha256": "aee147bd4fa9f5c158076c7e10cbda338c16b6d18169288ee62ac7872d45dd4b",
+   "size": 24460288,
+   "group": "design"
+  },
+  {
+   "name": "기초자료.pdf",
+   "sha256": "e487ac6fb1588a9ff28f6fecbc5a2e14820dcf739312eb2510200f8076770100",
+   "size": 493767,
+   "group": "design"
+  },
+  {
+   "name": "비율계산.xlsx",
+   "sha256": "dc443055f771797e13794332b306c9ab85b4ce16847554de4200578d56f9d1fb",
+   "size": 9892,
+   "group": "design"
+  },
+  {
+   "name": "산림사업(광평리 산23-1).pdf",
+   "sha256": "b030c666c84c50cc600cdf85afc1421f3f8171207e272b911bb317ce653abd28",
+   "size": 2113820,
+   "group": "permit"
+  }
+ ],
+ "excluded": [],
+ "stats": {
+  "fellingAreaM2": 87000.0,
+  "collectVolume": 741.154,
+  "collectTotalT": 641.8863,
+  "collectConiferT": 562.5344,
+  "collectBroadleafT": 79.3519,
+  "permitNo": "산림과-2517",
+  "holder": "박석근",
+  "collectPeriod": "수집승인일로부터 2026.11.20",
+  "applicantName": "김점석(전주원목)",
+  "delegateCompany": "유한회사 전주원목"
+ },
+ "blocking": [],
+ "source": {
+  "kind": "auto",
+  "label": "이번 서류에서 자동 읽기",
+  "detail": "수량·조사 내용은 이번에 넣은 공문·기초자료에서 직접 읽었습니다. 기존 작성본은 쓰지 않았습니다."
+ },
+ "id": "업체 미지정/구례군 마산면 광평리 산23-1/수집허가 신청/1차/20261212-101855",
+ "files": {
+  "xlsx": "미이용 산림바이오매스 수집허가 신청 - 구례군 마산면 광평리 산23-1.xlsx",
+  "zip": "미이용 산림바이오매스 수집허가 신청 - 구례군 마산면 광평리 산23-1.zip",
+  "review": "입력근거 검토표 - 구례군 마산면 광평리 산23-1.xlsx"
+ },
+ "savedAt": "2026-12-12 10:18:55"
+}

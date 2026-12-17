@@ -1,0 +1,455 @@
+diff -ru --strip-trailing-cr base/app/mui/cert.py dev/app/mui/cert.py
+--- base/app/mui/cert.py	2026-12-15 08:07:47.211553101 +0000
++++ dev/app/mui/cert.py	2026-12-15 10:32:49.766466447 +0000
+@@ -68,8 +68,10 @@
+     if not body or '수량' in body:
+         return None
+     # A total with volume and weight pairs is not the first species' individual quantity.
+-    body = re.sub(_NUMBER + r'(?:㎥|m³|본)', '', body)
+-    body = re.sub(r'([침활]엽수)종?\([^)]*\)', r'\1', body)
++    # 재적은 '390,58㎥'처럼 소수점이 쉼표로 찍힌 것까지 통째로 지운다(남은 숫자가 톤수에 붙지 않게).
++    body = re.sub(r'[\d,.]*\d(?:㎥|m³|본)', '', body)
++    # '침엽수(소나무 등)' 같은 설명 괄호만 지운다. '기타활엽수(549.34톤)'의 괄호는 허가 중량이다.
++    body = re.sub(r'([침활]엽수)종?\((?![\d,.]+톤)[^)]*\)', r'\1', body)
+     body = re.sub(r'[()]', '', body)
+     total_match = re.search(r'(?:합계|총계|계)톤?(' + _NUMBER + ')', body)
+     total = number(total_match.group(1)) if total_match else None
+diff -ru --strip-trailing-cr base/app/mui/cert_permit341.py dev/app/mui/cert_permit341.py
+--- base/app/mui/cert_permit341.py	2026-12-15 08:07:47.211476413 +0000
++++ dev/app/mui/cert_permit341.py	2026-12-15 10:32:49.766767709 +0000
+@@ -28,7 +28,8 @@
+         t = tight(text)
+         if '제목' in t[:290] and kind(text)=='collect':
+             return True
+-        if re.search(r'수집(?:변경)?허가증',t[:400]) and any(k in t for k in ('허가수량','수집을허가','수집면적')):
++        # 허가증 서식은 '수집 [ √ ] 허가증 [ ] 신고증'처럼 선택 표시가 사이에 낀다.
++        if re.search(r'수집\(?(?:변경)?\)?허가증',re.sub(r'\[[^\]]{0,2}\]','',t[:400])) and any(k in t for k in ('허가수량','수집을허가','수집면적')):
+             return True
+         if ('수집허가내역' in t or '수집승인내역' in t) and '침엽수' in t and '활엽수' in t:
+             return True
+@@ -45,6 +46,13 @@
+                          tight(text)[:650]) for text in doc.all_page_texts())
+ 
+ 
++def mend_dispatch(text):
++    """스캔 판독에서 '시행 산림휴양과6214'처럼 시행번호의 붙임표만 빠진 것을 되살린다."""
++    # 공문 아랫단의 시행 줄만 본다: 줄 첫머리 '시행 ○○과' 다음이 3~8자리 수이고 그 뒤가 줄 끝·괄호(시행일)·접수일 때.
++    # 본문 속 문장이나 날짜(2026. 9. 2.)는 번호가 아니므로 건드리지 않는다.
++    return re.sub(r'(?m)^([ \t]*시\s*행\s*[가-힣]{2,12}과)[ \t]*(?=\d{3,8}[ \t]*(?:\(|접\s*수|\r?$))', r'\1-', text or '')
++
++
+ def physical(doc):
+     """OCR 읽기 순서가 열 우선이면 수량·주소·날짜가 다른 줄에 섞인다. 원위치 행으로 복원한다."""
+     from . import scan333
+@@ -54,7 +62,7 @@
+             lines=scan333._lines(doc,i)
+             if lines:
+                 raw='\n'.join(line['text'] for line in lines)
+-        out.append(raw)
++        out.append(mend_dispatch(raw))
+     return out
+ 
+ 
+diff -ru --strip-trailing-cr base/app/mui/classify.py dev/app/mui/classify.py
+--- base/app/mui/classify.py	2026-12-15 08:07:47.211621647 +0000
++++ dev/app/mui/classify.py	2026-12-15 10:32:49.766811162 +0000
+@@ -54,7 +54,8 @@
+         return None
+     if _application(t) and (suffix in SHEETS or '신청인' in t or '접수번호' in t or '변경신고서' in t):
+         return 'baseline', ''
+-    if re.search(r'수집(?:변경)?(?:허가증|승인서|신고수리증)|미이용산림바이오매스수집(?:변경)?허가제\d', t):
++    if (re.search(r'수집(?:변경)?(?:허가증|승인서|신고수리증)|미이용산림바이오매스수집(?:변경)?허가제\d', t)
++            or re.search(r'수집(?:\[[^\]]{0,2}\])?\(?(?:변경)?\)?허가증(?:\[[^\]]{0,2}\])?신고증', t) and '허가수량' in t):
+         return 'permit', 'collect_permit'
+     if _PERMIT.search(t):
+         return 'permit', 'felling_permit'
+diff -ru --strip-trailing-cr base/app/mui/collect_extract.py dev/app/mui/collect_extract.py
+--- base/app/mui/collect_extract.py	2026-12-15 08:07:47.211700170 +0000
++++ dev/app/mui/collect_extract.py	2026-12-15 10:32:49.767388562 +0000
+@@ -639,7 +639,7 @@
+             if m:
+                 ledger.put('projectAreaHa', num(m.group(1)), '사업면적(ha)', src('사업면적'))
+             m = re.search(r'(' + NUM + r')㎥(' + NUM + r')본', c)
+-            if m:
++            if m and (',' in m.group(2) or len(m.group(2).split('.')[0]) < 8):    # 쉼표 없이 8자리 이상은 여러 칸이 붙은 값
+                 ledger.put('fellingVolume', num(m.group(1)), '벌채재적(㎥)', src('신청수량 계'))
+                 ledger.put('fellingCount', num(m.group(2)), '벌채 본수', src('신청수량 계'))
+             for m in re.finditer(r'([가-힣]{2,3}(?:군|시))(?:수|장)귀하', c):
+diff -ru --strip-trailing-cr base/app/mui/official344.py dev/app/mui/official344.py
+--- base/app/mui/official344.py	2026-12-15 08:07:47.212767650 +0000
++++ dev/app/mui/official344.py	2026-12-15 10:32:49.767515374 +0000
+@@ -3,6 +3,7 @@
+ from dataclasses import dataclass
+ from decimal import Decimal
+ from types import SimpleNamespace
++import datetime
+ import re
+ 
+ from . import cert_permit341 as cp, permit_fields342 as pf, official332 as old
+@@ -24,6 +25,11 @@
+ _COL = re.compile(r'수집(?:\(?변경\)?|신청|기간|수량|계획|의|신고|[·ㆍ()])*(?:허가|승인|변경|수리|연장|연기)|수집신청.{0,15}승인')
+ _LOG = re.compile(r'벌채|산림사업(?:시행|변경)?신고|산림경영계획|입목매각|임산물매각|입목수확|벌목허가|생산재매각')
+ _CHANGE = re.compile(r'변경|연장|연기|정정|정오|수정')
++_BOX = re.compile(r'\[[^\]]{0,2}\]')
++def permit_form(text):
++    """'수집 [ √ ] 허가증 [ ] 신고증'처럼 선택 표시가 끼어 있는 허가증 서식 면."""
++    t=_BOX.sub('',tight(text))
++    return bool(re.search(r'수집\(?(?:변경)?\)?허가증',t[:260]) and '허가수량' in t and '벌채면적' in t)
+ def kind(text):
+     """제목 우선. 본문의 증명서 발급 안내나 인용 문서는 제목으로 삼지 않는다."""
+     t=tight(text)
+@@ -112,6 +118,9 @@
+         if (not domain and '제목' not in t[:330] and '수집허가증' in t[:200] and
+                 '허가수량' in t and '벌채면적' in t and not pf.front(text)):
+             domain='collect'
++        if not domain and '제목' not in t[:330] and not _SKIP.search(t[:190]) and any(permit_form(s) and not pf.front(s) for _,s in part):
++            # 표지 공문이 저해상도 스캔이라 제목을 읽지 못해도 허가증 서식 면이 있으면 수집 허가 자료다.
++            domain='collect'
+         if not domain and '제목' not in t[:330] and not _SKIP.search(t[:190]):
+             domain=next((kind(s) for _,s in part if re.search('수집변경?허가증|수집허가증|산림사업신고수리증',tight(s)[:200])), '')
+         if not domain:
+@@ -181,8 +190,42 @@
+             start,end=map(day,found)
+             if start and end and start<=end:
+                 period=(start,end,bool(re.search('연기기간|연장기간',t)))
++    if period is None and not collection:
++        period=_span_rows(lines)
+     return period
+ 
++_LOOSE=r'(20\d\d)[.년/-]\|?(?:(\d{1,2})[.월/-]\|?(\d{1,2})|(\d{2})(\d{2}))(?!\d)[.일]?'
++def _span_rows(lines):
++    """신고수리증 표의 '사업기간' 표제와 두 날짜가 여러 줄로 나뉜 스캔 판독.
++
++    표제 바로 뒤에 시작일·종료일이 이어질 때만 읽는다. 종료일의 점이 빠진 것(2026.12 31)은 월·일 두 자리씩으로 읽는다."""
++    rows=[tight(x) for x in lines]
++    found=set()
++    for i,t in enumerate(rows):
++        # 두 줄짜리 표제 '산림사업 / 기간' 사이 높이에 날짜 줄이 놓인 칸
++        if (0<i<len(rows)-1 and re.fullmatch(_LOOSE+r'[~∼-]+'+_LOOSE,t) and re.match('기간',rows[i+1])
++                and any(re.search(r'(?:사업|벌채|허가|작업)$',r) for r in rows[max(0,i-2):i]) and '수집' not in ''.join(rows[max(0,i-2):i])):
++            rows[i]='사업기간'+t
++            t=rows[i]
++        m=re.search(r'(?:벌채|사업|허가|작업)기간',t)
++        if not m and i and re.match('기간',t) and re.search(r'(?:사업|벌채|허가|작업)$',rows[i-1]):
++            m=re.match('기간',t)
++        if not m or re.search('수집|변경전|처리기간|연기|연장',t):
++            continue
++        chunk=t[m.end():]+'|'+'|'.join(rows[i+1:i+4])
++        hit=re.match(r'[:|]*'+_LOOSE+r'[|~∼-]*(?:부터)?[|~∼-]*'+_LOOSE,chunk)
++        if not hit:
++            continue
++        g=hit.groups()
++        try:
++            start,end=(datetime.date(int(p[0]),int(p[1] or p[3]),int(p[2] or p[4])).isoformat() for p in (g[:5],g[5:]))
++        except ValueError:
++            continue
++        if start<=end:
++            found.add((start,end))
++    if len(found)==1:
++        return (*found.pop(),False)
++
+ def purpose(text):
+     for row in old.purpose_text(text).splitlines():
+         # ‘벌채목적 □수확 ☑수종갱신’에서 표제보다 실제 선택 표시를 우선한다.
+@@ -317,7 +360,8 @@
+                 m=re.search(_N+pattern+r'\(('+_N+r')'+cubic+r'\)',s,re.I)
+             if m:
+                 yield 'logVolume',_num(m[1])
+-    for m in re.finditer(r'(?:수량\(톤\)|합계|허가수량)[^()]{0,55}?'+_N+pattern+r'\(('+_N+r')'+cubic+r'\)',tight(text),re.I):
++    # 허가증 수량 칸 'N톤 (N㎥)'. 글자 추출에서 위첨자가 빠져 '(Nm)'로 읽힌 것도 재적이다.
++    for m in re.finditer(r'(?:수량\(톤\)|합계|허가수량)[^()]{0,55}?'+_N+pattern+r'\(('+_N+r')(?:'+cubic+r'|m(?=\)))\)',tight(text),re.I):
+         if not re.search('침엽수|활엽수|소나무|참나무',m[0]):
+             yield 'logVolume',_num(m[1])
+ 
+@@ -380,8 +424,8 @@
+         for row in body.splitlines():
+             s=tight(row)
+             m=re.search(r'(?:벌채|신청|입목)(?:수량|량|재적)[:.]?('+_N+r')(?:㎥|m3|m³)\(?([\d,]+)본',s)
+-            if m:
+-                yield 'fellingCount' if cert else 'acceptCount',int(m[2].replace(',','')),i,2
++            if m and pf.count(m[2],row):
++                yield 'fellingCount' if cert else 'acceptCount',pf.count(m[2],row),i,2
+                 yield 'fellingVolume' if cert else 'acceptVolume',_num(m[1]),i,2
+             m=re.search(r'(?:벌채방법|작업종|작업종류|벌채종류)[:.]?(모두베기|골라베기|모수작업|왜림작업|솎아베기|산물수집)',s)
+             if m:
+@@ -391,6 +435,15 @@
+             yield 'purposeText' if cert else 'purpose',mark[0],i,2
+             yield '_pine',mark[1],i,2
+ 
++def _application_split(case):
++    total=getattr(case,'official344',{}).get('approvedTotal')
++    if total is None:
++        return
++    rows={(c,b):s for t,c,b,s in getattr(case,'app_splits348',()) if abs(t-total)<=.010001 or abs(c+b-total)<=.010001}
++    if len(rows)==1:
++        (c,b),s=next(iter(rows.items()))
++        return c,b,s
++
+ def reapply(case):
+     """보조 판독 및 계산 중 오래된 값으로 돌아가지 않도록 원문 우선순위를 복원."""
+     for k,value in getattr(case,'official344',{}).items():
+@@ -399,6 +452,15 @@
+         if fact.status=='직접입력':
+             continue
+         if value is None:
++            pick=_application_split(case) if k in ('plannedConifer','plannedBroadleaf') else None
++            if pick:
++                # 변경 허가증에 수종별 중량이 없을 때: 합계가 최종 허가량과 같은 수집(변경)신청서의 배분으로 채운다.
++                fact.value,fact.status,fact.need=pick[k=='plannedBroadleaf'],'기존작성본',''
++                fact.note='최종 허가량과 합계가 같은 수집(변경)신청서의 침·활엽수 배분'
++                if pick[2] not in fact.sources:
++                    fact.sources.insert(0,pick[2])
++                case.L.note(f'{_LABELS[k]} · 변경 허가증에 수종별 중량이 없어 {pick[2].label()}의 배분을 썼습니다. 허가증 원문과 대조하세요.','확인')
++                continue
+             case.L.conflict(k,'시행일 또는 같은 순위의 원문 대조 필요')
+             continue
+         if fact.value==value and fact.status=='확인' and fact.sources and fact.sources[0]==src:
+@@ -410,14 +472,41 @@
+     values[prefix+'No']=number,src
+     values[prefix+'Date']=(date.replace('-','.') if cert else date) or None,src
+ 
++def _hint(e):
++    """시행일을 읽지 못한 공문의 선후 근거. 같은 문서의 전결일과 허가증 발급일."""
++    found=[]
++    for _,s in e.pages:
++        t=tight(s)
++        found.extend(day(m[1]) for m in re.finditer(r'전결[:：]?('+_DATE+r')',t))
++        if re.search(r'허가증|신고증|수리증',_BOX.sub('',t)[:260]):
++            found.extend(day('.'.join(m.groups())) for m in re.finditer(r'(20\d\d)년(\d{1,2})월(\d{1,2})일',t))
++    found=[d for d in found if d]
++    return max(found) if found else ''
++
++def _sequence(batch):
++    """적용 순서. 시행일이 없는 변경 공문은 전결일·발급일, 그것도 없으면 '변경' 표시로 최초 공문 뒤에 둔다."""
++    dated=[e.date for e in batch if e.date]
++    keys={}
++    for e in batch:
++        keys[id(e)]=e.order
++        if e.date or not e.changed:
++            continue
++        hint=_hint(e)
++        if hint:
++            keys[id(e)]=(hint,True)
++        elif dated and not any(q.date and q.changed for q in batch) and sum(1 for q in batch if q.changed and not q.date)==1:
++            keys[id(e)]=(max(dated),True,1)
++    return keys
++
+ def _resolve(case,batch,cert):
+     collection=batch[0].domain=='collect'
+     L=case.L
+     done={}
+     period_start=None
+-    for moment in sorted(set(e.order for e in batch)):
++    keys=_sequence(batch)
++    for moment in sorted(set(keys.values())):
+         candidates=defaultdict(list)
+-        same=[e for e in batch if e.order==moment]
++        same=[e for e in batch if keys[id(e)]==moment]
+         prior_total=done.get('approvedTotal',(None,))[0]
+         for e in same:
+             for k,v,i,rank in _extract(e,case,cert):
+@@ -466,7 +555,27 @@
+                     if a not in candidates or b not in candidates:
+                         L.note('최종 허가량과 기존 침·활엽수 합계가 다릅니다. 변경 후 수종별 수집량을 확인하세요.','충돌')
+     pairs=[e for e in batch if e.date]
+-    unpaired=[e for e in batch if e.changed and e.number and not e.date and not any(q.number==e.number for q in pairs)]
++    final=max(batch,key=lambda e:keys[id(e)])
++    if (collection and final.changed and not final.date
++            and sum(1 for e in batch if keys[id(e)]==keys[id(final)])==1
++            and (final.number or len(batch)>1)
++            and (len(batch)==1 or keys[id(final)]!=final.order or all(not e.changed for e in batch if e is not final))
++            and not any(q.number==final.number for q in pairs if final.number)):
++        # 마지막 변경 공문: 수량·기간은 이 공문 값이고, 앞선 승인번호·일자는 변경 전 값이라 쓰지 않는다.
++        hint=_hint(final)
++        src=final.source(final.index,'변경 공문 · '+('전결일·발급일' if hint else '시행일 판독 불가'))
++        if final.number:
++            done['approvalNo']=final.number,src
++            done['approvalDate']=((hint.replace('-','.') if cert else hint) or None),src
++            L.note(f'{src.label()} · 변경 공문의 시행일을 읽지 못해 '+('같은 문서의 전결일·허가증 발급일을 승인일자로 썼습니다.' if hint
++                   else '승인일자를 비웠습니다. 원문에서 시행일을 확인하세요.'),'확인')
++        else:
++            done['approvalNo']=done['approvalDate']=None,src
++            L.note(f'{src.label()} · 변경 허가 공문의 시행번호를 읽지 못했습니다. 앞선 승인번호·일자는 변경 전 값이라 쓰지 않았습니다. '
++                   '수량과 기간은 변경 허가증 값을 썼습니다. 원문에서 시행번호·시행일을 확인하세요.','충돌')
++        return done
++    unpaired=[e for e in batch if e.changed and e.number and not e.date and not any(q.number==e.number for q in pairs)
++              and keys[id(e)]==e.order]
+     if unpaired:
+         e=unpaired[0]
+         src=e.source(e.index,'시행일 누락 · 변경 공문')
+@@ -548,7 +657,11 @@
+         for doc in docs:
+             if getattr(doc,'group','')=='permit' and getattr(doc,'in_scope',True) and not getattr(doc,'wrong_round',False):
+                 try:
+-                    recovered=_recover_period(doc)
++                    recovered=_recover_rows(doc)
++                    if recovered:
++                        case.L.note(f'{recovered[1].label()} · 표제와 날짜가 여러 줄로 나뉘어 읽힌 사업기간입니다. 원문과 대조하세요.','확인')
++                    else:
++                        recovered=_recover_period(doc)
+                     if recovered:
+                         recovered_all.append(recovered)
+                 except Exception as exc:
+@@ -570,6 +683,20 @@
+ 
+ 
+ 
++def _recover_rows(doc):
++    """기간 행의 표제와 날짜가 여러 줄로 나뉜 수리증·신고 공문. 문서에서 한 가지 기간만 읽힐 때 쓴다."""
++    found={}
++    for i,text in enumerate(cp.physical(doc)):
++        t=tight(text)
++        if '수집허가증' in t or not re.search('신고수리|수리증|벌채허가|산림사업신고|산림사업기간|입목벌채',t):
++            continue
++        p=_span_rows(text.splitlines())
++        if p:
++            found.setdefault(p[:2],i)
++    if len(found)==1:
++        (start,end),i=next(iter(found.items()))
++        return ' ~ '.join((start,end)).replace('-','.'),Source(doc.name,f'{i+1}쪽 사업기간(줄 나뉨 판독)',sha256=doc.sha256)
++
+ def _recover_period(doc):
+     """수리증의 기간 행이 깨진 경우 해당 영역을 서로 다른 해상도로 두 번 대조."""
+     from . import readers
+@@ -611,7 +738,7 @@
+         if len(rows)!=2 or len(methods)!=1 or tight(rows[0][0])!=tight(rows[1][0]):
+             return
+         start,end=map(day,(rows[0][2],rows[1][2]))
+-        if start and end and start<=end and '.' not in rows[0][1] and '.' in rows[1][1]:
++        if start and end and start<=end and '.' not in rows[0][1] and '.' in rows[1][1] and pf.count(rows[0][1]):
+             yield 'permitPeriod',(start,end,False)
+             yield 'workType',methods[0][0]
+             yield ('fellingAreaHa' if cert else 'acceptAreaHa'),float(methods[0][1])
+diff -ru --strip-trailing-cr base/app/mui/permit345.py dev/app/mui/permit345.py
+--- base/app/mui/permit345.py	2026-12-15 08:07:47.213134290 +0000
++++ dev/app/mui/permit345.py	2026-12-15 10:32:49.767561927 +0000
+@@ -64,7 +64,8 @@
+     clean=_flat(raw)
+     t=tight(clean)
+     t=re.sub(r'('+_N+r')만(㎡|m²|m2)',lambda m:str(area(m[1],'ha',True))+'㎡' if _num(m[1]) else m[0],t)
+-    if not re.search(r'수집(?:\(?변경\)?)?허가증',t[:350]) or '허가수량' not in t:return
++    # 서식 머리글은 '수집 [ √ ] 허가증 [ ] 신고증'처럼 선택 표시가 사이에 낄 수 있다.
++    if not re.search(r'수집(?:\(?변경\)?)?허가증',re.sub(r'\[[^\]]{0,2}\]','',t[:350])) or '허가수량' not in t:return
+     yield from _party(clean)
+     # 벌채면적과 수집면적은 다른 항목. 한 쪽의 값으로 다른 쪽을 채우지 않는다.
+     for name,key in [('벌채','fellingAreaHa'),('수집','collectAreaM2')]:
+diff -ru --strip-trailing-cr base/app/mui/permit_fields342.py dev/app/mui/permit_fields342.py
+--- base/app/mui/permit_fields342.py	2026-12-15 08:07:47.213076129 +0000
++++ dev/app/mui/permit_fields342.py	2026-12-15 10:32:49.767599986 +0000
+@@ -34,6 +34,18 @@
+             return None
+ 
+ 
++def count(raw, line=None):
++    """본수 한 칸. 표의 여러 칸이 공백 없이 붙어 한 수로 읽힌 것은 쓰지 않는다."""
++    raw=str(raw).rstrip('본')
++    if not re.fullmatch(r'\d{1,3}(?:,\d{3})+|\d{1,7}',raw):
++        return  # 쉼표 없이 8자리 이상
++    if line is not None:
++        token=r'\s*,\s*'.join(raw.split(','))
++        if not re.search(r'(?<![\d.])'+token+r'(?![\d.])',str(line)):
++            return  # 원문에서는 서로 떨어진 숫자
++    return int(raw.replace(',',''))
++
++
+ def area(raw, unit, collect=False):
+     value = Decimal(raw.replace(',',''))
+     if value <= 0:
+@@ -120,7 +132,7 @@
+                     if u:
+                         yield fields[0],area(a,u[0])
+                 if fields[1]=='fellingCount' and re.fullmatch(r'(?:\d{1,3}(?:,\d{3})+|\d+)본?',b):
+-                    yield fields[1],int(b.rstrip('본').replace(',',''))
++                    yield fields[1],count(b)
+                 if fields[1]=='collectAreaM2' and re.fullmatch(_N,b):
+                     u=re.search(_U,head[head.index('수집면적'):],re.I)
+                     if u:
+@@ -180,13 +192,14 @@
+             continue
+         m=re.search(r'(?:벌[채재](?:예정)?본수|전체본수|총본수|본수(?:합계|계|\(본\))|^본수)(?:\(본\))?:?(?:총)?(\d{1,3}(?:,\d{3})+|\d+)(?![\d,.])(?:본)?(?=$|[가-힣|])',s)
+         if m:
+-            yield 'fellingCount',int(m[1].replace(',',''))
++            yield 'fellingCount',count(m[1],line)
+     if official and ('벌채본수' in t or '벌채수량' in t) and not re.search('표준지|잔존본수|ha당|변경전|조림본수|조림사유|조림목관리|식재|본이상|본이하',t):
+         # 수집 승인 표의 본수는 재적·중량과 같은 행에 놓이기도 한다.
+         counts=set()
+         for line in text.splitlines():
+             for v in re.findall(r'(?<![\d,.])(\d{1,3}(?:,\d{3})+|\d+)본(?!수|당|/|이상|이하)',tight(line)):
+-                counts.add(int(v.replace(',','')))
++                counts.add(count(v,line))
++        counts.discard(None)
+         if len(counts)==1:
+             yield 'fellingCount',counts.pop()
+     if '벌채면적' in t and '수집면적' in t and '허가수량' in t:
+@@ -326,7 +339,7 @@
+             if v is None or v=='' or (isinstance(v,(int,float)) and v<=0):
+                 return
+             if key=='fellingCount':
+-                if not isinstance(v,(int,float)) or int(v)!=v:
++                if not isinstance(v,(int,float)) or int(v)!=v or v>=10**7:
+                     return
+                 v=int(v)
+             if key=='permitDate':
+diff -ru --strip-trailing-cr base/app/mui/scan333.py dev/app/mui/scan333.py
+--- base/app/mui/scan333.py	2026-12-15 08:07:47.213440829 +0000
++++ dev/app/mui/scan333.py	2026-12-15 10:32:49.767637366 +0000
+@@ -105,7 +105,7 @@
+     m = re.search(permit_label + r'일자[:：]?' + _DATE, text)
+     put('permitDate', _date(m))
+     m = re.search(r'본수\(본\)[:：]?(\d{1,3}(?:,\d{3})+|\d+)(?![\d.,위])', text)
+-    if m:
++    if m and (',' in m[1] or len(m[1]) < 8):    # 쉼표 없이 8자리 이상은 표의 여러 칸이 붙은 값
+         count = int(m[1].replace(',', ''))
+         if count:
+             put('fellingCount', count, '본수(본)')
+@@ -164,6 +164,17 @@
+     return None
+ 
+ 
++def _stacked_pair(raw):
++    rows = [r.strip() for r in (raw or '').splitlines() if r.strip()]
++    found = []
++    for n,row in enumerate(rows[:-1]):
++        cells = rows[n+1].split()
++        if _tight(row) == '침엽수활엽수' and len(cells) == 2 and all(re.fullmatch(_NUM, c) for c in cells):
++            found.append([_number(c) for c in cells])
++    if len(found) == 1:
++        return found[0]
++
++
+ def _back(case, doc, i, text):
+     if not ('침엽수' in text and '활엽수' in text and ('수집예정수량' in text or '수집기간' in text)):
+         return
+@@ -171,12 +182,20 @@
+     if not amounts:
+         match = [re.search(k+r'(?::|：)?(?:\(톤\))?(' + _NUM + r')(?![\d.,])',text) for k in ('합계','침엽수','활엽수')]
+         if not all(match):
+-            return
+-        amounts = [_number(m[1]) for m in match]
++            # 글자 순서가 칸 단위로 풀린 PDF: 머리줄 '침엽수 활엽수' 바로 아래 줄에 두 수가 나란히 있다.
++            pair = _stacked_pair(doc.all_page_texts()[i])
++            if not (match[0] and pair) or abs(sum(pair)-_number(match[0][1])) > Decimal('0.01'):
++                return
++            amounts = [_number(match[0][1]), *pair]
++        else:
++            amounts = [_number(m[1]) for m in match]
+     total, c, b = amounts
+     if not total or not c+b:
+         return
+     put = lambda k, v, loc: _put(case,doc,i,k,float(v),loc,application=True)
++    # 신청서가 여러 벌(최초·변경)이면 벌마다 배분을 남겨 두고, 최종 허가량과 합계가 같은 벌을 고를 수 있게 한다.
++    case.__dict__.setdefault('app_splits348', []).append(
++        (float(total), float(c), float(b), Source(doc.name, f'{i+1}쪽 수집예정수량 침엽수·활엽수(톤)', sha256=doc.sha256)))
+     put('applicationTotal',total,'수집예정수량 합계(톤)')
+     put('plannedConifer',c,'수집예정수량 침엽수(톤)')
+     put('plannedBroadleaf',b,'수집예정수량 활엽수(톤)')
+@@ -247,7 +266,8 @@
+             if doc.group == 'baseline':
+                 doc.run_ocr(pages=range(min(2,len(doc.pages))))
+             pages = doc.all_page_texts()
+-            compact = [_tight(t) for t in pages]
++            from .cert_permit341 import mend_dispatch
++            compact = [_tight(mend_dispatch(t)) for t in pages]
+             if doc.group == 'permit':
+                 for i,txt in enumerate(compact):
+                     _permit(case,doc,i,txt)

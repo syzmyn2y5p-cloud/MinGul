@@ -1,0 +1,109 @@
+/* 월 단가는 화면별 카드와 같은 너비를 사용하고 세부 근거만 필요할 때 펼친다. */
+.ki-block {
+  --ki-accent:var(--c1); --ki-soft:color-mix(in srgb,var(--ki-accent) 7%,var(--surface));
+  min-width:0; margin:0 0 1rem; border-radius:var(--r); border:1px solid color-mix(in srgb,var(--ki-accent) 32%,var(--line));
+  background:var(--surface); color:var(--ink); scroll-margin-top:6rem; container:koen / inline-size;
+  font-variant-numeric:tabular-nums; overflow:hidden;
+}
+.ki-block>summary,.ki-controls,.ki-controls label,.ki-caption,.ki-charthead,.ki-keys,.ki-keys button,.ki-file,.ki-files {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.55rem .8rem; min-width:0;
+}
+.ki-block>summary { cursor:pointer; padding:.78rem 1.12rem; list-style:none; background:var(--ki-soft); line-height:1.4 }
+.ki-block>summary::-webkit-details-marker { display:none }
+.ki-block>summary .i { width:1.42rem; height:1.42rem; color:var(--ki-accent) }
+.ki-block>summary strong { font-size:1.04rem; font-weight:660 }
+.ki-block>summary:hover strong,.ki-more { color:var(--ki-accent) }
+.ki-sub,.ki-date,.ki-caption small,.ki-caption span,.ki-charthead small,.ki-charthead span,.ki-note,.ki-empty {
+  font-size:.89rem; color:var(--mut); font-weight:440; line-height:1.52;
+}
+.ki-more { margin-left:auto; font-size:.91rem; font-weight:620 }
+.ki-more::after { content:"단가표 보기  ＋" }
+.ki-block[open] .ki-more::after { content:"접기  −" }
+.ki-block :focus-visible { outline:2px solid var(--ki-accent); outline-offset:-2px }
+.ki-controls { padding:.9rem 1.12rem; border-block:1px solid var(--line) }
+.ki-controls label { font-size:.92rem; font-weight:620; flex-wrap:nowrap; gap:.54rem }
+.ki-controls select { width:auto; min-width:8rem; padding:.3rem .64rem; min-height:2.35rem; font-weight:510; font-size:.94rem }
+.ki-controls .btn.small { min-height:2.35rem; padding:.36rem .78rem }
+.ki-controls .ki-date { margin-left:auto }
+.ki-block .ki-controls .file-xlsx:enabled { color:var(--c2); background:color-mix(in srgb,var(--c2) 9%,var(--surface)); border-color:color-mix(in srgb,var(--c2) 55%,var(--surface)) }
+.ki-block .ki-controls .file-xlsx:enabled:hover { border-color:var(--c2) }
+.ki-chart { padding:.95rem 1.12rem .2rem }
+.ki-charthead,.ki-caption { justify-content:space-between; gap:.35rem }
+.ki-charthead h4,.ki-caption b { color:var(--ink); font-size:1rem; font-weight:650; margin:0 }
+.ki-charthead small,.ki-caption small { margin-left:.35rem }
+.ki-keys { margin-top:.48rem; gap:.13rem .53rem }
+.ki-keys button,.ki-code,.ki-file,.ki-doc { border:0; border-radius:6px; cursor:pointer; background:transparent; color:var(--ink); padding:.23rem .37rem; font-size:.91rem; line-height:1.4 }
+.ki-keys button { gap:.42rem; font-weight:560 }
+.ki-keys i,.ki-dot { display:inline-block; width:.68rem; height:.68rem; background:var(--ki-tone); border-radius:100% }
+.ki-keys .ki-square,.ki-dot.ki-square { border-radius:2px }
+.ki-keys button:hover,.ki-code:hover,.ki-file:hover,.ki-doc:hover { background:var(--hover) }
+.ki-base { font-size:.9rem; color:var(--mut); margin-left:.35rem }
+.ki-base::before { content:""; display:inline-block; width:1.2rem; border-bottom:1.6px dashed var(--mut); margin-right:.4rem; vertical-align:middle }
+.ki-graph,.ki-table { overflow:auto; scrollbar-width:thin; overscroll-behavior-inline:contain }
+.ki-plot { position:relative; height:10rem; margin:1.3rem 1.35rem 2.2rem 5.2rem }
+.ki-plot>svg { position:absolute; display:block; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none }
+.ki-tick,.ki-month { position:absolute; font-size:.86rem; color:var(--mut); line-height:1; white-space:nowrap }
+.ki-tick { left:0; right:0; height:1px; border-top:1px dashed var(--c-grid) }
+.ki-tick > span { position:absolute; right:100%; padding-right:.7rem; transform:translateY(-50%) }
+.ki-month { top:100%; transform:translate(-50%,.68rem) }
+.ki-dot { position:absolute; transform:translate(-50%,-50%); box-shadow:0 0 0 2px var(--surface); cursor:help; width:.61rem; height:.61rem }
+.ki-dot:hover { box-shadow:0 0 0 4px color-mix(in srgb,var(--ki-tone) 28%,transparent) }
+.ki-caption { padding:.85rem 1.12rem; border-top:1px solid var(--line) }
+.ki-table { max-height:27rem }
+.ki-table table { border-collapse:separate; border-spacing:0; margin:0; width:100%; font-size:.92rem; line-height:1.46 }
+.ki-block .ki-table tr > :is(th,td) { padding:.61rem .78rem; white-space:nowrap; border:0; border-top:1px solid var(--line2) }
+.ki-table th { background:var(--th); position:sticky; top:0; z-index:2; font-weight:650; font-size:.9rem }
+html[data-theme] .ki-block .ki-table tr > .n { text-align:right !important; font-variant-numeric:tabular-nums }
+.ki-table td small,.ki-file small { display:block; font-size:.84rem; margin-top:.12rem; color:var(--mut); font-weight:430 }
+.ki-row .ki-applied { font-weight:700; font-size:.98rem; color:var(--c1) }
+.ki-row:hover td { background:var(--hover) }
+.ki-code { color:var(--ki-tone); font-weight:670; padding:.09rem .36rem }
+.ki-state,.ki-doc { font-size:.87rem; line-height:1.4; padding:.25rem .52rem; border-radius:6px; font-weight:580; display:inline-block }
+.ki-state { color:var(--amber); background:var(--amber-soft) }
+.ki-state.ki-ok { color:var(--ok); background:var(--ok-soft) }
+.ki-state.ki-none { color:var(--mut); background:var(--surface2) }
+.ki-doc { border:1px solid var(--line); color:var(--c1) }
+.ki-doc[aria-expanded=true] { background:var(--ki-soft); border-color:var(--c1) }
+.ki-detail[hidden] { display:none !important }
+html[data-theme] .ki-block .ki-table tr.ki-detail td { background:var(--surface2); white-space:normal; text-align:left !important; padding:1rem 1.12rem; line-height:1.6 }
+.ki-detail td > div { max-width:calc(100cqi - 3.5rem); overflow-wrap:anywhere }
+.ki-table td small.ki-flag {color:var(--amber); cursor:help}
+.ki-detail .ki-info,.ki-issues { color:var(--amber); font-size:.9rem }
+.ki-files { gap:.48rem; margin-top:.55rem }
+.ki-file { background:var(--surface); border:1px solid var(--line); flex-wrap:nowrap; padding:.5rem .7rem; text-align:left; gap:.5rem }
+.ki-file .i,.ki-file b { color:var(--c1); flex-shrink:0 }
+.ki-note,.ki-issues { padding:.82rem 1.12rem; border-top:1px solid var(--line); margin:0 }
+.ki-issues summary { cursor:pointer }
+.ki-empty { padding:1.22rem; margin:0; text-align:center }
+@container koen (max-width:48rem) {
+  .ki-sub { display:none }
+  .ki-controls { gap:.52rem .65rem }
+  .ki-controls .ki-date { margin-left:0; order:1 }
+  .ki-controls select { min-width:7rem }
+  .ki-controls [data-ki-download] { margin-left:auto }
+}
+@container koen (max-width:34rem) {
+  .ki-block>summary { padding:.76rem; gap:.35rem }
+  .ki-block>summary strong { font-size:.94rem }
+  .ki-more::after { content:"＋" }
+  .ki-block[open] .ki-more::after { content:"−" }
+  .ki-chart,.ki-caption,.ki-controls { padding:.8rem }
+  .ki-controls label { flex:1 1 45%; font-size:.88rem; gap:.35rem }
+  .ki-controls select { flex:1; min-width:0; padding-inline:.27rem }
+  .ki-plot { margin-left:4.65rem }
+  .ki-charthead small { display:block; margin:.2rem 0 0 }
+}
+
+.ki-totals {display:flex; flex-wrap:wrap; gap:.55rem 1.15rem; align-items:center; padding:.82rem 1.1rem; border-bottom:1px solid var(--line); color:var(--mut); font-size:.91rem}
+.ki-totals b {color:var(--ink); font-weight:700; margin-left:.29rem; white-space:nowrap; font-size:1.03rem; font-variant-numeric:tabular-nums}
+.ki-totals span:first-child b, .ki-doc.ki-sealed, .ki-file.ki-sealed b {color:var(--ok)}
+.ki-totals .ki-caution {color:var(--amber); font-weight:600}
+.ki-evidence {display:flex; align-items:center; flex-wrap:wrap; max-width:100%; gap:.4rem}
+.ki-file {min-width:0; overflow-wrap:anywhere}
+.ki-doc.ki-sealed {background:var(--ok-soft); margin-right:.33rem}
+.ki-doc.ki-sealed:hover {outline:1px solid var(--ok)}
+.ki-inspect {overflow-wrap:anywhere; line-height:1.6}
+.ki-inspect > span {margin-left:.6em}
+.ki-inspect iframe {width:100%; height:clamp(14rem,46vh,40rem); border:1px solid var(--line); border-radius:8px; display:block}
+.ki-inspect label {display:flex; align-items:center; gap:.6rem; margin-top:.7rem; color:var(--ink); font-weight:600}
+.ki-inspect small {display:block; margin-top:.45rem; color:var(--mut)}

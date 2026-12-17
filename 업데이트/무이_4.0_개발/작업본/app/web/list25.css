@@ -1,0 +1,150 @@
+/* 검색 조건과 서식 다운로드는 서로 다른 그룹으로 묶는다. */
+@media screen {
+  #browse { container:browse / inline-size; --list-tone:var(--c1) }
+  #browse:has([data-tab=cert].on,[data-tab=history].on) { --list-tone:var(--c2) }
+  #browse:has([data-tab=contracts].on,[data-tab=eco].on) { --list-tone:var(--c3) }
+  #browse:has([data-tab=environment].on,[data-tab=files].on) { --list-tone:var(--c4) }
+  #browse:has([data-tab=inbound].on) { --list-tone:var(--c5) }
+  #browse:has([data-tab=shipments].on) { --list-tone:var(--c6) }
+  #browse .source-tabs {
+    display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:.6rem; align-items:stretch; overflow:visible; border:0; margin-bottom:1.24rem;
+  }
+  #browse .source-tabs button[data-tab] {
+    display:flex; align-items:center; gap:.6rem; padding:.72rem .88rem; min-width:0;
+    font-size:.98rem; font-weight:640; line-height:1.4;
+    white-space:normal; word-break:keep-all; overflow-wrap:anywhere;
+  }
+  #browse .desk-title { margin-bottom:1rem; gap:.75rem 1rem }
+  #browse .desk-title > div:first-child { flex:1 1 20rem; min-width:0 }
+  #browse .desk-title h2 { display:flex; align-items:center; gap:.65rem; font-size:1.52rem }
+  #browse .desk-title h2::before {
+    content:""; width:.26rem; height:1.1em; background:var(--list-tone); border-radius:5px;
+  }
+  #browse #deskCount { margin-top:.28rem; font-variant-numeric:tabular-nums; line-height:1.55 }
+  #browse .desk-actions { gap:.5rem; min-width:0 }
+  #browse .desk-actions > .btn { padding-inline:.84rem; font-size:.93rem; min-height:2.52rem }
+  #deskReport .file-xlsx { --file-tone:var(--c2) }
+  #deskReport .file-pdf { --file-tone:var(--c5) }
+  #deskReport .btn.sub:is(.file-xlsx,.file-pdf):enabled {
+    color:var(--file-tone); background:color-mix(in srgb,var(--file-tone) 9%,var(--surface));
+    border-color:color-mix(in srgb,var(--file-tone) 46%,var(--surface));
+  }
+  #deskReport .btn.sub:is(.file-xlsx,.file-pdf):enabled:hover { border-color:var(--file-tone) }
+  #browse .desk-actions [data-open-page]:not(.sub) {
+    color:var(--list-tone); background:color-mix(in srgb,var(--list-tone) 9%,var(--surface));
+    border-color:color-mix(in srgb,var(--list-tone) 60%,var(--surface));
+  }
+  #browse .desk-actions [data-open-page]:not(.sub):hover {
+    background:color-mix(in srgb,var(--list-tone) 16%,var(--surface));
+  }
+  #browse .desk-tools {
+    display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1rem;
+    padding:.96rem 1.08rem;
+  }
+  #browse :is(.desk-fields,.desk-downloads,.desk-aux,.desk-checks) {
+    display:flex; gap:.58rem; flex-wrap:wrap; align-items:center; min-width:0;
+  }
+  #browse .desk-fields { flex:1 1 100% }
+  #browse .desk-aux { flex:1 1 100%; justify-content:space-between }
+  #browse .desk-downloads { margin-left:auto }
+  #browse .desk-tools .desk-check { margin-inline:0; white-space:nowrap; align-items:center; gap:.52rem; font-size:.93rem }
+  #browse .desk-fields .desk-check { color:var(--list-tone); font-weight:630; flex:1 1 14rem }
+  #browse .desk-fields :is(select,input[type=search]) {
+    margin:0; width:100%; min-width:0; max-width:none; height:2.62rem; min-height:2.62rem;
+    padding:.38rem .66rem; font-size:.94rem; line-height:1.35; text-overflow:ellipsis;
+  }
+  #browse .desk-fields select { flex:1 1 9rem }
+  #browse .desk-fields #deskYear { flex:1 1 8rem; font-weight:520 }
+  #browse .desk-fields #deskScope { flex-basis:12.7rem }
+  #browse .desk-fields #deskMonth { flex-basis:7.6rem }
+  #browse .desk-fields #deskStatus { flex-basis:7.2rem }
+  #browse .desk-fields #deskSearch { flex:2.6 1 15rem }
+  #browse .desk-checks label {
+    padding:.36rem .6rem; min-height:2.3rem; border:1px solid transparent;
+    border-radius:7px; background:var(--surface2); color:var(--mut);
+  }
+  #browse .desk-checks label:has(:checked) { color:var(--ink); border-color:var(--list-tone); background:var(--hover) }
+  #browse .desk-checks input { margin:0; accent-color:var(--list-tone); width:1rem; height:1rem }
+  #browse .desk-tools .btn {
+    margin:0; min-height:2.36rem; padding:.36rem .76rem; font-size:.91rem;
+    color:var(--ink); border-color:var(--line); background:var(--surface2);
+  }
+  #browse .desk-downloads .btn:last-child {
+    color:var(--list-tone); background:color-mix(in srgb,var(--list-tone) 7%,var(--surface));
+    border-color:color-mix(in srgb,var(--list-tone) 40%,var(--surface));
+  }
+  #browse .desk-downloads .btn:is(:hover,:focus-visible) { color:var(--ink); border-color:var(--list-tone); background:var(--hover) }
+
+  /* 스크롤은 표 안에서만 처리하고 각 열이 같은 축에 맞도록 간격을 고정한다. */
+  #browse .data-panel { min-width:0; padding:0 }
+  #deskTable .desk-scroll { max-height:clamp(18rem,64vh,58rem); scrollbar-width:thin; overscroll-behavior-inline:contain }
+  #deskTable .desk-scroll:focus-visible { outline:2px solid var(--list-tone); outline-offset:-2px }
+  #deskTable table { font-size:.94rem; line-height:1.5; font-variant-numeric:tabular-nums }
+  #deskTable tr > :is(th,td) { padding:.72rem clamp(.56rem,1.05cqi,1.1rem); vertical-align:middle; line-height:1.48 }
+  #deskTable th {
+    position:sticky; top:0; z-index:2; font-weight:650; font-size:.91rem;
+    background:color-mix(in srgb,var(--list-tone) 5%,var(--th)); color:var(--ink);
+  }
+  #deskTable th.n { text-align:right !important }
+  #deskTable tr[data-key] > td:first-child { min-width:7rem; max-width:10rem; white-space:normal; overflow-wrap:anywhere }
+  #deskTable tr[data-key] > td:nth-child(3) { min-width:6.2rem; max-width:12rem; white-space:normal; overflow-wrap:anywhere }
+  #deskTable tr[data-key] > td.source-title { width:37%; max-width:none; min-width:14rem }
+  #deskTable tr[data-key] > td.n { white-space:nowrap; font-size:1rem; font-weight:670 }
+  #deskTable td small { margin:.17rem 0 0; line-height:1.42; color:var(--mut); font-size:.85rem; font-weight:440 }
+  #deskTable td small:empty { display:none }
+  #deskTable tr[data-key] > td:nth-last-child(3) { min-width:6.85rem; max-width:11rem; white-space:normal; overflow-wrap:anywhere }
+  #deskTable .status-label { padding:.23rem .57rem; font-weight:630; font-size:.86rem; border-radius:6px }
+  #deskTable .status-label:not(.check,.good,.hold) { color:var(--c1); background:color-mix(in srgb,var(--c1) 10%,var(--surface)) }
+  #deskTable .desk-progress { font-size:.92rem; min-width:6.1rem }
+  #deskTable tr[data-key]:is(:hover,:focus-within) td:first-child { box-shadow:inset 3px 0 0 var(--list-tone) }
+  #deskTable tr[data-key] td .plain-link[data-detail] {
+    color:var(--list-tone); font-weight:620; padding:.28rem .64rem; border-radius:7px;
+    border:1px solid color-mix(in srgb,var(--list-tone) 28%,var(--surface));
+    background:color-mix(in srgb,var(--list-tone) 6%,var(--surface));
+  }
+  #deskTable tr[data-key] td .plain-link[data-detail]:hover { border-color:var(--list-tone) }
+  .compact #deskTable tr > :is(td,th) { padding:.42rem .56rem }
+  #deskPagination { font-variant-numeric:tabular-nums }
+
+  @container browse (min-width:80rem) {
+    #browse .desk-fields { flex:1 1 52rem }
+    #browse .desk-fields:has(#deskAudit,#deskMonth,#deskScope) { flex-basis:64rem }
+    #browse .desk-aux { flex:0 0 auto; gap:1rem; margin-left:auto }
+    #browse .desk-tools:has([href*="kind=revision"]) .desk-aux { flex:1 1 100% }
+  }
+  @container browse (min-width:112rem) {
+    #browse .desk-tools:has([href*="kind=revision"]) .desk-aux { flex:0 0 auto }
+  }
+  @container browse (max-width:64rem) {
+    #browse .desk-fields { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)) }
+    #browse .desk-fields > :is(label,input) { grid-column:span 3 }
+    #browse .desk-fields > select { grid-column:span 3 }
+    #browse .desk-fields:has(#deskAudit,#deskMonth,#deskScope:where(:not(.hidden))) > select { grid-column:span 2 }
+    #browse .source-tabs button[data-tab] { font-size:.91rem; gap:.42rem; padding:.65rem .54rem }
+    #deskTable tr > :is(th,td) { padding:.65rem .54rem }
+  }
+  @container browse (max-width:49rem) {
+    #browse .source-tabs { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    #browse .source-tabs button:last-child { grid-column:span 3; justify-content:center }
+    #browse .desk-downloads { margin-left:0 }
+    #browse .desk-actions { width:100% }
+    #browse .desk-actions > .btn { padding-inline:.6rem }
+  }
+  @container browse (max-width:37rem) {
+    #browse .source-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem }
+    #browse .source-tabs button:last-child { grid-column:auto; justify-content:flex-start }
+    #browse .desk-tools { padding:.8rem }
+    #browse .desk-fields { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    #browse .desk-fields > :is(input,label) { grid-column:1/-1 }
+    #browse .desk-fields > select, #browse .desk-fields:has(#deskAudit,#deskMonth,#deskScope) > select { grid-column:span 1 }
+    #browse .desk-fields #deskStatus:last-child:nth-child(5) { grid-column:1/-1 }
+    #browse .desk-aux { gap:.65rem }
+    #browse .desk-downloads { flex:1 1 100% }
+    #browse .desk-downloads .btn { flex:1 1 auto; justify-content:center; padding-inline:.5rem }
+  }
+  @container browse (max-width:23rem) {
+    #browse .source-tabs button[data-tab] { font-size:.87rem; padding:.55rem .38rem }
+    #browse .desk-fields > select, #browse .desk-fields:has(#deskAudit,#deskMonth,#deskScope) > select { grid-column:1/-1 }
+  }
+}

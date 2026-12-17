@@ -1,0 +1,24 @@
+/* 4.0.14 홈: 맨 위 바로가기 줄을 라이트(흰 카드) 색으로, 자동화 현황 카드 */
+html .quick{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+html .quick button{color:var(--ink);background:transparent}
+html .quick button+button{border-left:1px solid var(--line2)}
+html .quick button:hover,html .quick button:focus-visible{background:var(--hover)}
+html .quick button:focus-visible{outline-color:var(--brand)}
+html .quick .ic{color:var(--brand)}
+html .quick span>span{color:var(--mut)}
+@media(max-width:700px){html .quick{background:var(--line2)} html .quick button{background:var(--surface)}}
+.auto414 .a414{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:8px}
+.a414r{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);cursor:pointer;min-width:0}
+.a414r:hover,.a414r:focus-visible{background:var(--hover)}
+.a414r .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.a414r.lv-todo .dot{background:var(--amber)}
+.a414r.lv-warn .dot{background:var(--warn)}
+.a414r.lv-off .dot{background:var(--faint)}
+.a414r .m{flex:1;min-width:0}
+.a414r .m b{display:block;font-size:.95rem}
+.a414r .m span{display:block;color:var(--mut);font-size:.84rem;line-height:1.45;overflow-wrap:anywhere}
+.a414r .st{flex:none;font-size:.86rem;font-weight:600;color:var(--ink);white-space:nowrap}
+.a414r .tag{flex:none}
+#daily .list li.click{cursor:pointer}
+.a414r .tag.good{background:var(--ok-soft);color:var(--ok)}
+.a414r .tag.amb{background:var(--amber-soft);color:var(--amber)}

@@ -1,0 +1,269 @@
+/* 신청서 작성 화면. 인쇄물 및 서식 파일에는 적용하지 않는다. */
+@media screen {
+  #pageNew {
+    --form-color:var(--c1);
+    --form-tint:color-mix(in srgb,var(--form-color) 8%,var(--surface));
+    --form-edge:color-mix(in srgb,var(--form-color) 55%,var(--line));
+    --form-button-text:#fff;
+    gap:1rem;
+  }
+  #pageNew:has(#mode [data-v=cert][aria-pressed=true]) { --form-color:var(--c2) }
+  html[data-theme=dark] #pageNew { --form-button-text:#101820 }
+  #pageNew > #steps + div { container:form-body / inline-size }
+  #pageNew .card {scroll-margin-top:6rem}
+  #pageNew .card > h2 {color:var(--ink)}
+  html[data-theme] #pageNew [data-step] > h2 {gap:.62rem;margin-bottom:.8rem}
+  html[data-theme] #pageNew [data-step] h2 .n {
+    border-radius:7px; width:1.68rem; height:1.68rem; font-size:.91rem;
+    background:color-mix(in srgb,var(--section-color,var(--form-color)) 13%,var(--surface));
+    color:var(--section-color,var(--form-color));
+  }
+  #pageNew #previewCard { --section-color:var(--c4) }
+  #pageNew #resultCard { --section-color:var(--c2) }
+  #pageNew #editCard { --section-color:var(--c3) }
+
+  /* 넓은 화면에서는 단계 및 업무 전환을 한 줄로 보여 준다. */
+  #pageNew #steps {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;
+  }
+  #pageNew #steps .st {
+    border:0; border-bottom:2px solid var(--line); border-radius:0;
+    padding:.33rem .4rem .62rem; background:transparent;
+    font-size:.95rem; gap:.5rem; font-weight:600; color:var(--mut);
+    align-items:center; justify-content:center; text-align:center;
+  }
+  #pageNew #steps .st i {background:var(--surface2);color:var(--mut);flex:none}
+  #pageNew #steps .st.done {border-color:var(--form-edge)}
+  #pageNew #steps .st.done i {background:var(--form-tint);color:var(--form-color)}
+  #pageNew #steps .st.now {color:var(--form-color);font-weight:700;border-color:currentColor}
+  #pageNew #steps .st.now i {background:var(--form-color);color:var(--form-button-text)}
+  #pageNew .card[data-step="1"] {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  }
+  html[data-theme] #pageNew .card[data-step="1"] > h2 {margin:0}
+  #pageNew .card[data-step="1"] > .grid {
+    grid-column:1/-1;row-gap:.8rem;margin-top:1rem;align-items:end;
+  }
+  html[data-theme] #pageNew #mode {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    margin:0;gap:4px;border-radius:10px;padding:4px;
+  }
+  #pageNew #mode button {
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:.5rem .8rem;gap:.48rem;color:var(--ink);font-weight:600;line-height:1.4;
+  }
+  #pageNew #mode button[data-v=collect] {--mode-color:var(--c1)}
+  #pageNew #mode button[data-v=cert] {--mode-color:var(--c2)}
+  #pageNew #mode button .c24-icon {
+    display:inline-flex;align-items:center;color:var(--mode-color);pointer-events:none;
+  }
+  #pageNew #mode button:is(.on,:enabled:hover,:focus-visible) {
+    background:color-mix(in srgb,var(--mode-color) 9%,var(--surface));
+    box-shadow:inset 0 0 0 1.5px var(--mode-color);color:var(--ink);font-weight:700;
+  }
+  #pageNew #mode button:focus-visible {outline-offset:-3px;outline-color:var(--mode-color)}
+  #pageNew .card[data-step="1"] label[data-info] {color:var(--ink);gap:.34rem}
+  #pageNew label[data-info]:focus-within {color:var(--form-color)}
+  #pageNew :is(input,select,textarea,button,a,summary):focus-visible {
+    outline-color:var(--form-color);
+  }
+  #pageNew :is(input,select,textarea):focus {border-color:var(--form-color)}
+  #pageNew label[data-info] :is(input,select) {max-width:100%}
+  #pageNew label[data-info] :is(select,input:not([type=file])) {
+    height:calc(1.72rem + 18px);
+  }
+  #pageNew #certRow {
+    padding-top:.82rem;border-top:1px solid var(--line);align-items:end;
+  }
+  #pageNew #certRow label[data-info] {color:var(--form-color)}
+  #pageNew #sampleFile::file-selector-button {
+    color:var(--form-color);background:var(--form-tint);border-color:var(--form-edge);
+    min-height:calc(1.72rem + 18px);font-weight:600;
+  }
+
+  /* 새 파일, 서류 작성 순서 */
+  html[data-theme] #pageNew #drop {
+    border-radius:11px; border:1px dashed var(--form-edge);
+    padding:1.1rem; background:var(--form-tint); line-height:1.55;
+  }
+  html[data-theme] #pageNew #drop:is(:hover,:focus-within,.over) {
+    border-color:var(--form-color);
+    background:color-mix(in srgb,var(--form-color) 11%,var(--surface));
+  }
+  #pageNew #drop b {font-size:1rem;color:var(--ink)}
+  #pageNew #drop .pathrow {margin-top:.8rem;max-width:46rem}
+  #pageNew #drop .note {font-size:.9rem}
+  #pageNew #drop .bar {gap:.65rem}
+  html[data-theme] #pageNew :is(#pickFiles,#analyze,#generate,#regen):enabled {
+    background:var(--form-color);color:var(--form-button-text);border-color:transparent;
+  }
+  html[data-theme] #pageNew :is(#pickFiles,#analyze,#generate,#regen):enabled:hover {
+    background:color-mix(in srgb,var(--form-color) 92%,var(--ink));
+  }
+  #pageNew #pickDir:enabled,#pageNew #pathAdd:enabled {
+    color:var(--form-color);background:var(--surface);border-color:var(--form-edge);
+  }
+  #pageNew :is(#pickDir,#pathAdd):enabled:hover {
+    background:var(--surface2);border-color:currentColor;
+  }
+  #pageNew .card[data-step="2"] > .bar:last-child {margin-bottom:0}
+  #pageNew #busy,#pageNew #fileList .case-meta summary {color:var(--form-color)}
+
+  /* 신청 요약과 검토 결과 */
+  #pageNew .side .card {border-color:var(--form-edge)}
+  #pageNew .side .card h2 {color:var(--form-color)}
+  #pageNew #summary {
+    grid-template-columns:max-content minmax(0,1fr);
+    gap:0;font-variant-numeric:tabular-nums;
+  }
+  #pageNew #summary > * {padding-block:.45rem;line-height:1.5;border-bottom:0}
+  #pageNew #summary dt {padding-right:.85rem}
+  #pageNew #summary > :nth-child(n+3) {border-top:1px solid var(--line2)}
+  #pageNew #summary dt:is([data-info=mode],[data-info=files]) + dd {
+    color:var(--form-color);font-weight:700;
+  }
+  html[data-theme] #pageNew .form-help {padding-top:.8rem;margin-top:.5rem}
+  html[data-theme] #pageNew .form-help summary {color:var(--c4)}
+  #pageNew :is(#result,#preview) {line-height:1.6;overflow-wrap:anywhere}
+  #pageNew #preview .applicant {background:var(--form-tint)}
+  #pageNew #preview .applicant b,#pageNew #preview .grp h3 {
+    color:var(--form-color);
+  }
+  #pageNew #preview .prior-values b:nth-child(1) {color:var(--c4)}
+  #pageNew #preview .prior-values b:nth-child(2) {color:var(--c1)}
+  #pageNew #preview .prior-values b:nth-child(3) {color:var(--c2)}
+  #pageNew #photo-desk .ph-before h4 {color:var(--c1)}
+  #pageNew #photo-desk .ph-after h4 {color:var(--c2)}
+  #pageNew #photo-desk .ph-unknown h4 {color:var(--amber)}
+  #pageNew #photo-desk .ph-columns > section {border:1px solid var(--line)}
+  #pageNew #result .case-name {color:var(--ink);overflow-wrap:anywhere}
+  #pageNew #result .case-actions {gap:.65rem;margin-block:1rem}
+  #pageNew #result .case-actions .case-download {
+    justify-content:center;min-height:44px;min-width:min(10rem,100%);
+  }
+  #pageNew .numrow {
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.58rem;
+  }
+  #pageNew .numrow.cert-amounts {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #pageNew .numrow .tile {container-type:inline-size;min-width:0;padding:.75rem}
+  #pageNew .numrow .tile > .lab {
+    display:flex;align-items:center;gap:.4rem;color:var(--ink);font-size:.91rem;
+  }
+  #pageNew .numrow .tile > .v {
+    color:var(--c24,var(--form-color));font-size:clamp(1rem,13cqi,1.48rem);
+    font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+  }
+  #pageNew .numrow .tile > .lab .c24-icon {
+    display:inline-flex;color:var(--c24,var(--form-color));align-items:center;
+    width:auto;height:auto;border-radius:0;background:transparent;
+  }
+  #pageNew .numrow .tile > .lab .c24-icon svg.i {width:1rem;height:1rem}
+  #pageNew #edit .sub {color:var(--c4)}
+
+  @container form-body (width < 51rem) {
+    #pageNew .numrow:not(.cert-amounts) {grid-template-columns:repeat(6,minmax(0,1fr))}
+    #pageNew .numrow:not(.cert-amounts) .tile {grid-column:span 2}
+    #pageNew .numrow:not(.cert-amounts) .tile:nth-child(n+4) {grid-column:span 3}
+  }
+  @container form-body (width < 41rem) {
+    #pageNew .card:first-child > .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+    #pageNew .card[data-step="1"] {grid-template-columns:minmax(0,1fr)}
+    html[data-theme] #pageNew #mode {margin-top:.75rem}
+  }
+  @container form-body (width < 31rem) {
+    #pageNew .card:first-child > .grid,#pageNew .card:first-child > #certRow {
+      grid-template-columns:minmax(0,1fr);
+    }
+    #pageNew .card:first-child > .grid:has(.collectOnly.hidden) label:has(#target) {
+      grid-column:auto;
+    }
+    #pageNew #mode button {padding:.51rem .32rem;font-size:.89rem;gap:.28rem}
+    #pageNew .numrow:not(.cert-amounts) .tile {grid-column:span 3}
+    #pageNew .numrow:not(.cert-amounts) .tile:last-child {grid-column:1/-1}
+    #pageNew .numrow .tile {padding:.62rem}
+    #pageNew .numrow .tile > .lab .c24-icon {display:none}
+    #pageNew #drop {padding:.85rem}
+    #pageNew #drop .pathrow {flex-wrap:wrap}
+    #pageNew #drop .pathrow input {flex-basis:100%}
+    #pageNew #drop .pathrow button {margin-inline:auto}
+    #pageNew #result .case-actions .case-download {
+      flex:1 1 7rem;min-width:0;padding-inline:.45rem;
+    }
+  }
+  @container form-body (width < 23rem) {
+    #pageNew #mode .c24-icon {display:none}
+    #pageNew .numrow.cert-amounts {grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:680px) {
+    #pageNew #steps {gap:.38rem}
+    #pageNew #steps .st {flex-direction:column;gap:.25rem;font-size:.86rem;padding:.25rem .1rem .45rem}
+  }
+}
+
+@media screen{
+  #pageNew .card:first-child>.grid:not(#certRow){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #pageNew .card:first-child>.grid:has(.collectOnly.hidden) label:has(#target){grid-column:auto}
+  #pageNew .card:first-child>.grid:has(#batchCustom:not(.hidden)) label:has(#target){grid-column:1/-1}
+  #pageNew .live333{grid-column:1/-1;color:var(--mut);font-size:.89rem;overflow-wrap:anywhere;line-height:1.6;margin-top:.68rem}
+  #pageNew .live333 b{color:var(--form-color);margin-right:.42rem}
+  #pageNew .live333 span{display:block;color:var(--c3)}
+  #pageNew #auto333{border-top:1px solid var(--line);margin-top:.8rem;padding-top:.75rem}
+  #pageNew #auto333 summary{font-weight:650;cursor:pointer}
+  #pageNew #auto333 p,#pageNew .draftLine333{font-size:.93rem;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;color:var(--mut)}
+  #pageNew .draftLine333{display:grid;gap:.14rem;margin-top:.75rem;border-top:1px solid var(--line);padding-top:.5rem}
+  #pageNew #draftState333{margin-left:.5rem;color:var(--form-color);font-size:.91rem}
+  #pageNew .draftLine333 b{color:var(--ink)}
+  #pageNew .split333{padding:.65rem .8rem;border-radius:.55rem;background:var(--form-tint);color:var(--ink);line-height:1.7;font-variant-numeric:tabular-nums}
+  #pageNew .split333 b{color:var(--c3);display:inline-block;margin-left:.35rem}
+  @container form-body (width < 31rem){#pageNew .card:first-child>.grid:not(#certRow){grid-template-columns:minmax(0,1fr)}}
+}
+@media screen {
+  #pageNew #photoPick{margin-top:.95rem;padding-top:.85rem;border-top:1px solid var(--line)}
+  #pageNew #photoPick h3{margin:0 0 .65rem;color:var(--ink);font-size:1rem}
+  #pageNew .ph-pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}
+  #pageNew .ph-pick-grid>div{display:grid;gap:.32rem;min-width:0;align-content:start}
+  #pageNew .ph-pick-grid .btn{min-height:44px;justify-content:center;white-space:normal;line-height:1.4;border-color:currentColor;background:var(--surface);font-weight:650}
+  #pageNew .ph-pick-grid .btn:enabled:hover{background:var(--surface2)}
+  #pageNew #pickSatellite{color:var(--c1)}
+  #pageNew #pickDrone{color:var(--c2)}
+  #pageNew #photoPick [role=status]{font-size:.88rem;color:var(--mut);text-align:center}
+  #pageNew #photoPick [role=status]:empty{display:none}
+  #pageNew #photoPick .note{font-size:.9rem;margin:.62rem 0 0;line-height:1.55;word-break:keep-all}
+  #pageNew #fileList,#pageNew .draftLine333{overflow-wrap:anywhere}
+  #pageNew #draftLog333 .bar{flex-wrap:wrap;gap:.5rem}
+}
+
+.field341{margin:0 0 14px}
+.field341 .pathrow{display:flex;gap:10px;margin:0;max-width:none;align-items:stretch}
+.field341 input{flex:1;min-width:0}
+#fieldMatches341{max-height:17rem;overflow:auto;line-height:1.5}
+.match341,.ref341{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;text-align:left;color:inherit;font:inherit}
+.match341{width:100%;border:0;border-bottom:1px solid var(--line,#8196ad55);padding:12px 6px;cursor:pointer;background:transparent}
+.match341:hover,.match341:focus-visible{background:#5083be22}
+.match341 span{font-size:.9em}
+.ref341{padding:12px 16px;background:#5f97db1c;border-left:3px solid #568fca;margin:10px 0}
+.ref341 b{padding-right:8px}
+
+/* 수집자와 유통자는 증명 신청인과 구분한다. */
+@media screen {
+  #pageNew #contract344{grid-column:1/-1;min-width:0;border-top:1px solid var(--line);padding-top:.85rem;margin-top:.9rem}
+  #pageNew .contract344-head{display:flex;gap:.6rem .75rem;align-items:center;flex-wrap:wrap;margin-bottom:.65rem}
+  #pageNew #contractTitle344{font-size:1rem;line-height:1.5;color:var(--ink);margin:0}
+  #pageNew #contractKind344{border-radius:.5rem;padding:.25rem .65rem;line-height:1.38;font-size:.88rem;font-weight:700;background:var(--form-tint);color:var(--form-color)}
+  #pageNew #contractKind344[data-third="true"]{color:var(--c4);background:color-mix(in srgb,var(--c4) 10%,var(--surface))}
+  #pageNew .contract344-buyer{font-size:.92rem;color:var(--mut);margin-inline-start:auto;white-space:nowrap}
+  #pageNew .contract344-buyer b{color:var(--ink);margin-left:.3rem}
+  #pageNew .contract344-parties{display:grid;gap:.8rem 1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #pageNew .contract344-parties label,#pageNew .contract344-parties select{min-width:0;width:100%}
+  #pageNew .contract344-parties>div{min-width:0}
+  #pageNew .contract344-parties input{max-width:100%;width:100%;height:calc(1.72rem + 18px);margin-top:.55rem}
+  #pageNew #contract344 .note{margin:.48rem 0 0;line-height:1.55;color:var(--mut);word-break:keep-all;font-size:.9rem}
+  #pageNew .ref341 span{overflow-wrap:anywhere;word-break:keep-all}
+  #pageNew .role344{display:flex;gap:.4rem 1rem;align-items:baseline;flex-wrap:wrap;margin:.55rem 0 .2rem;line-height:1.55}
+  #pageNew .role344 strong{color:var(--form-color)}
+  #pageNew .role344 span{color:var(--mut);word-break:keep-all;overflow-wrap:anywhere}
+  #pageNew .role344 span b{margin-left:.33rem;color:var(--ink)}
+  @container form-body (width < 31rem) {
+    #pageNew .contract344-parties{grid-template-columns:minmax(0,1fr)}
+  }
+}

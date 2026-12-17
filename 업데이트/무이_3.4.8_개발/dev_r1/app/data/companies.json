@@ -1,0 +1,835 @@
+{
+ "_설명": "회사별 확인된 원본 칸. value는 원본 칸의 값, file/sheet/cell/sha256은 출처. 직인은 seals 항목의 검증된 인영만 사용.",
+ "companies": {
+  "포레스트": {
+   "label": "포레스트 주식회사",
+   "short": "포레스트㈜",
+   "aliases": [
+    "포레스트",
+    "포레스트㈜",
+    "포레스트 주식회사",
+    "포레스트(주)"
+   ],
+   "fieldVerified": true,
+   "collect": {
+    "applicant": {
+     "value": "포레스트 주식회사",
+     "file": "미이용산림바이오매스 수집신고 - 김제시 생활권 방제사업지 일원.xlsx",
+     "sheet": "허가신청서",
+     "cell": "D8",
+     "sha256": "db0fe7b2569a0694f213b7f5a735f923f32db30fc4cc5c3b6806952170f6b1bc"
+    },
+    "representative": {
+     "value": "김보미",
+     "file": "미이용산림바이오매스 수집신고 - 김제시 생활권 방제사업지 일원.xlsx",
+     "sheet": "위임장 ",
+     "cell": "J22",
+     "sha256": "db0fe7b2569a0694f213b7f5a735f923f32db30fc4cc5c3b6806952170f6b1bc"
+    },
+    "address": {
+     "value": "전북특별자치도 남원시 쑥고개로 138-81, 1층",
+     "file": "미이용산림바이오매스 수집신고 - 김제시 생활권 방제사업지 일원.xlsx",
+     "sheet": "허가신청서",
+     "cell": "D9",
+     "sha256": "db0fe7b2569a0694f213b7f5a735f923f32db30fc4cc5c3b6806952170f6b1bc"
+    },
+    "phone": {
+     "value": "010-8634-2019 (adolph13@daehanen.com)",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "1.발급신청서",
+     "cell": "I6",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    },
+    "delegateCompany": {
+     "value": "포레스트 주식회사",
+     "file": "미이용산림바이오매스 수집신고 - 김제시 생활권 방제사업지 일원.xlsx",
+     "sheet": "위임장 ",
+     "cell": "J19",
+     "sha256": "db0fe7b2569a0694f213b7f5a735f923f32db30fc4cc5c3b6806952170f6b1bc"
+    },
+    "delegateRep": {
+     "value": "김보미",
+     "file": "미이용산림바이오매스 수집신고 - 김제시 생활권 방제사업지 일원.xlsx",
+     "sheet": "위임장 ",
+     "cell": "J22",
+     "sha256": "db0fe7b2569a0694f213b7f5a735f923f32db30fc4cc5c3b6806952170f6b1bc"
+    },
+    "delegateReg": {
+     "value": "185-81-03796",
+     "file": "미이용산림바이오매스 수집신고 - 김제시 생활권 방제사업지 일원.xlsx",
+     "sheet": "위임장 ",
+     "cell": "J25",
+     "sha256": "db0fe7b2569a0694f213b7f5a735f923f32db30fc4cc5c3b6806952170f6b1bc"
+    },
+    "delegateAddress": {
+     "value": "전북특별자치도 남원시 쑥고개로 138-81, 1층",
+     "file": "미이용산림바이오매스 수집신고 - 김제시 생활권 방제사업지 일원.xlsx",
+     "sheet": "위임장 ",
+     "cell": "J28",
+     "sha256": "db0fe7b2569a0694f213b7f5a735f923f32db30fc4cc5c3b6806952170f6b1bc"
+    }
+   },
+   "cert": {
+    "certApplicant": {
+     "value": "김보미 ( 포레스트㈜ )",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "1.발급신청서",
+     "cell": "D6",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    },
+    "certPhone": {
+     "value": "010-8634-2019 (adolph13@daehanen.com)",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "1.발급신청서",
+     "cell": "I6",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    },
+    "certAddress": {
+     "value": "전북특별자치도 남원시 쑥고개로 138-81, 1층 (어현동)",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "1.발급신청서",
+     "cell": "D7",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    },
+    "certRepresentative": {
+     "value": "김 보 미",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "1.발급신청서",
+     "cell": "H25",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    },
+    "supplyCompany": {
+     "value": "포레스트㈜",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "1.발급신청서",
+     "cell": "D25",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    },
+    "supplyRepresentative": {
+     "value": "김 보 미",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "1.발급신청서",
+     "cell": "H25",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    },
+    "supplyPhone": {
+     "value": "010-8634-2019",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "1.발급신청서",
+     "cell": "J25",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    },
+    "supplyContractCompany": {
+     "value": "포레스트㈜",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F39",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    },
+    "supplyReg": {
+     "value": "185-81-03796",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F40",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    },
+    "supplyAddress": {
+     "value": "전북 남원시 쑥고개로 138-81,1층 (어현동)",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F41",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    },
+    "supplyContractRepresentative": {
+     "value": "김 보 미",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F42",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    }
+   },
+   "seals": {
+    "applicant": {
+     "asset": "forest_applicant.png",
+     "sha256": "cad8f087b0af7ba530eed61f5fd777fb228e12eb914e8a752b5e037eb4e617b1",
+     "source": "미이용산림바이오매스 수집신고 - 김제시 생활권 방제사업지 일원.xlsx",
+     "sourceSha256": "db0fe7b2569a0694f213b7f5a735f923f32db30fc4cc5c3b6806952170f6b1bc",
+     "sheet": "허가신청서",
+     "anchor": "L37"
+    },
+    "delegate": {
+     "asset": "forest_delegate.png",
+     "sha256": "a416e737acc7daca866cfd9303b612e54bdba4c9986a5e55d4fc1a92e587f72d",
+     "source": "미이용산림바이오매스 수집신고 - 김제시 생활권 방제사업지 일원.xlsx",
+     "sourceSha256": "db0fe7b2569a0694f213b7f5a735f923f32db30fc4cc5c3b6806952170f6b1bc",
+     "sheet": "위임장 ",
+     "anchor": "AA42"
+    },
+    "cert": {
+     "asset": "forest_cert.png",
+     "sha256": "b55650c4de8f18ba3345c1fa807449c70ae221f4097d32503f911284c4bb9e5a",
+     "source": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sourceSha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203",
+     "sheet": "1.발급신청서",
+     "anchor": "J28",
+     "note": "증명 발급신청서 신청인란·계측증명서 확인란의 포레스트 직인 (원본 xls 그림)"
+    }
+   },
+   "documents": {
+    "register_saw": {
+     "file": "포레스트_제재업등록증.pdf",
+     "sha256": "d9ce2ce7a723810052a4092982fa4f5d5e065d20fd60095d07dac86a3fadff11",
+     "title": "포레스트 제재업 등록증",
+     "origin": "현장예시/imsil79-cert/제재업 등록증 - 포레스트 (산79 원본 4쪽 발췌).pdf"
+    }
+   }
+  },
+  "전주원목": {
+   "label": "유한회사 전주원목",
+   "short": "전주원목",
+   "aliases": [
+    "유한회사 전주원목",
+    "전주원목"
+   ],
+   "fieldVerified": true,
+   "collect": {
+    "applicant": {
+     "value": "김점석(전주원목)",
+     "file": "미이용산림바이오매스 수집신고 - AI 샘플2.xlsx",
+     "sheet": "허가신청서",
+     "cell": "D8",
+     "sha256": "d8630dbae605c2b1f06c2f6445575705b9b4a9789c0711307545d43b9ed1e1ea"
+    },
+    "phone": {
+     "value": "010-8634-2019 (adolph13@daehanen.com)",
+     "file": "미이용산림바이오매스 수집신고 - AI 샘플2.xlsx",
+     "sheet": "허가신청서",
+     "cell": "J8",
+     "sha256": "d8630dbae605c2b1f06c2f6445575705b9b4a9789c0711307545d43b9ed1e1ea"
+    },
+    "address": {
+     "value": "전북 전주시 덕진구 송천로1, 102동 2003호",
+     "file": "미이용산림바이오매스 수집신고 - AI 샘플2.xlsx",
+     "sheet": "허가신청서",
+     "cell": "D9",
+     "sha256": "d8630dbae605c2b1f06c2f6445575705b9b4a9789c0711307545d43b9ed1e1ea"
+    },
+    "delegateCompany": {
+     "value": "유한회사 전주원목",
+     "file": "미이용산림바이오매스 수집신고 - AI 샘플2.xlsx",
+     "sheet": "위임장 ",
+     "cell": "J19",
+     "sha256": "d8630dbae605c2b1f06c2f6445575705b9b4a9789c0711307545d43b9ed1e1ea"
+    },
+    "delegateRep": {
+     "value": "김점석",
+     "file": "미이용산림바이오매스 수집신고 - AI 샘플2.xlsx",
+     "sheet": "위임장 ",
+     "cell": "J22",
+     "sha256": "d8630dbae605c2b1f06c2f6445575705b9b4a9789c0711307545d43b9ed1e1ea"
+    },
+    "representative": {
+     "value": "김점석",
+     "file": "미이용산림바이오매스 수집신고 - AI 샘플2.xlsx",
+     "sheet": "위임장 ",
+     "cell": "J22",
+     "sha256": "d8630dbae605c2b1f06c2f6445575705b9b4a9789c0711307545d43b9ed1e1ea"
+    },
+    "delegateReg": {
+     "value": "842-81-01794",
+     "file": "미이용산림바이오매스 수집신고 - AI 샘플2.xlsx",
+     "sheet": "위임장 ",
+     "cell": "J25",
+     "sha256": "d8630dbae605c2b1f06c2f6445575705b9b4a9789c0711307545d43b9ed1e1ea"
+    },
+    "delegateAddress": {
+     "value": "전북 전주시 덕진구 송천로1, 102동 2003호",
+     "file": "미이용산림바이오매스 수집신고 - AI 샘플2.xlsx",
+     "sheet": "위임장 ",
+     "cell": "J28",
+     "sha256": "d8630dbae605c2b1f06c2f6445575705b9b4a9789c0711307545d43b9ed1e1ea"
+    }
+   },
+   "contract": {
+    "collectorCompany": {
+     "value": "전주원목",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F35",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    },
+    "collectorRep": {
+     "value": "김 점 석",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F38",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    },
+    "collectorReg": {
+     "value": "842-81-01794",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F36",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    },
+    "collectorAddress": {
+     "value": "전북 전주시 덕진구 송천로 1 (102동 2003호)",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 전주원목 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F37",
+     "sha256": "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203"
+    }
+   },
+   "seals": {
+    "applicant": {
+     "asset": "jeonju.png",
+     "sha256": "05f481c0a627a39ca8b355c12a04212d90675ce70943e0b3c2ca2463cc180b55",
+     "source": "미이용산림바이오매스 수집신고 - AI 샘플2.xlsx (원본)",
+     "sourceSha256": "d8630dbae605c2b1f06c2f6445575705b9b4a9789c0711307545d43b9ed1e1ea",
+     "sheet": "허가신청서",
+     "anchor": "L37"
+    },
+    "delegate": {
+     "asset": "jeonju.png",
+     "sha256": "05f481c0a627a39ca8b355c12a04212d90675ce70943e0b3c2ca2463cc180b55",
+     "source": "미이용산림바이오매스 수집신고 - AI 샘플2.xlsx (원본)",
+     "sourceSha256": "d8630dbae605c2b1f06c2f6445575705b9b4a9789c0711307545d43b9ed1e1ea",
+     "sheet": "위임장 ",
+     "anchor": "AA42"
+    }
+   },
+   "documents": {
+    "register_log": {
+     "file": "전주원목_원목생산업등록증.pdf",
+     "sha256": "f255eddce4d2e207a601101db839a4306966641b7aa42f704bb54580993f0fa4",
+     "title": "전주원목 원목생산업등록증",
+     "origin": "현장예시/imsil79-collect/전주원목 원목생산업등록증.pdf"
+    }
+   }
+  },
+  "으뜸산업": {
+   "label": "으뜸산업",
+   "short": "으뜸산업",
+   "aliases": [
+    "으뜸산업"
+   ],
+   "fieldVerified": true,
+   "collect": {
+    "applicant": {
+     "value": "문민수(으뜸산업)",
+     "file": "미이용산림바이오매스 수집신고 - [강진군] 신전면 수양리 산65-5.pdf",
+     "sheet": "1쪽 신청인",
+     "cell": "성명(업체명)",
+     "sha256": "b6542b43c7ee82391c27cf72b29b4bcb9c966aa32fc5bfd626606d8fc0cb6f3a"
+    },
+    "phone": {
+     "value": "010-8634-2019 (adolph13@daehanen.com)",
+     "file": "미이용산림바이오매스 수집신고 - [강진군] 신전면 수양리 산65-5.pdf",
+     "sheet": "1쪽 신청인",
+     "cell": "전화번호",
+     "sha256": "b6542b43c7ee82391c27cf72b29b4bcb9c966aa32fc5bfd626606d8fc0cb6f3a"
+    },
+    "address": {
+     "value": "전라남도 장흥군 장흥읍 북부로 80-2",
+     "file": "미이용산림바이오매스 수집신고 - [강진군] 신전면 수양리 산65-5.pdf",
+     "sheet": "1쪽 신청인",
+     "cell": "주소",
+     "sha256": "b6542b43c7ee82391c27cf72b29b4bcb9c966aa32fc5bfd626606d8fc0cb6f3a"
+    }
+   },
+   "contract": {
+    "collectorCompany": {
+     "value": "으뜸산업",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 으뜸산업 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F35",
+     "sha256": "83283afa44c8b8551a1aba9197adb78ee65c85b4f2ba588854ad21f5fab0ce6f"
+    },
+    "collectorRep": {
+     "value": "문 민 수",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 으뜸산업 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F38",
+     "sha256": "83283afa44c8b8551a1aba9197adb78ee65c85b4f2ba588854ad21f5fab0ce6f"
+    },
+    "collectorReg": {
+     "value": "521-99-01437",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 으뜸산업 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F36",
+     "sha256": "83283afa44c8b8551a1aba9197adb78ee65c85b4f2ba588854ad21f5fab0ce6f"
+    },
+    "collectorAddress": {
+     "value": "전남 장흥군 장흥읍 북부로 80-2",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 으뜸산업 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F37",
+     "sha256": "83283afa44c8b8551a1aba9197adb78ee65c85b4f2ba588854ad21f5fab0ce6f"
+    }
+   }
+  },
+  "지멧": {
+   "label": "유한회사 지멧",
+   "short": "지멧",
+   "aliases": [
+    "유한회사 지멧",
+    "지멧",
+    "(유)지멧"
+   ],
+   "fieldVerified": true,
+   "collect": {
+    "applicant": {
+     "value": "여 준 혁(유한회사 지멧)",
+     "file": "미이용 수집신청 및 수량산출(동송리 산61-1외 28필지).pdf",
+     "sheet": "1쪽 신청인",
+     "cell": "성명(업체명)",
+     "sha256": "87e3e2dd7c30b2b3bc0bf362e6275f987929bb00b53d356d1718c985250f8ce8"
+    },
+    "phone": {
+     "value": "010-8750-0133 benzene@hanmail.net",
+     "file": "미이용 수집신청 및 수량산출(동송리 산61-1외 28필지).pdf",
+     "sheet": "1쪽 신청인",
+     "cell": "전화번호",
+     "sha256": "87e3e2dd7c30b2b3bc0bf362e6275f987929bb00b53d356d1718c985250f8ce8"
+    },
+    "address": {
+     "value": "전북특별자치도 군산시 나운안길 27, 209호",
+     "file": "미이용 수집신청 및 수량산출(동송리 산61-1외 28필지).pdf",
+     "sheet": "1쪽 신청인",
+     "cell": "주소",
+     "sha256": "87e3e2dd7c30b2b3bc0bf362e6275f987929bb00b53d356d1718c985250f8ce8"
+    }
+   },
+   "contract": {
+    "collectorCompany": {
+     "value": "유한회사 지멧",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 지멧 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F35",
+     "sha256": "77f94cb84eec633e8c502d7cb502d32fc78bf6c1a32321dbb4d84b82815b6a5a"
+    },
+    "collectorRep": {
+     "value": "여 준 혁",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 지멧 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F38",
+     "sha256": "77f94cb84eec633e8c502d7cb502d32fc78bf6c1a32321dbb4d84b82815b6a5a"
+    },
+    "collectorReg": {
+     "value": "462-88-03464",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 지멧 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F36",
+     "sha256": "77f94cb84eec633e8c502d7cb502d32fc78bf6c1a32321dbb4d84b82815b6a5a"
+    },
+    "collectorAddress": {
+     "value": "전북 군산시 나운안길27, 209호",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 지멧 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F37",
+     "sha256": "77f94cb84eec633e8c502d7cb502d32fc78bf6c1a32321dbb4d84b82815b6a5a"
+    }
+   }
+  },
+  "디에스": {
+   "label": "㈜디에스",
+   "short": "디에스",
+   "aliases": [
+    "㈜디에스",
+    "디에스",
+    "(주)디에스",
+    "주식회사 디에스"
+   ],
+   "fieldVerified": true,
+   "collect": {
+    "applicant": {
+     "value": "이 동 수 (디에스)",
+     "file": "수집신청서 - 전남 순천시 낙안면 평사리 산101-1 (전달).pdf",
+     "sheet": "1쪽 신청인",
+     "cell": "성명(업체명)",
+     "sha256": "779649cf871d87eb43a7bdb8e0722069606ce7d91e294d3451b65f7823e69e0d"
+    },
+    "phone": {
+     "value": "010-7447-8617 hsds8617@gmail.com",
+     "file": "수집신청서 - 전남 순천시 낙안면 평사리 산101-1 (전달).pdf",
+     "sheet": "1쪽 신청인",
+     "cell": "전화번호",
+     "sha256": "779649cf871d87eb43a7bdb8e0722069606ce7d91e294d3451b65f7823e69e0d"
+    },
+    "address": {
+     "value": "전북 남원시 충정로 316-7, 2층 2호(월락동)",
+     "file": "수집신청서 - 전남 순천시 낙안면 평사리 산101-1 (전달).pdf",
+     "sheet": "1쪽 신청인",
+     "cell": "주소",
+     "sha256": "779649cf871d87eb43a7bdb8e0722069606ce7d91e294d3451b65f7823e69e0d"
+    }
+   },
+   "contract": {
+    "collectorCompany": {
+     "value": "㈜디에스",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 디에스 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F35",
+     "sha256": "d8175d5b29d8d9b21c12fed7210a2536d6a1ac081022fc5b0eae659d026edde2"
+    },
+    "collectorRep": {
+     "value": "이 동 수",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 디에스 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F38",
+     "sha256": "d8175d5b29d8d9b21c12fed7210a2536d6a1ac081022fc5b0eae659d026edde2"
+    },
+    "collectorReg": {
+     "value": "407-81-29605",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 디에스 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F36",
+     "sha256": "d8175d5b29d8d9b21c12fed7210a2536d6a1ac081022fc5b0eae659d026edde2"
+    },
+    "collectorAddress": {
+     "value": "전북 남원시 충정로 316-7 2층2호",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 디에스 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F37",
+     "sha256": "d8175d5b29d8d9b21c12fed7210a2536d6a1ac081022fc5b0eae659d026edde2"
+    }
+   }
+  },
+  "강현우드": {
+   "label": "강현우드",
+   "short": "강현우드",
+   "aliases": [
+    "강현우드"
+   ],
+   "fieldVerified": true,
+   "collect": {
+    "applicant": {
+     "value": "라명균(강현우드)",
+     "file": "115268_1_미이용신청(영광)-수정본.xlsx",
+     "sheet": "허가신청서",
+     "cell": "D7",
+     "sha256": "d801175e6cf2d15f670be1121cce9a2c10aa40107a45422f9429219f1046c158"
+    },
+    "phone": {
+     "value": "010-3684-5311",
+     "file": "115268_1_미이용신청(영광)-수정본.xlsx",
+     "sheet": "허가신청서",
+     "cell": "K7",
+     "sha256": "d801175e6cf2d15f670be1121cce9a2c10aa40107a45422f9429219f1046c158"
+    },
+    "address": {
+     "value": "전북 전주시 덕진구 상리로 3(팔복동)",
+     "file": "115268_1_미이용신청(영광)-수정본.xlsx",
+     "sheet": "허가신청서",
+     "cell": "D8",
+     "sha256": "d801175e6cf2d15f670be1121cce9a2c10aa40107a45422f9429219f1046c158"
+    },
+    "delegateCompany": {
+     "value": "라명균(강현우드)",
+     "file": "115268_1_미이용신청(영광)-수정본.xlsx",
+     "sheet": "위임장",
+     "cell": "J19",
+     "sha256": "d801175e6cf2d15f670be1121cce9a2c10aa40107a45422f9429219f1046c158"
+    },
+    "delegateRep": {
+     "value": "라  명  균",
+     "file": "115268_1_미이용신청(영광)-수정본.xlsx",
+     "sheet": "위임장",
+     "cell": "J22",
+     "sha256": "d801175e6cf2d15f670be1121cce9a2c10aa40107a45422f9429219f1046c158"
+    },
+    "representative": {
+     "value": "라  명  균",
+     "file": "115268_1_미이용신청(영광)-수정본.xlsx",
+     "sheet": "위임장",
+     "cell": "J22",
+     "sha256": "d801175e6cf2d15f670be1121cce9a2c10aa40107a45422f9429219f1046c158"
+    },
+    "delegateReg": {
+     "value": "402-81-78663",
+     "file": "115268_1_미이용신청(영광)-수정본.xlsx",
+     "sheet": "위임장",
+     "cell": "J25",
+     "sha256": "d801175e6cf2d15f670be1121cce9a2c10aa40107a45422f9429219f1046c158"
+    },
+    "delegateAddress": {
+     "value": "전북 전주시 덕진구 상리로 3(팔복동)",
+     "file": "115268_1_미이용신청(영광)-수정본.xlsx",
+     "sheet": "위임장",
+     "cell": "J28",
+     "sha256": "d801175e6cf2d15f670be1121cce9a2c10aa40107a45422f9429219f1046c158"
+    }
+   },
+   "contract": {
+    "collectorCompany": {
+     "value": "강현우드",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 강현우드(샘플).xls",
+     "sheet": "2.공급계약서",
+     "cell": "F35",
+     "sha256": "d60b30e2b4e51d0d86c84757a883d265040a97c591c7f9539bc70d96c0462611"
+    },
+    "collectorRep": {
+     "value": "나 명 균",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 강현우드(샘플).xls",
+     "sheet": "2.공급계약서",
+     "cell": "F38",
+     "sha256": "d60b30e2b4e51d0d86c84757a883d265040a97c591c7f9539bc70d96c0462611"
+    },
+    "collectorReg": {
+     "value": "402-81-78663",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 강현우드(샘플).xls",
+     "sheet": "2.공급계약서",
+     "cell": "F36",
+     "sha256": "d60b30e2b4e51d0d86c84757a883d265040a97c591c7f9539bc70d96c0462611"
+    },
+    "collectorAddress": {
+     "value": "전북 전주시 덕진구 상리로3(팔복동2가)",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 강현우드(샘플).xls",
+     "sheet": "2.공급계약서",
+     "cell": "F37",
+     "sha256": "d60b30e2b4e51d0d86c84757a883d265040a97c591c7f9539bc70d96c0462611"
+    }
+   }
+  },
+  "대한이앤이": {
+   "label": "대한이앤이",
+   "short": "대한이앤이",
+   "aliases": [
+    "대한이앤이",
+    "대한이앤이"
+   ],
+   "fieldVerified": false,
+   "collect": {},
+   "contract": {
+    "collectorCompany": {
+     "value": "대한이앤이",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 대한이앤이 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F35",
+     "sha256": "3dc7b4fd1e3351aa9b61c7f72f4e3b4c55fd34d01f63e2fd7256219e4c97f133"
+    },
+    "collectorRep": {
+     "value": "유 희 권",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 대한이앤이 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F38",
+     "sha256": "3dc7b4fd1e3351aa9b61c7f72f4e3b4c55fd34d01f63e2fd7256219e4c97f133"
+    },
+    "collectorReg": {
+     "value": "401-81-15568",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 대한이앤이 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F36",
+     "sha256": "3dc7b4fd1e3351aa9b61c7f72f4e3b4c55fd34d01f63e2fd7256219e4c97f133"
+    },
+    "collectorAddress": {
+     "value": "전북 군산시 옥서북길 276-24",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 대한이앤이 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F37",
+     "sha256": "3dc7b4fd1e3351aa9b61c7f72f4e3b4c55fd34d01f63e2fd7256219e4c97f133"
+    }
+   }
+  },
+  "삼정임산": {
+   "label": "삼정임산 주식회사",
+   "short": "삼정임산",
+   "aliases": [
+    "삼정임산",
+    "삼정임산 주식회사"
+   ],
+   "fieldVerified": false,
+   "collect": {},
+   "contract": {
+    "collectorCompany": {
+     "value": "삼정임산 주식회사",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 삼정임산 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F35",
+     "sha256": "ba4700cc14938159a5943a697b7dcc5bc54eb60099a8bf2498063380b4b021a5"
+    },
+    "collectorRep": {
+     "value": "이 지 헌",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 삼정임산 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F38",
+     "sha256": "ba4700cc14938159a5943a697b7dcc5bc54eb60099a8bf2498063380b4b021a5"
+    },
+    "collectorReg": {
+     "value": "347-81-03905",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 삼정임산 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F36",
+     "sha256": "ba4700cc14938159a5943a697b7dcc5bc54eb60099a8bf2498063380b4b021a5"
+    },
+    "collectorAddress": {
+     "value": "경기도 안성시 도기1길 91,2층(도기동)",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 삼정임산 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F37",
+     "sha256": "ba4700cc14938159a5943a697b7dcc5bc54eb60099a8bf2498063380b4b021a5"
+    }
+   }
+  },
+  "송촌원목": {
+   "label": "송촌원목",
+   "short": "송촌원목",
+   "aliases": [
+    "송촌원목",
+    "송촌원목"
+   ],
+   "fieldVerified": false,
+   "collect": {},
+   "contract": {
+    "collectorCompany": {
+     "value": "송촌원목",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 송촌원목 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F35",
+     "sha256": "39493ffa23c9fe0c851bd35ad620d686bd3938075734c90a0217a2eb90904dd5"
+    },
+    "collectorRep": {
+     "value": "이 재 영",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 송촌원목 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F38",
+     "sha256": "39493ffa23c9fe0c851bd35ad620d686bd3938075734c90a0217a2eb90904dd5"
+    },
+    "collectorReg": {
+     "value": "178-1902282",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 송촌원목 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F36",
+     "sha256": "39493ffa23c9fe0c851bd35ad620d686bd3938075734c90a0217a2eb90904dd5"
+    },
+    "collectorAddress": {
+     "value": "전남 나주시 다시면 송촌동곡길 213-16",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 송촌원목 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F37",
+     "sha256": "39493ffa23c9fe0c851bd35ad620d686bd3938075734c90a0217a2eb90904dd5"
+    }
+   }
+  },
+  "에스제이임업": {
+   "label": "에스제이임업",
+   "short": "에스제이임업",
+   "aliases": [
+    "에스제이임업",
+    "에스제이임업"
+   ],
+   "fieldVerified": false,
+   "collect": {},
+   "contract": {
+    "collectorCompany": {
+     "value": "에스제이임업",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 에스제이임업 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F35",
+     "sha256": "fdd51c75995f64c691a4f678f94185f2eae8ae0bf186a9b59f679e9985b98559"
+    },
+    "collectorRep": {
+     "value": "김 성 용",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 에스제이임업 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F38",
+     "sha256": "fdd51c75995f64c691a4f678f94185f2eae8ae0bf186a9b59f679e9985b98559"
+    },
+    "collectorReg": {
+     "value": "477-21-01505",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 에스제이임업 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F36",
+     "sha256": "fdd51c75995f64c691a4f678f94185f2eae8ae0bf186a9b59f679e9985b98559"
+    },
+    "collectorAddress": {
+     "value": "충북 증평군 증평읍 초중11길 30, 102호",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 에스제이임업 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F37",
+     "sha256": "fdd51c75995f64c691a4f678f94185f2eae8ae0bf186a9b59f679e9985b98559"
+    }
+   }
+  },
+  "장원목재": {
+   "label": "장원목재",
+   "short": "장원목재",
+   "aliases": [
+    "장원목재",
+    "장원목재"
+   ],
+   "fieldVerified": false,
+   "collect": {},
+   "contract": {
+    "collectorCompany": {
+     "value": "장원목재",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 장원목재 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F35",
+     "sha256": "2a14034c489fc3dd9e3be6a5147b28a043392036c9df417a879d80be476aa40d"
+    },
+    "collectorRep": {
+     "value": "장 원 석",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 장원목재 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F38",
+     "sha256": "2a14034c489fc3dd9e3be6a5147b28a043392036c9df417a879d80be476aa40d"
+    },
+    "collectorReg": {
+     "value": "611-81-22079",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 장원목재 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F36",
+     "sha256": "2a14034c489fc3dd9e3be6a5147b28a043392036c9df417a879d80be476aa40d"
+    },
+    "collectorAddress": {
+     "value": "경남 거창군 거창읍 거창대로 52(동성리젠시 1003호)",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 장원목재 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F37",
+     "sha256": "2a14034c489fc3dd9e3be6a5147b28a043392036c9df417a879d80be476aa40d"
+    }
+   }
+  },
+  "코시플러스": {
+   "label": "㈜코시플러스",
+   "short": "코시플러스",
+   "aliases": [
+    "코시플러스",
+    "㈜코시플러스"
+   ],
+   "fieldVerified": false,
+   "collect": {},
+   "contract": {
+    "collectorCompany": {
+     "value": "㈜코시플러스",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 코시플러스 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F35",
+     "sha256": "d8c5fb9fb7fdcca8e4fc9541f32bbd86cefc0a41d72bab411682b47629b52e82"
+    },
+    "collectorRep": {
+     "value": "반 성 호",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 코시플러스 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F38",
+     "sha256": "d8c5fb9fb7fdcca8e4fc9541f32bbd86cefc0a41d72bab411682b47629b52e82"
+    },
+    "collectorReg": {
+     "value": "312-86-75655",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 코시플러스 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F36",
+     "sha256": "d8c5fb9fb7fdcca8e4fc9541f32bbd86cefc0a41d72bab411682b47629b52e82"
+    },
+    "collectorAddress": {
+     "value": "충북 진천군 문백면 계산3길 162-32",
+     "file": "미이용산림바이오매스 증명 발급신청서 - 코시플러스 샘플.xls",
+     "sheet": "2.공급계약서",
+     "cell": "F37",
+     "sha256": "d8c5fb9fb7fdcca8e4fc9541f32bbd86cefc0a41d72bab411682b47629b52e82"
+    }
+   }
+  }
+ }
+}

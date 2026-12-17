@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>미이용 산림바이오매스 서류작성 · 에코에너지원</title>
+<style>
+:root{--ink:#252822;--muted:#686961;--line:#d8d8cf;--warm:#f4f2ed;--bg:#f7f6f2;--dark:#493a2f;--accent:#475d48;--white:#fff;--sans:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;--serif:Batang,"바탕",serif;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--sans)}button,input,select{font:inherit;color:inherit}button,a.button,select{border:1px solid #bdc0b4;border-radius:5px;padding:8px 12px;background:#fff}button,a.button,select,summary{cursor:pointer}button,a.button{font-weight:600}button:hover,a.button:hover,summary:hover{background:#efefe8}button:disabled{cursor:wait;opacity:.55}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #688661;outline-offset:2px}.primary{background:var(--accent);border-color:var(--accent);color:#fff}.primary:hover{background:#384f3c}.subtle{padding:5px 9px;font-size:12px}.button{display:inline-block;text-decoration:none;color:#384b3a}.top{background:var(--dark);color:#fff}.bar{max-width:1220px;padding:0 34px;margin:auto;height:62px;display:flex;align-items:center;gap:24px}.brand{white-space:nowrap;font-size:16px;font-weight:700;letter-spacing:-.02em}.nav{display:flex;align-self:stretch;margin-left:auto;gap:2px}.nav button{border:0;border-radius:0;color:#e8e2d9;background:transparent;padding:0 15px;border-bottom:3px solid transparent}.nav button.active{color:white;border-bottom-color:#d0c6a9}.nav button:hover{background:#57483d}.page{max-width:1220px;margin:auto;padding:32px 34px 60px}h1,h2,h3,p{margin:0}h1{font:700 clamp(26px,3vw,38px)/1.42 var(--serif);letter-spacing:-.045em;color:#23241e}h2,h3{color:var(--dark);letter-spacing:-.025em}h2{font:700 20px/1.5 var(--serif)}h3{font-size:15px}.lede{color:var(--muted);margin:4px 0 21px}.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(282px,.84fr);gap:20px;align-items:start}.stack{display:grid;gap:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:9px;padding:22px;min-width:0}.row{display:flex;align-items:center;gap:9px}.split{display:flex;align-items:center;justify-content:space-between;gap:10px}.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.modebar{margin:15px 0 13px;display:flex;flex-wrap:wrap;gap:5px}.modebar button{padding:6px 10px;font-size:13px;color:var(--muted);border-color:transparent;background:var(--warm)}.modebar button[aria-pressed=true]{background:var(--dark);color:#fff}.selectors{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;align-content:start;gap:5px;min-width:0}.field span{font-weight:600;font-size:12.5px;color:#4f5148}.field select{width:100%;min-width:0;padding:7px 8px}.vendor{grid-column:1/-1}.drop{display:grid;align-content:center;justify-items:center;gap:6px;border:1px dashed #9ea793;background:#f4f6ee;border-radius:7px;padding:15px 12px;text-align:center;margin:14px 0 12px}.drop p{color:var(--muted);font-size:12px}.over{outline:2px solid var(--accent);outline-offset:-2px;background:#e9efdf!important}.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.category{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:#fff;border:1px solid var(--line);font-size:13px;text-align:left}.catadd{font:400 19px/1 sans-serif;color:#687364}.muted{color:var(--muted);font-size:12.5px}.panehead p{margin-top:3px}.notices{margin-top:13px;padding:11px 12px;background:var(--warm);border-radius:5px}.notices.err{color:#842f24;background:#f8ede6}progress{width:100%;height:5px;accent-color:var(--accent)}.files{margin:13px 0 0;border-top:1px solid var(--line);padding-top:9px}.files summary,.notes summary,.details summary{font-weight:600}.frow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid #ebece4}.frow select{padding:3px 4px;font-size:12px;max-width:95px}.textbtn{border:0;background:transparent;color:#526850;text-decoration:underline;padding:3px;font-size:12px}.smalltitle{font-weight:bold;color:#53544c}.badge{background:#eeece6;color:#5c5446;border-radius:4px;padding:2px 6px;font-size:11px}.filename{overflow-wrap:anywhere}.outrow,.caseitem,.attachrow{padding:9px 0;border-bottom:1px solid #e4e4da;overflow-wrap:anywhere}.outrow .inline,.caseitem .inline{margin-top:5px}.outrow a,.attachrow a{color:#375539;text-underline-offset:2px}.path{font-size:12px;overflow-wrap:anywhere;color:#575b51;margin-top:10px}.empty{color:var(--muted);font-size:13px;padding-top:10px}.results{border-top:3px solid var(--accent)}.recenttitle{margin:8px 0 0;color:var(--ink)}.notes{font-size:12px;margin-top:9px}.notes ul{padding-left:19px}.caselabel{color:var(--dark);font-size:15px;font-weight:700}.archivegrid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.65fr);align-items:start;gap:16px}.historylist{margin-top:8px}.filters{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}.filters select{min-width:0;max-width:100%;padding:6px}.activecase{border-left:3px solid var(--accent);padding-left:8px}.casepick{display:block;width:100%;border:0;background:transparent;text-align:left;padding:7px 3px}.detailgroup{margin-top:16px}.meta{margin:3px 0 12px;color:var(--muted);font-size:12px}.details{margin:12px 0}.notes,.details,.files{overflow-wrap:anywhere}[hidden]{display:none!important}#baseInfo{margin:9px 0;padding:8px 12px;border-radius:5px;background:#eeeae2}.preview{margin-top:13px;overflow:auto;max-height:360px}.preview table{border-collapse:collapse;font-size:12px;min-width:60%}.preview td,.preview th{border:1px solid #d7d7ca;padding:3px 6px;text-align:left;max-width:280px;overflow-wrap:anywhere}.preview th{font-size:11px;background:var(--warm)}.preview select{padding:3px;max-width:100%}.actionline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:780px){.grid,.archivegrid{grid-template-columns:1fr}.page{padding:23px 15px 40px}.bar{padding:0 15px;height:55px}.nav button{padding:0 9px}.panel{padding:17px}.grid{gap:14px}.brand{font-size:14px}}@media(max-width:440px){.selectors{grid-template-columns:1fr}.category-grid{gap:5px}.row{flex-wrap:wrap}.modebar button{padding:6px 8px}}
+.delivery{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.delivery .bundle{display:inline-flex;align-items:center;color:#fff;background:var(--dark);border:1px solid var(--dark);text-decoration:none;padding:7px 12px;font-weight:600;border-radius:5px}.delivery .bundle:hover{background:#34271e}.placement{margin:10px 0 0}.placement>summary{font-weight:bold}.placement-list{list-style:none;margin:6px 0 0;padding:0}.placement-row{padding:8px 0;border-top:1px solid var(--line)}.placement-row strong,.placement-row small{display:block;overflow-wrap:anywhere}.placement-row strong{font-weight:600}.placement-state{font-size:12px;color:#514a40}.placement-row small{font-size:12px;color:var(--muted)}.imagehead,.sheetimage{margin:8px 0}.imagehead{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.imagehead h4{margin:0}.imagehead button{padding:3px 8px}.imagehead button:disabled{opacity:.45}.sheetimage img{display:block;max-width:100%;max-height:310px;object-fit:contain;background:#fafaf8;border:1px solid var(--line);margin:0 auto}.sheetimage figcaption{font-size:12px;color:var(--muted);margin-top:5px}.sheetimages{margin:8px 0 12px}.cellview{margin-top:5px;max-width:100%;overflow:hidden}.cellview summary{color:var(--muted);font-size:12px}.cellview .preview th{background:#eeece6;color:#534c40;padding:3px 7px;position:sticky;top:0;z-index:1}.cellview .preview th:first-child{left:0;z-index:2}.cellview .preview td{white-space:pre-wrap;min-width:32px}.cellview .preview{margin-top:4px}.delivery .counts{font-size:12px;color:var(--muted);margin:4px 0}.previewstatus{color:var(--muted);font-size:12px}
+.previewnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}.previewnav[hidden]{display:none}.previewnav button:disabled{cursor:default}.submitline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px}.submitline button{min-width:130px}.submitline button:disabled{cursor:default;background:#e9e8e3;border-color:#d4d3cd;color:#55584e}.revisionnote{padding:8px 10px;background:var(--warm);color:var(--dark);border-left:3px solid #9a8b78;margin:8px 0}
+ .category-label{display:grid;gap:1px}.category-label small{font-weight:400;font-size:11px;color:#686961}.examples{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin:12px 0}.examples>summary{color:var(--dark);font-weight:600;cursor:pointer}.exgrid{display:grid;gap:9px;margin:10px 0 3px}.example{padding:9px 11px;background:var(--warm);border-radius:4px}.example .src{list-style:none;margin:5px 0;padding-left:0;max-height:190px;overflow:auto}.example .src li{font-size:12px;padding:1px 0;overflow-wrap:anywhere}.exmeta{display:block;font-size:12px;color:var(--muted);margin:1px 0 5px}.exstate{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 11px;background:#f1f4ec;margin:8px 0;border-radius:4px}.exstate strong,.example strong{color:var(--dark)}.rolehelp{margin:4px 0 0}.vendor,.applicant{grid-column:auto}.selector-hint{margin-top:10px}.category:disabled,.examples button:disabled{cursor:default}
+.selector-hint{display:flex;flex-wrap:wrap;grid-column:1/-1;margin:0;gap:4px 16px;padding:8px 11px;background:var(--warm);border-radius:4px}.applicant-selection{font-size:13px;color:var(--dark);font-weight:600;white-space:pre-wrap}.applicant-note{width:100%;font-size:12px}.applicant-selection+.applicant-selection{border-left:1px solid #cbc5bb;padding-left:16px}@media(max-width:520px){.selector-hint{display:grid;gap:2px}.applicant-selection+.applicant-selection{border:0;padding:0}}
+</style></head><body>
+<header class="top"><div class="bar"><div class="brand">에코에너지원</div><nav class="nav" aria-label="작업 메뉴"><button id="navNew" class="active">서류 작성</button><button id="navHistory">작업 보관함</button></nav></div></header>
+<main class="page">
+<section id="newPage"><h1>미이용 산림바이오매스 서류 작성</h1><p class="lede">한 현장·한 차수의 자료를 모아 신청서를 작성합니다.</p>
+<div class="grid"><div class="stack">
+<section class="panel"><div class="split"><h2>신청인과 현장업체</h2><button id="reset" class="subtle">새 신청</button></div>
+<div id="modes" class="modebar" role="group" aria-label="신청 업무"><button data-mode="auto" aria-pressed="true">자동 판별</button><button data-mode="collect" aria-pressed="false">수집허가 신청</button><button data-mode="cert" aria-pressed="false">증명서 발급신청</button><button data-mode="both" aria-pressed="false">모두 작성</button></div>
+<div class="selectors"><label class="field vendor"><span>현장업체</span><select id="vendor"></select><small class="muted" id="vendorRef" hidden></small></label><label class="field applicant"><span>신청인 명의</span><select id="applicantBasis"><option value="auto">업무별 기본 명의</option><option value="forest">포레스트 주식회사 명의</option><option value="vendor">선택한 현장업체 명의</option></select></label><p class="muted selector-hint" id="applicantHint" aria-live="polite"></p><div class="field" id="collectBox"><label for="collectTemplate"><span>수집허가 신청 샘플</span></label><select id="collectTemplate"></select><button type="button" class="textbtn" style="justify-self:start" id="collectSample" aria-label="수집허가 신청 내 샘플 파일 선택">내 샘플 파일 선택</button><input type="file" hidden accept=".xlsx,.xls" id="collectSampleInput"><small class="muted" id="collectSampleNote" role="status" hidden></small></div><div class="field" id="certBox"><label for="certTemplate"><span>증명서 발급신청 샘플</span></label><select id="certTemplate"></select><button type="button" class="textbtn" style="justify-self:start" id="certSample" aria-label="증명서 발급신청 내 샘플 파일 선택">내 샘플 파일 선택</button><input type="file" hidden accept=".xlsx,.xls" id="certSampleInput"><small class="muted" id="certSampleNote" role="status" hidden></small></div></div></section>
+<section class="panel"><div class="panehead"><h2>이번 신청 첨부</h2><p class="muted">같은 현장의 파일을 한꺼번에 넣으세요. 작성된 신청서 엑셀은 ‘기존 작성자료’로 지정할 수 있습니다.</p></div><details id="examples" class="examples"><summary>실제 첨부 예시 보기</summary><div id="exampleList" class="exgrid"></div><p class="muted" id="exampleHint"></p></details><div id="exampleState" class="exstate" hidden><strong id="exampleTitle"></strong><button type="button" class="subtle" id="discardExample">예시 비우기</button></div><div class="drop" id="drop"><strong>현장 파일 선택</strong><p>파일 또는 폴더를 여기에 놓으면 종류를 자동으로 구분합니다.</p><div class="inline"><button type="button" id="choose" class="primary">파일 선택</button><button type="button" id="directory">폴더 선택</button></div></div>
+<div id="categories" class="category-grid" aria-label="자료 종류별 첨부"></div>
+<input type="file" multiple id="filePick" hidden><input type="file" multiple webkitdirectory id="folderPick" hidden>
+<details class="files" id="filesBox" open hidden><summary id="sourceCount"></summary><div id="fileList"></div></details>
+<div class="submitline"><span class="muted" id="pendingCount" aria-live="polite">선택한 파일 0개</span><button type="button" id="submitJob" class="primary" disabled>이 자료로 작성</button></div>
+<div id="message" class="notices" role="status" aria-live="polite" hidden><p id="msgtext"></p><progress id="busy" hidden></progress></div></section></div>
+<aside class="stack"><section class="panel results"><div class="split"><h2>작성된 엑셀</h2><span id="savedState" class="badge" hidden></span></div><p id="emptyOut" class="empty">작성한 엑셀과 현장의 시·군, 읍·면·동, 리, 지번을 표시한 ZIP이 여기에 나타납니다.</p><div id="output"></div><div id="savedPath" class="path"></div><div id="caseLink"></div><details id="notes" class="notes" hidden><summary>작성 참고사항</summary><ul id="noteList"></ul></details></section>
+<section class="panel"><div class="split"><h2>최근 작업</h2><button id="allCases" class="textbtn">보관함 보기</button></div><div id="recent"></div></section></aside></div></section>
+<section id="archivePage" hidden><h1>업체별 작업 보관함</h1><p class="lede">업체·현장별로 작성한 서류와 당시 첨부 원본을 확인합니다.</p>
+<div class="archivegrid"><section class="panel"><div class="split"><h2>저장된 작업</h2><button class="subtle" id="refresh">새로고침</button></div><div class="filters"><select id="filterVendor" aria-label="보관함 업체"></select><select id="filterMode" aria-label="보관함 업무"><option value="">전체 업무</option><option value="collect">수집허가 신청</option><option value="cert">증명 신청</option></select></div><div class="historylist" id="caseList"></div></section>
+<section class="panel" id="caseDetails"><h2>작업 내용</h2><p class="empty">목록에서 확인할 작업을 선택하세요.</p></section></div></section>
+</main><script>
+
+'use strict';
+const $=id=>document.getElementById(id);
+const paths=new WeakMap();
+let collectSampleToken='',mode='auto',cfg=null,files=[],pickCategory='auto',pickSession=0,lastVendor='auto',history=[],activeId='';
+let generation=0,session=0,requestJob='',running=false,historyEpoch=0,detailEpoch=0;
+let baseVendors=[],vendorTimer=0,vendorEpoch=0,vendorManual=false,vendorQuery=null;
+let example=null,exampleId='',exampleFiles=[],loadingExample=false,exampleEpoch=0;
+const defaultRoles=[['auto','자동 분류'],['baseline','기존 작성자료'],['permit','허가·공문'],['design','설계·조사'],['weigh','계근자료'],['contract','공급계약서'],['tax','세금계산서'],['photo','사진'],['other','기타 자료']].map(([id,label])=>({id,label}));
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=String(text);if(cls)n.className=cls;return n;}
+function button(text,fn,cls){const b=el('button',text,cls);b.type='button';b.addEventListener('click',fn);return b;}
+function option(select,val,text){select.append(new Option(text,val));}
+function present(v){return v!==null&&v!==undefined&&v!=='';}
+function relative(f){return (paths.get(f)||f.webkitRelativePath||f.name).replace(/\\/g,'/');}
+function safeURL(u){if(!u)return '';const a=new URL(u,location.href);return a.origin===location.origin&&a.pathname.startsWith(new URL('api/',location.href).pathname)?a.href:'';}
+async function json(route,opt){const r=await fetch('api/'+route,{...opt,cache:'no-store'});if(!r.ok){let msg='작업을 불러올 수 없습니다 ('+r.status+').';try{msg=(await r.json()).error||msg;}catch{}throw Error(msg);}return r.json();}
+function post(v){return {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)};}
+function roles(){return cfg&&Array.isArray(cfg.uploadRoles)&&cfg.uploadRoles.length?cfg.uploadRoles:defaultRoles;}
+function roleName(id){return roles().find(v=>v.id===id)?.label||id||'자동 분류';}
+function selectedVendor(){return (cfg?.vendors||[]).find(v=>v.id===$('vendor').value);}
+function vendorLabel(v){return (cfg?.vendors||[]).find(x=>x.id===v)?.label||(!v||v==='auto'?'업체 미확인':v);}
+function modeLabel(v){return ({collect:'수집허가 신청',cert:'증명 신청',both:'수집 · 증명',auto:'자동 판별'})[v]||v||'';}
+function dateLabel(v){return v?String(v).replace('T',' ').replace(/\.\d+.*/, '').slice(0,16):'';}
+function opts(){return {mode,collectSampleToken,applicantBasis:$('applicantBasis').value||'auto',vendor:$('vendor').value||'auto',collectTemplate:$('collectTemplate').value||'auto',certTemplate:$('certTemplate').value||'auto'};}
+function setOption(sel,value){sel.value=[...sel.options].some(x=>x.value===value)?value:'auto';}
+function fieldVendors(){return (cfg?.vendors||[]).filter(v=>v.group!=='명부 등록 업체');}
+function defaultVendor(){const entries=fieldVendors();return entries.find(v=>v.id===(cfg?.defaultVendor||'전주원목')||v.label==='전주원목')?.id||'auto';}
+function refreshVendors(){
+ const token=++vendorEpoch;clearTimeout(vendorTimer);vendorQuery=null;
+ if(!cfg)return;
+ if(!files.length){cfg.vendors=baseVendors;vendorChoices();updateTemplateNames();return;}
+ vendorTimer=setTimeout(()=>lookupVendors(token),160);
+}
+function lookupVendors(token){
+ if(token!==vendorEpoch||!cfg||!files.length)return Promise.resolve();
+ if(vendorQuery)return vendorQuery;
+ clearTimeout(vendorTimer);
+ const names=files.slice(0,600).map(({file})=>({name:file.name,relativePath:relative(file)}));
+ vendorQuery=(async()=>{
+  try{
+   const data=await json('vendors/current',post({files:names}));
+   if(token!==vendorEpoch||!Array.isArray(data.vendors))return;
+   const old=$('vendor').value;cfg.vendors=data.vendors;vendorChoices();
+   const found=Array.isArray(data.currentVendorIds)?data.currentVendorIds:data.vendors.filter(v=>v.sources?.includes('이번 현장 첨부')).map(v=>v.id);
+   if(!vendorManual)setOption($('vendor'),found.length===1?found[0]:'auto');
+   if(old!==$('vendor').value)lastVendor=$('vendor').value;
+   updateTemplateNames();
+  }catch{
+   if(token===vendorEpoch&&!vendorManual){setOption($('vendor'),'auto');updateTemplateNames();}
+  }
+ })();
+ return vendorQuery;
+}
+function vendorChoices(){
+ const sel=$('vendor'),filter=$('filterVendor'),prev=sel.value,prevFilter=filter.value;
+ sel.replaceChildren();option(sel,'auto','첨부에서 현장업체 확인');
+ filter.replaceChildren();option(filter,'','전체 업체');
+ for(const v of fieldVendors()){option(sel,v.id,v.label);option(filter,v.id,v.label);}
+ setOption(sel,prev||defaultVendor());filter.value=[...filter.options].some(o=>o.value===prevFilter)?prevFilter:'';
+}
+function initSelects(){
+ vendorChoices();$('vendor').value=defaultVendor();lastVendor=$('vendor').value;
+ for(const k of ['collect','cert']){const s=$(k+'Template');s.replaceChildren();option(s,'auto','업체 기본 샘플');for(const t of cfg.templates[k]||[]){const isCommon=t.id==='cert-common'||['sample1','sample2'].includes(t.id);const name=t.name||t.sourceName||t.id;option(s,t.id,(isCommon?'공통 샘플 · ':'업체 샘플 · ')+name);}}
+ updateTemplateNames();
+}
+function updateTemplateNames(){
+ const v=selectedVendor();
+ const ref=$('vendorRef');ref.hidden=true;ref.textContent='';
+ const basis=$('applicantBasis'),vendorOption=basis.querySelector('[value="vendor"]');
+ const forest=cfg?.applicantLabel||'포레스트 주식회사';
+ const vendorName=v?.label||'';
+ vendorOption.disabled=!v;
+ if(!v&&basis.value==='vendor')basis.value='auto';
+ vendorOption.textContent=v?vendorName+' 명의로 지정':'선택한 현장업체 명의';
+ basis.querySelector('[value="forest"]').textContent=forest+' 명의로 지정';
+ const override=basis.value==='forest'?forest:basis.value==='vendor'?vendorName:'';
+ const collectName=override||vendorName||'첨부에서 확인한 현장업체';
+ const certName=override||forest;
+ const lines=[];
+ if(mode!=='cert')lines.push('수집허가 신청인  '+collectName);
+ if(mode!=='collect')lines.push('증명서 신청인  '+certName);
+ const hint=$('applicantHint');hint.replaceChildren();
+ for(const line of lines)hint.append(el('strong',line,'applicant-selection'));
+ if(!override&&!vendorName&&mode!=='cert')hint.append(el('span','현장업체가 확인되지 않으면 '+forest+' 명의로 작성합니다.','applicant-note'));
+ for(const k of ['collect','cert']){
+  const sel=$(k+'Template'),def=v&&cfg.templates[k].find(t=>t.id===v[k+'Template']);
+  if(k==='collect'){
+   sel.options[0].textContent='기본 원본 · AI 샘플2';continue;
+  }
+  if(sel.options[0])sel.options[0].textContent=def?'업체 기본 · '+(v[k+'Dedicated']?'전용 · ':'공통 · ')+(def.name||def.sourceName):'첨부 업체에 맞춰 자동 선택';
+ }
+}
+function setMode(v,write=true){mode=['auto','collect','cert','both'].includes(v)?v:'auto';document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('collectBox').hidden=mode==='cert';$('certBox').hidden=mode==='collect';if(cfg){initCategories();renderExamples();updateTemplateNames();}if(write)changed();}
+function page(where){
+ const archive=where==='archive';$('archivePage').hidden=!archive;$('newPage').hidden=archive;$('navHistory').classList.toggle('active',archive);$('navNew').classList.toggle('active',!archive);
+ window.scrollTo({top:0,behavior:'instant'});
+ if(archive)void loadHistory();
+}
+function msg(text,err=false,busy=false){
+ $('msgtext').textContent=text||'';$('message').hidden=!text;$('message').classList.toggle('err',err);$('busy').hidden=!busy;
+}
+function clearOut(){$('output').replaceChildren();$('savedPath').textContent='';$('savedState').hidden=true;$('emptyOut').hidden=false;$('caseLink').replaceChildren();$('notes').hidden=true;}
+function cancelActive(){const id=requestJob;requestJob='';if(id)void json('jobs/'+encodeURIComponent(id)+'/cancel',post({})).catch(()=>{});}
+function changed(){
+ ++generation;cancelActive();running=false;clearOut();renderFiles();msg('');
+}
+function discardFiles(){
+ files=[];refreshVendors();example=null;exampleId='';exampleFiles=[];++exampleEpoch;loadingExample=false;$('filePick').value='';$('folderPick').value='';pickCategory='auto';$('filesBox').open=true;
+}
+function resetSampleFiles(){
+ collectSampleToken='';
+ for(const k of ['collect','cert']){
+  const n=$(k+'SampleNote');
+  if(n.dataset.fromFile==='yes'&&cfg)setOption($(k+'Template'),'auto');
+  delete n.dataset.fromFile;n.hidden=true;n.textContent='';$(k+'SampleInput').value='';
+ }
+}
+function fresh(resetSelects=true){
+ if(exampleId&&exampleId!==requestJob)void json('jobs/'+encodeURIComponent(exampleId)+'/cancel',post({})).catch(()=>{});
+ ++session;++generation;++detailEpoch;vendorManual=!resetSelects&&vendorManual;cancelActive();running=false;discardFiles();
+ resetSampleFiles();$('applicantBasis').value='auto';
+ if(resetSelects&&cfg){setMode('auto',false);$('vendor').value=defaultVendor();$('collectTemplate').value='auto';$('certTemplate').value='auto';updateTemplateNames();}
+ lastVendor=$('vendor').value||'auto';if(cfg)updateTemplateNames();renderFiles();clearOut();msg('');
+}
+function addAll(picked,cat){if(running||loadingExample||example){if(example)msg('예시 비우기를 누른 뒤 이번 현장의 파일을 선택하세요.');return;}let count=0;
+ for(const f of picked){
+  if(!(f instanceof File)||f.name.startsWith('~$')||/^(\.DS_Store|Thumbs\.db|desktop\.ini)$/i.test(f.name))continue;
+  const same=files.find(x=>relative(x.file)===relative(f)&&x.file.size===f.size&&x.file.lastModified===f.lastModified);
+  if(same){if(cat!=='auto'&&same.category!==cat){same.category=cat;count++;}continue;}
+  files.push({file:f,category:cat});count++;
+ }
+ if(count){refreshVendors();changed();}else if(!files.length)msg('첨부할 파일을 찾지 못했습니다.');
+}
+async function dropFiles(dt,cat){const items=Array.from(dt.items||[]),entries=items.map(x=>x.webkitGetAsEntry?.()||null),loose=Array.from(dt.files||[]);if(!entries.some(e=>e?.isDirectory)){addAll(loose,cat);return;}
+ const found=[],token=session;
+ async function walk(entry,folder){if(!entry)return;const full=folder?folder+'/'+entry.name:entry.name;if(entry.isFile){const f=await new Promise((ok,no)=>entry.file(ok,no));paths.set(f,full);found.push(f);}else if(entry.isDirectory){const r=entry.createReader();for(;;){const batch=await new Promise((ok,no)=>r.readEntries(ok,no));if(!batch.length)break;for(const c of batch)await walk(c,full);}}}
+ for(let i=0;i<entries.length;i++){if(entries[i])await walk(entries[i],'');else{const f=items[i].getAsFile();if(f)found.push(f);}}
+ if(token===session)addAll(found,cat);
+}
+function dropTarget(n,cat){let level=0;n.addEventListener('dragenter',e=>{e.preventDefault();level++;n.classList.add('over');});n.addEventListener('dragover',e=>e.preventDefault());n.addEventListener('dragleave',()=>{level=Math.max(0,level-1);if(!level)n.classList.remove('over');});n.addEventListener('drop',e=>{e.preventDefault();level=0;n.classList.remove('over');void dropFiles(e.dataTransfer,cat).catch(()=>msg('폴더를 읽을 수 없습니다. 파일 선택으로 다시 첨부하세요.',true));});}
+function pick(id){if(running||loadingExample||example)return;pickSession=session;pickCategory=id;$('filePick').click();}
+const hints={
+ common:{baseline:'작성한 현장 신청서 엑셀',permit:'허가증·신고수리 공문',design:'사업계획서·필지별 수량표',weigh:'차량별 계량데이터',contract:'공급계약서·위임장',tax:'전자세금계산서',photo:'작업 전후·드론·위성사진',other:'업종 등록증·현장 별지'},
+ collect:{baseline:'기존 수집허가 신청 엑셀',permit:'벌채 허가·신고수리 공문',design:'설계서·표준지 조사·수량표',contract:'수집·반출 위임장'},
+ cert:{baseline:'현재 차수 증명신청 엑셀',permit:'수집허가증·정정 알림',weigh:'당회 계량표·계측증명서'}
+};
+function suggestedCategory(name){
+ const key=name.replace(/[()[\]\s._\-]/g,'');
+ const rules=[
+  ['baseline',/신청(?:\d+차)?서|수집신고.*\.(xlsx?)$/i],
+  ['tax',/세금계산서|전자계산서/],['weigh',/계근|계량|계측증명|반입내역/],
+  ['contract',/계약|위임|승낙|동의/],['permit',/허가증|수리증|통지서|허가.*알림|신고수리|공문|허가내역/],
+  ['design',/설계|조사|수량표|재적표|사업계획|사업대상지/],['photo',/사진|위성|드론|\.jpe?g$|\.png$/i]
+ ];
+ return rules.find(([,pattern])=>pattern.test(key)||pattern.test(name))?.[0]||'auto';
+}
+function shownCategory(item){
+ return item.category==='auto'&&item.file?suggestedCategory(item.file.name):item.category;
+}
+function initCategories(){
+ const box=$('categories');box.replaceChildren();
+ for(const r of roles().filter(x=>x.id!=='auto')){
+  const b=button('',()=>pick(r.id),'category'),label=el('span',null,'category-label');b.dataset.cat=r.id;b.setAttribute('aria-label',r.label+' 첨부');
+  label.append(el('span',r.label),el('small',hints[mode]?.[r.id]||hints.common[r.id]||''));
+  b.append(label,el('span','＋','catadd'));dropTarget(b,r.id);box.append(b);
+ }
+}
+function examples(){return Array.isArray(cfg?.fieldExamples)?cfg.fieldExamples:[];}
+function renderExamples(){
+ const wrap=$('exampleList');if(!wrap)return;wrap.replaceChildren();
+ const listed=examples().filter(x=>mode==='both'||mode==='auto'||x.mode===mode);
+ const held=files.length>0||!!example||running||loadingExample||['collect','cert'].some(k=>$(k+'Sample').dataset.readingSample==='yes');
+ for(const ex of listed){
+  const node=el('div',null,'example'),records=ex.files||[];
+  node.append(el('strong',modeLabel(ex.mode)+' · '+ex.site),el('span',[vendorLabel(ex.vendorId),records.length+'개'].join(' · '),'exmeta'));
+  if(records.length){
+   const d=el('details'),list=el('ul',null,'src');d.append(el('summary','첨부 파일명 보기'));
+   for(const f of records){const item=el('li',[roleName(f.category),f.name].join(' · '));if(f.role)item.append(el('small',f.role,'exmeta'));list.append(item);}
+   d.append(list);node.append(d);
+  }
+  if(ex.note||ex.caseNote)node.append(el('small',ex.caseNote||ex.note,'exmeta'));
+  const load=button(ex.mode==='collect'?'수집 예시 불러오기':'증명 예시 불러오기',()=>void loadExample(ex),'subtle');
+  load.disabled=held||!ex.available||!records.length;
+  node.append(load);
+  if(!ex.available)node.append(el('small','이 PC에서 예시 원본을 찾을 수 없습니다. 예시 ZIP의 첨부원본 또는 현장예시의 해당 사례 폴더를 직접 선택하세요.','exmeta'));
+  wrap.append(node);
+ }
+ $('exampleHint').textContent=!listed.length?'이 PC에 표시할 예시가 없습니다. 예시 ZIP의 첨부원본 또는 현장예시의 해당 사례 폴더를 직접 선택할 수 있습니다.':files.length?'선택한 파일이 있습니다. 예시를 보려면 새 신청을 여세요.':'';
+}
+async function loadExample(ex){
+ if(running||files.length||example||loadingExample||!ex.available)return;
+ const epoch=++exampleEpoch,now=session;loadingExample=true;renderFiles();msg('예시의 첨부 원본을 확인하고 있습니다.',false,true);
+ try{
+  const job=await json('jobs',post({exampleId:ex.id}));
+  if(epoch!==exampleEpoch||now!==session){if(job.id)void json('jobs/'+encodeURIComponent(job.id)+'/cancel',post({})).catch(()=>{});return;}
+  const records=Array.isArray(job.files)?job.files:[];
+  if(!job.id||!records.length)throw Error('불러올 예시 원본을 찾지 못했습니다.');
+  ++session;example=ex;exampleId=job.id;exampleFiles=records;
+  const owner=job.options?.vendor||ex.vendorId;
+  if(owner&&owner!=='auto'&&!fieldVendors().some(v=>v.id===owner)){
+   cfg.vendors=[...baseVendors,{id:owner,label:owner,group:'현장 업체',sources:['이번 현장 예시']}];vendorChoices();
+  }
+  setOption($('vendor'),owner||'auto');lastVendor=$('vendor').value;$('applicantBasis').value='auto';setOption($('certTemplate'),'auto');setOption($('collectTemplate'),'auto');resetSampleFiles();
+  setMode(ex.mode,false);updateTemplateNames();clearOut();$('filesBox').open=true;$('examples').open=false;msg('');
+ }catch(e){if(epoch===exampleEpoch)msg(e.message,true);}
+ finally{if(epoch===exampleEpoch){loadingExample=false;renderFiles();}}
+}
+function renderFiles(){
+ const hasExample=!!example,locked=running||loadingExample;
+ for(const selector of ['#choose','#directory','#vendor','[data-mode]','[data-cat]','#collectTemplate','#certTemplate','#collectSample','#certSample','#applicantBasis']){
+  document.querySelectorAll(selector).forEach(b=>{const bound=['#choose','#directory','#vendor','[data-mode]','[data-cat]'].includes(selector);b.disabled=locked||(bound&&hasExample)||b.dataset.readingSample==='yes';});
+ }
+ $('reset').textContent=running?'취소하고 새 신청':'새 신청';
+ $('exampleState').hidden=!example;$('exampleTitle').textContent=example?'예시 · '+example.site:'';
+ $('discardExample').disabled=locked;renderExamples();
+ const items=hasExample?exampleFiles:files;
+ [...document.querySelectorAll('[data-cat]')].forEach(b=>{const n=items.filter(x=>shownCategory(x)===b.dataset.cat).length;b.lastElementChild.textContent=n?String(n)+'개':'＋';});
+ const total=items.length;$('filesBox').hidden=!total;$('sourceCount').textContent=(hasExample?'예시 첨부':'이번 신청의 파일')+' · '+total+'개';
+ $('pendingCount').textContent=running?'첨부 '+total+'개 처리 중':(hasExample?'예시 파일 ':'선택한 파일 ')+total+'개';
+ $('submitJob').textContent=hasExample?'이 예시로 작성':'이 자료로 작성';
+ $('submitJob').disabled=!total||locked||!cfg||['collect','cert'].some(k=>$(k+'Sample').dataset.readingSample==='yes');
+ const wrap=$('fileList');wrap.replaceChildren();
+ if(hasExample){for(const f of exampleFiles){const row=el('div',null,'frow');row.append(el('span',f.name,'filename'),el('small',roleName(f.category),'muted'));wrap.append(row);}return;}
+ if(!$('filesBox').open)return;
+ for(const x of files){const row=el('div',null,'frow'),s=el('select');s.setAttribute('aria-label',x.file.name+' 자료 구분');
+  const hint=suggestedCategory(x.file.name);
+  for(const r of roles())option(s,r.id,r.id==='auto'&&hint!=='auto'?'자동 · '+roleName(hint):r.label);s.disabled=running;s.value=x.category;s.onchange=()=>{x.category=s.value;changed();};
+  const remove=button('제외',()=>{files=files.filter(f=>f!==x);refreshVendors();changed();},'textbtn');remove.disabled=running;row.append(el('span',relative(x.file),'filename'),s,remove);wrap.append(row);
+ }
+}
+function download(name,url,label='다운로드'){const a=el('a',label,'button subtle');a.href=safeURL(url);a.download=name;return a;}
+function notice(notes){const list=$('noteList');list.replaceChildren();for(const n of notes)list.append(el('li',n));$('notes').hidden=!notes.length;}
+function addDelivery(box,data){
+ const records=Array.isArray(data.placements)?data.placements:[];
+ const url=safeURL(data.bundleUrl);
+ if(!url&&!records.length)return;
+ const section=el('div',null,'delivery');
+ if(url){
+  const a=download(data.bundleName||'',url,data.bundleName||'작성서류와 첨부 원본 받기 (ZIP)');
+  a.className='bundle';section.append(a);
+ }
+ if(records.length){
+  const detail=el('details',null,'placement'),list=el('ul',null,'placement-list');
+  const types=new Map();
+  for(const record of records){
+   const status=dispositionLabel(record.disposition);
+   types.set(status,(types.get(status)||0)+1);
+   const row=el('li',null,'placement-row'),where=(record.sheets||[]).join(', ');
+   row.append(el('strong',record.name||record.file||record.id||'첨부 자료'));
+   const text=[status,where,Number.isInteger(record.pages)&&record.pages>0?'삽입 '+record.pages+'개':''].filter(Boolean).join(' · ');
+   row.append(el('span',text,'placement-state'));if(record.note)row.append(el('small',record.note));list.append(row);
+  }
+  detail.append(el('summary','첨부 반영 내역 · '+records.length+'개'),list);
+  section.append(el('p',[...types].map(([name,count])=>name+' '+count+'개').join(' · '),'counts'),detail);
+ }
+ box.append(section);
+}
+function dispositionLabel(value){
+ return String(value||'배치 정보 확인 필요');
+}
+function showResult(s,id,skips,isExample=false){
+ const wrap=$('output');wrap.replaceChildren();
+ for(const result of s.results||[]){const row=el('div',null,'outrow'),actions=el('div',null,'inline');row.append(el('div',result.name,'filename'));actions.append(download(result.name,result.url||'api/jobs/'+encodeURIComponent(id)+'/xlsx/'+encodeURIComponent(result.kind),'엑셀 받기'));if((s.results||[]).length>1&&result.bundleUrl)actions.append(download(result.bundleName||'',result.bundleUrl,result.bundleName||'이 신청 ZIP 받기'));row.append(actions);wrap.append(row);}
+ if(!wrap.children.length)throw Error('만들어진 엑셀을 찾지 못했습니다.');
+ addDelivery(wrap,s);
+ $('emptyOut').hidden=true;$('savedState').hidden=false;$('savedState').textContent=isExample||s.exampleId||s.isExample?'예시 작성본':s.savedFolder?'저장 완료':'다운로드 가능';$('savedPath').textContent=s.savedFolder||'';
+ $('caseLink').replaceChildren();if(s.caseId)$('caseLink').append(button('보관함에서 엑셀·첨부 보기',()=>{page('archive');void openCase(s.caseId);},'textbtn'));$('caseLink').append(button('다음 신청',()=>{fresh(false);$('choose').focus();},'textbtn'));notice([...skips,...(s.notes||[])]);msg('');void loadHistory();
+}
+async function run(){
+ if(running||loadingExample||(!files.length&&!example)||!cfg)return;
+ const ticket=++generation,chosen=files.map(x=>({...x})),skips=[],chosenExample=example;
+ running=true;renderFiles();clearOut();msg('이번 신청을 준비하고 있습니다.',false,true);
+ let id='',route='';
+ try{
+  if(!chosenExample)await lookupVendors(vendorEpoch);
+  if(ticket!==generation)return;
+  const options=opts();
+  const j=exampleId?{id:exampleId}:await json('jobs',post(chosenExample?{exampleId:chosenExample.id}:{}));
+  id=j.id;route='jobs/'+encodeURIComponent(id)+'/';
+  if(ticket!==generation){void json(route+'cancel',post({})).catch(()=>{});return;}
+  requestJob=id;
+  for(const [i,item] of chosen.entries()){
+   if(ticket!==generation)return;
+   const f=item.file;
+   msg('파일 전송 '+(i+1)+' / '+chosen.length+' · '+f.name,false,true);
+   try{
+    const r=await json(route+'file?'+new URLSearchParams({name:f.name,relativePath:relative(f),category:item.category}),{method:'POST',body:f,headers:{'Content-Type':'application/octet-stream'}});
+    if(Array.isArray(r.messages))skips.push(...r.messages);
+   }catch(e){throw Error(f.name+' · '+e.message);}
+  }
+  if(ticket!==generation)return;
+  msg('이번 신청의 첨부를 읽고 있습니다.',false,true);await json(route+'auto',post(options));
+  while(ticket===generation){
+   const state=await json(route+'status');if(ticket!==generation)return;
+   if(state.state==='error'||state.state==='cancelled')throw Error(state.message||'작성을 마치지 못했습니다.');
+   if(state.state==='ready'){
+    requestJob='';running=false;++session;discardFiles();resetSampleFiles();$('applicantBasis').value='auto';updateTemplateNames();renderFiles();showResult(state,id,skips,!!chosenExample);return;
+   }
+   msg(state.message||'엑셀 작성 중',false,true);await pause(400);
+  }
+ }catch(e){if(ticket===generation){cancelActive();if(chosenExample)exampleId='';msg(e.message||'작성에 실패했습니다. 파일을 확인한 후 다시 작성하세요.',true);}}
+ finally{if(ticket===generation){running=false;renderFiles();}}
+}
+function appendCaseRow(w,c,full=false){const row=el('div',null,'caseitem'+(full&&activeId===c.id?' activecase':'')),b=button('',()=>{if(!full)page('archive');void openCase(c.id);},'casepick');b.append(el('div',vendorLabel(c.vendor)+' · '+(c.site||c.title||'현장 미확인'),'caselabel'));b.append(el('div',[dateLabel(c.created),modeLabel(c.mode),c.batch?c.batch+'차':'',c.exampleId||c.isExample?'예시 작성본':c.legacy?'이전 작성본':c.revision?'저장 '+c.revision+'회차':''].filter(Boolean).join(' · '),'muted'));row.append(b);w.append(row);}
+function renderHistory(){
+ const recent=$('recent'),list=$('caseList');recent.replaceChildren();list.replaceChildren();const ordered=history;
+ for(const c of ordered.slice(0,3))appendCaseRow(recent,c);if(!recent.children.length)recent.append(el('p','저장된 작업이 없습니다.','empty'));
+ const v=$('filterVendor').value,m=$('filterMode').value;
+ const filtered=ordered.filter(c=>(!v||c.vendor===v||vendorLabel(c.vendor)===vendorLabel(v))&&(!m||m===c.mode||c.mode==='both'||c.kinds?.includes(m)));
+ for(const c of filtered)appendCaseRow(list,c,true);if(!filtered.length)list.append(el('p','이 조건의 작업이 없습니다.','empty'));
+}
+async function loadHistory(){const token=++historyEpoch;try{const data=await json('cases');if(token!==historyEpoch)return;history=Array.isArray(data.cases)?data.cases:[];renderHistory();}catch(e){if(token===historyEpoch){$('caseList').replaceChildren(el('p',e.message,'empty'));$('recent').replaceChildren(el('p',e.message,'empty'));}}}
+function workTitle(c){return [c.exampleId||c.isExample?'예시 작성본':'',vendorLabel(c.vendor),c.site||'현장 미확인',c.batch?c.batch+'차':''].filter(Boolean).join(' · ');}
+function newForVendor(c){
+ fresh();vendorManual=true;setOption($('vendor'),c.vendorId||c.options?.vendor||c.vendor||'auto');lastVendor=$('vendor').value;updateTemplateNames();
+ setMode(c.mode||'auto',false);page('new');$('choose').focus();
+}
+function isAudit(i){return ['audit','review','trace','index','evidence'].includes(i.kind)||/입력근거|근거표|검토표/.test(i.name);}
+function isOutput(i){return ['collect','cert','output','result','workbook'].includes(i.kind)&&!isAudit(i);}
+function columnName(pos){
+ let name='';
+ for(let i=pos+1;i;i=Math.floor((i-1)/26))name=String.fromCharCode(65+(i-1)%26)+name;
+ return name;
+}
+function showSheetImages(holder,images){
+ holder.replaceChildren();
+ if(!images.length){holder.hidden=true;return;}
+ holder.hidden=false;
+ const header=el('div',null,'imagehead'),heading=el('h4','시트에 삽입된 이미지 '+images.length+'개');
+ const pager=el('div',null,'inline'),position=el('span',null,'meta');
+ const prior=button('이전',()=>display(index-1),'subtle'),next=button('다음',()=>display(index+1),'subtle');
+ pager.append(prior,position,next);header.append(heading);if(images.length>1)header.append(pager);
+ const frame=el('figure',null,'sheetimage'),link=el('a'),img=el('img'),cap=el('figcaption');
+ link.target='_blank';link.rel='noopener noreferrer';link.append(img);
+ frame.append(link,cap);holder.append(header,frame);
+ let index=0;
+ function display(n){
+  index=n;const data=images[index],url=safeURL(data.url);prior.disabled=n===0;next.disabled=n===images.length-1;
+  position.textContent=(n+1)+' / '+images.length;link.removeAttribute('href');
+  img.removeAttribute('src');img.alt='시트 삽입 이미지 '+(n+1);
+  if(url){link.href=url;img.src=url;}
+  cap.textContent=[data.anchor?'위치 '+data.anchor:'',url?'이미지를 누르면 새 창에서 확대합니다.':'이 이미지는 내려받은 엑셀에서 확인하세요.'].filter(Boolean).join(' · ');
+  img.onerror=()=>{cap.textContent='이미지를 표시하지 못했습니다. 내려받은 엑셀에서 확인하세요.';};
+ }
+ display(0);
+}
+async function drawPreview(c,i,box){
+ box.replaceChildren(el('p','엑셀을 읽고 있습니다.','empty'));
+ try{
+  const route='cases/'+encodeURIComponent(c.id)+'/preview/'+encodeURIComponent(i.id);
+  const data=await json(route),sheets=data.sheets||[];box.replaceChildren();
+  if(!sheets.length){box.append(el('p','미리볼 시트가 없습니다.','empty'));return;}
+  const bar=el('div',null,'actionline'),picker=el('select');
+  picker.setAttribute('aria-label','미리보기 시트');
+  sheets.forEach((sh,index)=>option(picker,index,sh.name+(sh.images?.length?' · 이미지 '+sh.images.length+'개':'')));
+  bar.append(picker,button('닫기',()=>box.replaceChildren(),'textbtn'));
+  const images=el('div',null,'sheetimages'),cells=el('details',null,'cellview'),caption=el('summary');
+  const nav=el('div',null,'previewnav'),status=el('span',null,'previewstatus'),holder=el('div',null,'preview'),table=el('table');
+  const rowPrevious=button('이전 행',()=>void move(-1,0),'subtle'),rowNext=button('다음 행',()=>void move(1,0),'subtle');
+  const colPrevious=button('이전 열',()=>void move(0,-1),'subtle'),colNext=button('다음 열',()=>void move(0,1),'subtle');
+  nav.append(rowPrevious,rowNext,colPrevious,colNext,status);holder.append(table);cells.append(caption,nav,holder);box.append(bar,images,cells);
+  const rowSize=Number(data.rowLimit)||80,colSize=Number(data.columnLimit)||32;
+  let version=0,row=1,col=1,hasRows=false,hasCols=false;
+  function draw(sh,range,first){
+   row=Number(sh.rowStart??range.rowStart)||1;col=Number(sh.columnStart??range.columnStart)||1;
+   hasRows=Boolean(sh.hasMoreRows??range.hasMoreRows);hasCols=Boolean(sh.hasMoreCols??range.hasMoreCols);
+   const rows=(sh.rows||[]).filter(Array.isArray),count=Math.max(0,...rows.map(r=>r.length));
+   caption.textContent='셀값 미리보기';nav.hidden=!(hasRows||hasCols||row>1||col>1);
+   rowPrevious.disabled=row===1;rowNext.disabled=!hasRows;colPrevious.disabled=col===1;colNext.disabled=!hasCols;
+   status.textContent=row+'~'+(row+Math.max(1,rows.length)-1)+'행 · '+columnName(col-1)+'~'+columnName(col+Math.max(1,count)-2)+'열';
+   if(first){const pics=sh.images||[];cells.open=!pics.length;showSheetImages(images,pics);}
+   table.replaceChildren();holder.scrollTop=0;holder.scrollLeft=0;
+   if(!rows.some(r=>r.some(present))){table.append(el('caption','이 범위에 표시할 셀값이 없습니다.'));return;}
+   const top=el('tr');top.append(el('th',''));for(let j=0;j<count;j++)top.append(el('th',columnName(col+j-1)));table.append(top);
+   rows.forEach((values,i)=>{const tr=el('tr'),rh=el('th',String(row+i));rh.scope='row';tr.append(rh);for(let j=0;j<count;j++)tr.append(el('td',present(values[j])?values[j]:''));table.append(tr);});
+  }
+  async function move(r,c){
+   const ticket=++version,sh=sheets[+picker.value],nextRow=Math.max(1,row+r*rowSize),nextCol=Math.max(1,col+c*colSize);
+   for(const b of [rowPrevious,rowNext,colPrevious,colNext])b.disabled=true;
+   status.textContent='해당 범위를 읽고 있습니다.';
+   try{
+    const result=await json(route+'?'+new URLSearchParams({sheet:sh.name,row:nextRow,col:nextCol}));if(ticket!==version)return;
+    const sheet=(result.sheets||[]).find(x=>x.name===sh.name);if(!sheet)throw Error('선택한 시트를 찾을 수 없습니다.');
+    draw(sheet,result,false);
+   }catch(e){
+    if(ticket!==version)return;status.textContent=e.message;rowPrevious.disabled=row===1;rowNext.disabled=!hasRows;colPrevious.disabled=col===1;colNext.disabled=!hasCols;
+   }
+  }
+  picker.onchange=async()=>{
+   const ticket=++version;const selected=sheets[+picker.value];
+   if(!selected.deferred){draw(selected,data,true);return;}
+   try{const result=await json(route+'?'+new URLSearchParams({sheet:selected.name,row:1,col:1}));if(ticket===version&&result.sheets?.length)draw(result.sheets[0],result,true);}
+   catch(e){if(ticket===version)box.replaceChildren(el('p',e.message,'empty'));}
+  };void picker.onchange();
+ }catch(e){box.replaceChildren(el('p',e.message,'empty'));}
+}
+function itemRow(c,i,box){const row=el('div',null,'attachrow'),title=el('div',i.name||i.id,'filename'),buttons=el('div',null,'inline'),preview=el('div');row.append(title);
+ const url=i.url||'api/cases/'+encodeURIComponent(c.id)+'/files/'+encodeURIComponent(i.id);
+ if(i.previewUrl)buttons.append(button('미리보기',()=>void drawPreview(c,i,preview),'textbtn'));
+ buttons.append(download(i.name,url,'파일 받기'));if(c.mode==='both'&&i.bundleUrl)buttons.append(download(i.bundleName||'',i.bundleUrl,i.bundleName||'이 신청 ZIP 받기'));const info=[i.role,i.usage].filter(Boolean).join(' · ');if(info)row.append(el('div',info,'muted'));row.append(buttons,preview);box.append(row);
+}
+async function openCase(id){
+ const gen=++detailEpoch;activeId=id;renderHistory();const box=$('caseDetails');box.replaceChildren(el('h2','작업 내용'),el('p','작업을 열고 있습니다.','empty'));
+ try{const c=await json('cases/'+encodeURIComponent(id));if(gen!==detailEpoch)return;box.replaceChildren();const h=el('div',null,'split');h.append(el('h2',workTitle(c)));h.append(button('같은 업체로 새 신청',()=>newForVendor(c),'primary'));box.append(h);
+ box.append(el('p',[dateLabel(c.created),modeLabel(c.mode),c.revision?'저장 '+c.revision+'회차':''].filter(Boolean).join(' · '),'meta'));
+ addDelivery(box,c);
+ const items=c.items||[],seen=new Set();for(const [label,arr] of [['작성된 엑셀',items.filter(isOutput)],['입력 근거표',items.filter(isAudit)]]){if(!arr.length)continue;const sec=el('div',null,'detailgroup');sec.append(el('h3',label));for(const i of arr){itemRow(c,i,sec);seen.add(i.id);}box.append(sec);}
+ const inputs=items.filter(i=>!seen.has(i.id));if(inputs.length){const sec=el('div',null,'detailgroup');sec.append(el('h3','첨부 원본 '+inputs.length+'개'));const groups=new Map();for(const i of inputs){const k=i.category==='auto'&&i.role?i.role:(i.categoryLabel||roleName(i.category||i.role));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i);}for(const [role,data] of groups){const d=el('details',null,'details');d.append(el('summary',role+' · '+data.length+'개'));for(const i of data)itemRow(c,i,d);sec.append(d);}box.append(sec);}
+ if(c.notes?.length){
+  const details=el('details',null,'notes'),list=el('ul');details.append(el('summary','작성 참고사항 · '+c.notes.length+'건'),list);
+  for(const note of c.notes)list.append(el('li',note));box.append(details);
+ }
+ if(!items.length)box.append(el('p','확인할 파일이 없습니다.','empty'));if(c.folder)box.append(el('p',c.folder,'path'));
+ }catch(e){if(gen===detailEpoch)box.replaceChildren(el('h2','작업 내용'),el('p',e.message,'empty'));}
+}
+for(const k of ['collect','cert']){
+ const inp=$(k+'SampleInput'),pick=$(k+'Sample'),note=$(k+'SampleNote');
+ let requestNo=0;$(k+'Template').addEventListener('change',()=>{requestNo++;delete pick.dataset.readingSample;pick.disabled=running;});
+ pick.onclick=()=>inp.click();
+ inp.onchange=async()=>{const file=inp.files[0];inp.value='';if(!file)return;
+  const requestIdx=++requestNo,sessionIdx=session;pick.dataset.readingSample='yes';pick.disabled=true;renderFiles();note.hidden=false;note.textContent='샘플을 확인하고 있습니다.';
+  try{const r=await json('templates/identify?kind='+k,{method:'POST',body:file,headers:{'Content-Type':'application/octet-stream'}});
+   if(session!==sessionIdx||requestIdx!==requestNo)return;
+   const sel=$(k+'Template');if(![...sel.options].some(o=>o.value===r.id))throw Error('등록된 서식 목록에 없는 파일입니다.');
+   setOption(sel,r.id);if(k==='collect')collectSampleToken=r.sampleToken||'';note.dataset.fromFile='yes';note.textContent=file.name+' · '+(r.name||sel.selectedOptions[0].textContent);changed();
+  }catch(e){if(session===sessionIdx&&requestIdx===requestNo)note.textContent=e.message+' 목록에서 샘플을 선택하거나, 기입된 신청서는 기존 작성자료에 첨부하세요.';}
+  finally{if(requestIdx===requestNo){delete pick.dataset.readingSample;pick.disabled=running;renderFiles();}}
+ };
+}
+$('navHistory').onclick=$('allCases').onclick=()=>page('archive');
+$('navNew').onclick=()=>{if(!$('archivePage').hidden)fresh();page('new');};
+$('refresh').onclick=()=>void loadHistory();$('filterVendor').onchange=$('filterMode').onchange=renderHistory;
+$('vendor').onchange=()=>{
+ const next=$('vendor').value;vendorManual=true;
+ lastVendor=next;setOption($('certTemplate'),'auto');$('certSampleNote').hidden=true;updateTemplateNames();changed();
+};
+for(const kind of ['collect','cert']){$(kind+'Template').onchange=()=>{const n=$(kind+'SampleNote');n.hidden=true;delete n.dataset.fromFile;if(kind==='collect')collectSampleToken='';changed();};}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+$('choose').onclick=()=>pick('auto');$('directory').onclick=()=>{pickSession=session;$('folderPick').click();};
+$('filePick').onchange=e=>{if(pickSession===session)addAll([...e.target.files],pickCategory);e.target.value='';};
+$('folderPick').onchange=e=>{if(pickSession===session)addAll([...e.target.files],'auto');e.target.value='';};
+$('discardExample').onclick=()=>fresh();$('applicantBasis').onchange=()=>{updateTemplateNames();changed();};
+$('submitJob').onclick=()=>void run();$('reset').onclick=()=>fresh();$('filesBox').ontoggle=renderFiles;dropTarget($('drop'),'auto');
+for(const ev of ['dragenter','dragover','dragleave','drop'])document.addEventListener(ev,e=>e.preventDefault());
+(async()=>{try{cfg=await json('config');baseVendors=cfg.vendors||[];initSelects();initCategories();renderFiles();await loadHistory();}catch(e){msg(e.message||'업체와 서식을 불러올 수 없습니다.',true);}})();
+</script></body></html>

@@ -1,0 +1,111 @@
+{
+ "collect": {
+  "d8630dbae605c2b1f06c2f6445575705b9b4a9789c0711307545d43b9ed1e1ea": [
+   "sample2"
+  ],
+  "90f670d50120fba7d3f613b557ecc1ac3c5f5385e5c192c8798f2e1e6d77b7aa": [
+   "sample2"
+  ],
+  "7759b60090df4c7902fcf15995f2fd836ba28ffe2858a5112290851646052a4a": [
+   "collect-jeonju"
+  ],
+  "94961ae2188bf72eb9ba7c4db5a3ed7849bfca425c6ef7c3de30a0d5a80748bb": [
+   "collect-jeonju"
+  ],
+  "79fbd52bd01833d4414de4a043c6da4e2cd96503c0f15e53381828d87d64585e": [
+   "sample1"
+  ],
+  "2aa018cffbbb395430989592da728d21cb6d76291e05093a4a1086661527c53f": [
+   "sample1"
+  ],
+  "70c751bdd7f48706b6e0b50afaf96d9897e3800df8e4e6795493142ca8377162": [
+   "sample2"
+  ],
+  "a9b136c6497fca2e95045bf0f58ade93152c9f562b560c0567ef2562837bd897": [
+   "collect-jeonju"
+  ],
+  "b89c45cdab67f496c58791eb1cedcfac9f9215fa355613e99382e27198f2b783": [
+   "sample1"
+  ]
+ },
+ "cert": {
+  "87eabc52b63fe5b59e2521c40eec6ea8ef0f43b6ef0015382e01ab41b3bb461a": [
+   "cert-10"
+  ],
+  "eb0c41276c98e2540aa9c9c6fcf6eff9235ad5d68739930501d651c368a82b2d": [
+   "cert-10"
+  ],
+  "d60b30e2b4e51d0d86c84757a883d265040a97c591c7f9539bc70d96c0462611": [
+   "cert-11"
+  ],
+  "042e0eb7b2dfa5c2cff197d5b7cfd2fffa8704a3d2ab536a6d3fa36e2a11b7cb": [
+   "cert-11"
+  ],
+  "3dc7b4fd1e3351aa9b61c7f72f4e3b4c55fd34d01f63e2fd7256219e4c97f133": [
+   "cert-13"
+  ],
+  "f87f67a60c6bb5f285c63df227f54eb5afb6a7a84d147a1476c17647e0056160": [
+   "cert-13"
+  ],
+  "d8175d5b29d8d9b21c12fed7210a2536d6a1ac081022fc5b0eae659d026edde2": [
+   "cert-9"
+  ],
+  "ecb5dd7565d91ee66bb357691d56f0addde067d3d5cca66c8204bb798183e1af": [
+   "cert-9"
+  ],
+  "ba4700cc14938159a5943a697b7dcc5bc54eb60099a8bf2498063380b4b021a5": [
+   "cert-12"
+  ],
+  "e979d7ef027ba8ab7e34c6eec07257da0cf17b53a5179f08ccf90d29f5bd7609": [
+   "cert-12"
+  ],
+  "39493ffa23c9fe0c851bd35ad620d686bd3938075734c90a0217a2eb90904dd5": [
+   "cert-8"
+  ],
+  "2177340892421f583e3611622a3bb897f92d18ad128e00df71896b5ecff795c7": [
+   "cert-8"
+  ],
+  "fdd51c75995f64c691a4f678f94185f2eae8ae0bf186a9b59f679e9985b98559": [
+   "cert-7"
+  ],
+  "96f1d76ad092d832da3c4ba2ca8bb8500c8c59370624fb1326f039c815920d13": [
+   "cert-7"
+  ],
+  "d4e1a82bf54ddb6833b718e158b8833bedb020826260ef2327b5da4628dd8362": [
+   "cert-6"
+  ],
+  "643ea0ec19a90fafdc9d283aa4de43c7616ea3ed07648f67a6b6214e511f9b72": [
+   "cert-6"
+  ],
+  "83283afa44c8b8551a1aba9197adb78ee65c85b4f2ba588854ad21f5fab0ce6f": [
+   "cert-5"
+  ],
+  "8afa810fa82d1e403f7ba79d8e887b89b5617c69463b174eb73fb553d6293e42": [
+   "cert-5"
+  ],
+  "2a14034c489fc3dd9e3be6a5147b28a043392036c9df417a879d80be476aa40d": [
+   "cert-4"
+  ],
+  "f437778b003bfa590004050724273c9957eb7d9646927cfa0cd1e78c5798a368": [
+   "cert-4"
+  ],
+  "e052cbdbd769f8efc45b8302128e36abeea0273120c38972325a383c2ddeb203": [
+   "cert-3"
+  ],
+  "b7e322863ba2f9a398ad615a0080e103f3d7113e1d0d73f7d5e12ed1e4c23512": [
+   "cert-3"
+  ],
+  "77f94cb84eec633e8c502d7cb502d32fc78bf6c1a32321dbb4d84b82815b6a5a": [
+   "cert-2"
+  ],
+  "1f6e9ff5c8c44c1eebf9de2c0a0b92eb9b84a3068ed954d64681de807a17c18a": [
+   "cert-2"
+  ],
+  "d8c5fb9fb7fdcca8e4fc9541f32bbd86cefc0a41d72bab411682b47629b52e82": [
+   "cert-1"
+  ],
+  "072bd08e5f56e5f253f9cb4d4db6326d30ec13845357d66fd030bb7a1c7e1772": [
+   "cert-1"
+  ]
+ }
+}

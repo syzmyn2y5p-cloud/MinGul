@@ -1,0 +1,66 @@
+{
+  "version": "3.2",
+  "from": "3.1",
+  "files": {
+    "app/mui/cert.py": {
+      "old": "e77f3daa4333061142666524025a7222fd19b45c0296ca5719b98ab7509ac198",
+      "new": "945e35ea409eca8acaa1918645c8436a6097fb8767756ba17636dec0b1fd1fa0"
+    },
+    "app/mui/cert_media.py": {
+      "old": "4911cf71c50f32fc0cf6e080457b8edb1f5e0400a050de949010530453f3c04a",
+      "new": "5a79f025a865c44fd043a959e2e10941828a50f85c7c5338524868b4244119bf"
+    },
+    "app/mui/collect.py": {
+      "old": "67be01a98b3f4cad89d16d671f1050bbba7108928fd51dbab233f89be2eeb9d1",
+      "new": "620e5a772c06abc54006ca58491ea3a7c354cb3d444aabfa71dfe45c72d76ce6"
+    },
+    "app/mui/collect_extract.py": {
+      "old": "3d71f05a3d73b16bf8ca971ad4cf4a428045ef3e20f452340def85832aba427e",
+      "new": "e83decfb970289d55a8546d7b0537cec2cd80ef58f3116132bc3b97cad12363d"
+    },
+    "app/mui/library.py": {
+      "old": "2094deba3ddce8534ffc8c0ea7f1e1a8dff67b78aa439c45e21bc9859e62129a",
+      "new": "f2ba79781d2a3ea8c9e7ddda14efcc5a1eb55de6451a690c3aee3535f8bdd229"
+    },
+    "app/mui/paper_style.py": {
+      "old": "3f2a98448f83dbc0eb6a43af4b970c6a232f7bc81753b4139a11e103dcc7a83e",
+      "new": "09d57ed7a68457ccd7cec53587db242e4577a6eba96af8f2c062f73a5814188c"
+    },
+    "app/mui/settings.py": {
+      "old": "0d27224ba577783f09a903e35998c0a29bf01eeeacf0cc16805ee819105ebf2d",
+      "new": "76a27b6a82f98e503fcbbbfc57889b1c557274f8c8b55df733e956ff9883fb60"
+    },
+    "app/mui/species.py": {
+      "old": "8dba5c929edb9fb86f8c9a11a6cd609ed2ebc9efd7a603ef14d94f013a3a4c43",
+      "new": "a6e05d69497fffb2c3281742c1095a216d1807eed0ade9da30c884164161d832"
+    },
+    "app/server.py": {
+      "old": "58f3e6d8a5b55983bfe11a7ba0e5bef556ae5a9aac086022df5234fcefa3aec4",
+      "new": "2c41a3afc0bf8f9531187a9b3c49d7a2a1a0c72e668129791dd7ed13c9afdd70"
+    },
+    "app/web/assistant2.css": {
+      "old": "3ab69229f472ad1cdf6fe672ea4944fc33c1b04b025ec1a089c18ad14a173463",
+      "new": "1aa5daa41dd032a770822c2535b707fb9f9393cec12d617e54ab5bed6aa5b25e"
+    },
+    "app/web/assistant2.js": {
+      "old": "02d2d2485b3d480467c24fea1975dfecbca0fab2b7151c2b3bbdd209cdbc6d16",
+      "new": "9c767ac6f330c66c196d8a2cb5937f13c72689e6fe93a7cc0a651ef979f188f2"
+    },
+    "app/web/home.js": {
+      "old": "ee451546d3d06c65ca19eecb98c211f0d1cdd8d2d80ae559f7553d3bd2ff7d76",
+      "new": "ed26dd54b7b705cca3fb9b2dfc1e675654d31c1d3fe68a1db6b288b7c1b46df2"
+    },
+    "app/web/index.html": {
+      "old": "8aa5a32ea293f83307011dc619039930eb8e02d254df79fa4bce2d97b807a543",
+      "new": "1838abdba45426e063bdb7f46f03b72cea0e3896cbe0b38ef95ff880764cc6d3"
+    },
+    "버전.json": {
+      "old": "23347c57cc8a566ff3b3fa61cdb332d6d1865dccfb5eb17551e0f1695fa496b6",
+      "new": "30a123d6ac709ee4c8bd3fa0f8652d0877425e4b441584141077f19aec63adf2"
+    },
+    "사용안내.md": {
+      "old": "2cb934f715f86c0e3c21627a4d614d099265ce749fff88b7baf270e027969313",
+      "new": "05436e713600a069dba024efe0788f974be9b828cfe238eab1dd5996dfe564f6"
+    }
+  }
+}

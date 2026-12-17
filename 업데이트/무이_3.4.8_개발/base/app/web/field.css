@@ -1,0 +1,155 @@
+/* 현장 업무 공통 배치. 인쇄물과 원본 서식은 변경하지 않는다. */
+#alloc,#accounting,#permitDesk,.fd-card,.fd-grid {min-width:0;max-width:100%}
+.fd-top,.fd-line,.fd-tools,.fd-pages {
+  display:flex;align-items:center;gap:.55rem;flex-wrap:wrap
+}
+.fd-top,.fd-line {justify-content:space-between;margin:0 0 .78rem}
+.fd-top .seg {display:flex;max-width:100%;flex-wrap:wrap;margin:0}
+.fd-top [data-doc].btn {color:var(--c1);min-height:2.52rem}
+.fd-detail {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 20px;margin-bottom:16px;line-height:1.6;overflow-wrap:anywhere}
+.fd-detail span,.fd-line,.fd-pages,.fd-more,.fd-site small,.fd-low {color:var(--mut);font-size:.9rem}
+.fd-loading {padding:35px;font-size:1rem}
+
+/* 허가 잔량 네 칸, 증명 발급 세 칸. 화면 전체가 아닌 실제 남은 폭을 기준으로 조절한다. */
+#alloc {container:fd-desk / inline-size}
+#accounting .fd-stats {
+  --fd-columns:3;
+  display:grid;grid-template-columns:repeat(var(--fd-columns),minmax(0,1fr));
+  gap:clamp(.55rem,1vw,1rem);margin:0 0 .95rem
+}
+#accounting .fd-stats[data-view=permits] {--fd-columns:4}
+#accounting .fd-stats > .tile {
+  min-width:0;container-type:inline-size;padding:.88rem 1rem;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r,12px)
+}
+#accounting .tile[data-c24="1"],#alloc .fd-top [data-tab=permits] {--c24:var(--c1)}
+#accounting .tile[data-c24="2"],#alloc .fd-top [data-tab=issued] {--c24:var(--c2)}
+#accounting .tile[data-c24="3"],#alloc .fd-top [data-tab=external] {--c24:var(--c3)}
+#accounting .tile[data-c24="4"],#alloc .fd-top [data-tab=manual] {--c24:var(--c4)}
+#accounting .fd-stats .tile > .lab {
+  display:flex;align-items:center;gap:.48rem;font-size:.94rem;line-height:1.35;font-weight:620;color:var(--ink)
+}
+#accounting .fd-stats .tile .c24-icon,#alloc .fd-top .c24-icon {
+  display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--c24)
+}
+#accounting .fd-stats .tile .c24-icon {
+  width:1.7rem;height:1.7rem;border-radius:7px;background:color-mix(in srgb,var(--c24) 13%,transparent)
+}
+#accounting .fd-stats .tile .c24-icon svg.i {width:1.13rem;height:1.13rem}
+#accounting .fd-stats .tile > .v {
+  font-size:clamp(1.1rem,12.5cqi,1.78rem);font-variant-numeric:tabular-nums;
+  font-weight:720;letter-spacing:-.026em;line-height:1.3;color:var(--c24,var(--ink));
+  margin:.42rem 0 .23rem;overflow-wrap:anywhere
+}
+#accounting .fd-stats .tile .u {font-size:.89rem;color:var(--mut);margin-left:.25rem}
+#accounting .fd-stats .tile .s {font-size:.87rem;color:var(--mut);line-height:1.45;margin:0}
+#alloc .fd-top .seg button[data-tab] {
+  display:inline-flex;justify-content:center;align-items:center;gap:.48rem;padding:.58rem .82rem;min-width:0
+}
+#alloc .fd-top .seg button[aria-pressed=true] {
+  color:var(--ink);background:color-mix(in srgb,var(--c24) 12%,var(--surface));
+  box-shadow:inset 0 0 0 1.5px var(--c24);border-radius:7px
+}
+
+/* 검색·구분·실행 버튼을 화면 폭에 맞게 묶어서 정렬한다. */
+:is(#accounting,#permitDesk) .fd-card {container:fd-filters / inline-size;padding:1rem 1.12rem}
+.fd-bar {
+  display:grid;align-items:stretch;gap:.57rem;margin:0 0 .8rem;
+  grid-template-columns:minmax(0,1.85fr) minmax(0,1fr) minmax(0,1fr) auto
+}
+.fd-bar.fd-issued {grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto}
+.fd-bar :is(input,select,.btn) {min-height:2.74rem;min-width:0;border-radius:8px;font-size:.94rem}
+.fd-bar :is(input,select) {
+  padding:.45rem .72rem;background:var(--field);color:var(--ink);
+  border:1px solid var(--field-line);width:100%;text-overflow:ellipsis
+}
+.fd-tools {flex-wrap:nowrap;align-items:stretch}
+.fd-bar .btn {justify-content:center;white-space:nowrap}
+.fd-bar [data-excel].btn {color:var(--ok);background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 50%,var(--line))}
+.fd-line {margin-bottom:.66rem;gap:.33rem .85rem}
+.fd-line [role=status] {color:var(--c1);font-weight:650}
+.fd-grid {overflow:auto;max-height:58vh;scrollbar-width:thin;border:1px solid var(--line);border-radius:10px}
+.fd-grid table {margin:0;width:100%;border-spacing:0;border-collapse:separate}
+.fd-grid th {position:sticky;top:0;background:var(--th);z-index:1}
+.fd-grid th,.fd-grid td {
+  padding:.7rem .7rem;text-align:center;font-size:.93rem;white-space:nowrap;
+  vertical-align:middle;border-bottom:1px solid var(--line2)
+}
+.fd-grid .n {font-variant-numeric:tabular-nums;text-align:right}
+.fd-grid .fd-site {min-width:12rem;max-width:27rem;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.55}
+.fd-site small {display:block;margin-top:.15rem;overflow-wrap:anywhere}
+.fd-grid tr:hover td,.fd-grid tr:focus-within td {background:var(--hover)}
+.fd-grid tr:nth-child(even):not(:hover,:focus-within) td {background:var(--stripe)}
+.fd-ref {border:0;background:none;padding:.27rem 0;cursor:pointer;font:inherit;font-weight:650;text-align:center}
+:is(#accounting,#permitDesk) .fd-grid .fd-ref {color:var(--c1)}
+:is(#accounting,#permitDesk) .fd-grid .fd-good {color:var(--c2)}
+.fd-alert {color:var(--warn)}
+.fd-pending,.fd-kind {
+  display:inline-block;padding:.19rem .44rem;border-radius:6px;font-weight:600;font-size:.87rem;
+  color:var(--amber);background:var(--amber-soft)
+}
+.fd-kind {color:var(--c4);background:color-mix(in srgb,var(--c4) 10%,transparent)}
+.fd-ref:hover {text-decoration:underline}
+:is(#accounting,#permitDesk) .fd-grid .btn {color:var(--c1);padding:.36rem .58rem}
+:is(#accounting,#permitDesk) .fd-grid .btn:hover,.fd-top [data-doc].btn:hover {border-color:var(--c1);background:var(--brand-soft)}
+.fd-bar [data-excel].btn:hover {border-color:var(--ok);text-decoration:underline}
+.fd-pages {margin:13px 0 4px;justify-content:center}
+.fd-more {padding-top:10px;line-height:1.6;overflow-wrap:anywhere}
+.fd-more summary {cursor:pointer}
+@container fd-desk (max-width:830px) {
+  #accounting .fd-stats > .tile {padding:.73rem .74rem}
+  #accounting .fd-stats .tile .s {font-size:.84rem}
+  #alloc .fd-top .seg button[data-tab] {padding:.49rem .52rem;font-size:.91rem}
+}
+@container fd-desk (max-width:650px) {
+  #accounting .fd-stats[data-view=permits] {--fd-columns:2}
+  #alloc .fd-top .seg {flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:min(100%,21rem)}
+  #alloc .fd-top [data-doc] {margin-left:auto}
+  #accounting .fd-stats .tile > .v {font-size:clamp(1rem,12.5cqi,1.45rem)}
+}
+@container fd-desk (max-width:430px) {
+  #accounting .fd-stats:not([data-view=permits]) {--fd-columns:2}
+  #accounting .fd-stats:not([data-view=permits]) .tile:last-child {grid-column:1/-1}
+  #accounting .fd-stats .tile .lab {font-size:.89rem;gap:.33rem}
+  #alloc .fd-top .seg button[data-tab] {font-size:.86rem;padding:.46rem .28rem;gap:.3rem}
+}
+@container fd-filters (max-width:840px) {
+  :is(#accounting,#permitDesk) .fd-grid :is(th,td) {padding:.63rem .45rem;font-size:.9rem}
+  :is(#accounting,#permitDesk) .fd-grid tr td:first-child {min-width:7.5rem}
+  :is(#accounting,#permitDesk) .fd-grid tr td:nth-child(2) {min-width:6rem}
+  :is(#accounting,#permitDesk) .fd-grid tr td.fd-site {min-width:10rem}
+}
+@container fd-filters (max-width:685px) {
+  .fd-bar,.fd-bar.fd-issued {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fd-bar input,.fd-bar .fd-tools,.fd-bar [data-reload] {grid-column:1/-1}
+  .fd-bar.fd-issued select {grid-column:1/-1}
+  .fd-bar .fd-tools .btn {flex:1}
+  .fd-grid {max-height:63vh}
+}
+@media(max-width:650px) {
+  .fd-detail {gap:10px}
+  :is(#accounting,#permitDesk) .fd-card {padding:.75rem}
+}
+#assist-panel .aw-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line2)}
+#assist-panel .aw-item b,#assist-panel .aw-item small{display:block;overflow-wrap:anywhere;line-height:1.55}
+#assist-panel .aw-item small,#assist-panel .aw-cite{color:var(--mut);font-size:13px}
+#assist-panel .aw-item a,#assist-panel .aw-response a.btn{flex:none;text-decoration:none;color:var(--brand-ink);background:var(--brand-soft)}
+#assist-panel .aw-actions{margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#assist-panel .aw-answer{color:var(--ink);font-size:15px;line-height:1.75;margin:6px 0 12px;white-space:pre-line}
+#assist-panel .aw-trail{font-size:13px;color:var(--mut);margin-bottom:10px}
+#assist-panel .aw-trail button{border:0;background:none;color:var(--brand-ink);padding:4px 8px}
+#assist-panel .aw-error{overflow-wrap:anywhere}
+
+#accounting .fd-bar [data-pdf].btn{background:color-mix(in srgb,var(--slice5) 10%,var(--surface));color:var(--ink);border-color:color-mix(in srgb,var(--slice5) 50%,var(--line))}
+#accounting .fd-bar [data-pdf].btn .i{color:var(--slice5)}
+#accounting .fd-bar [data-pdf].btn:hover{border-color:var(--slice5);text-decoration:underline}
+@container fd-filters (max-width:1065px){
+ #accounting .fd-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #accounting .fd-bar input,#accounting .fd-bar .fd-tools,#accounting .fd-bar.fd-issued select{grid-column:1/-1}
+ #accounting .fd-bar .fd-tools{flex-wrap:wrap}
+ #accounting .fd-bar .fd-tools .btn{flex:1}
+}
+@container fd-filters (max-width:420px){
+ #accounting .fd-bar{grid-template-columns:minmax(0,1fr)}
+ #accounting .fd-bar .fd-tools [data-fresh]{flex-basis:100%}
+}

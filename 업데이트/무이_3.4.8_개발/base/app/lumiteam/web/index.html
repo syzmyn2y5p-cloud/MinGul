@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>루미 OS · 통합 업무실</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/team-assets/team.css">
+<script src="/team-assets/desk.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path fill="#60d8be" d="M2 11 18 2l16 9-16 9z"/><path fill="#81acfd" d="m2 18 5-3 11 6.3L29 15l5 3-16 9z"/><path fill="#bd9cf6" d="m2 25 5-3 11 6.3L29 22l5 3-16 9z"/></svg><b>LUMI <span>OS</span></b></div>
+<div class="workspace"><button id="menu" class="bare" aria-label="업무 기록" data-icon="menu"></button><strong>통합 업무실</strong><span class="sep">/</span><select id="project" aria-label="프로젝트"><option value="eco">에코에너지원</option></select><span id="where" class="tag">독립 실행</span></div>
+<div class="headtools"><button class="bare" id="theme" aria-label="화면 테마 바꾸기"></button><button id="settings" data-icon="gear">담당 AI</button><button id="close" class="bare" hidden aria-label="통합 업무실 닫기" data-icon="x"></button></div></header>
+<div class="layout">
+<aside><button id="new" class="primary" data-icon="plus">새 업무</button>
+<div class="bar"><h3>업무 기록</h3><small id="count"></small></div><input type="search" id="filter" placeholder="제목으로 찾기" aria-label="업무 제목 찾기"><nav id="recent"></nav>
+<div class="foot"><button id="rules" class="bare" data-icon="book">프로젝트 업무 기준</button><div id="usage"></div></div></aside>
+<main id="main"><div id="content">
+<div id="compose">
+<div class="bar welcome"><h1>새 업무</h1><div class="row"><button id="help" class="bare" data-icon="help">사용법</button><button id="templates" data-icon="book">요청문 찾기</button></div></div>
+<div class="model-label"><h2>담당 AI</h2><small id="teamMode">이 PC에서 처리</small></div>
+<section class="modebar" id="modes" aria-label="업무 방식"></section>
+<section class="team-grid" id="teamMembers" aria-label="업무 분담" hidden></section>
+<div class="connection" id="connection"><div class="connect-copy"><b id="service" role="status">연결 확인 중</b><span id="modeDesc"></span></div><div class="row">
+<button id="recheck" data-icon="sync" title="Gemma를 실행해 실제 응답을 확인합니다. 이후 30초 동안 사용하지 않으면 모델을 해제합니다.">응답 시험</button>
+</div></div>
+<div class="formbox">
+<div class="bar"><label for="request" data-icon="pen">업무 지시</label>
+<div class="row"><small id="requestLen"></small></div></div>
+<textarea id="request" rows="3" maxlength="2000" placeholder="어떤 결과가 필요한가요? 아래에서 자주 쓰는 요청을 선택하거나 직접 입력하세요."></textarea>
+<div id="quick" class="row" aria-label="빠른 요청">
+<button id="formal" data-q="report" data-icon="note" aria-pressed="false">정식 업무보고서</button><button data-q="summary" data-icon="list">핵심 요약</button>
+<button data-q="amount" data-icon="scale">수량·금액 검산</button><button data-q="month" data-icon="table">월별 집계</button></div>
+<p class="formalHint" id="formalHint" hidden>정식 업무보고서에 쓸 자료를 두 줄 이상 입력하세요. 기준과 근거를 포함한 본문을 작성한 뒤 엑셀과 PDF로 받을 수 있습니다.</p>
+<div class="source-area" id="upload">
+<div class="bar"><label for="source" data-icon="clip">검토 자료 <small id="srcInfo">선택</small></label>
+<div class="row"><button class="link" id="mask" data-icon="shield">연락처 가리기</button><button id="fileBtn" data-icon="upload">파일 추가</button></div></div>
+<input id="file" type="file" hidden multiple accept=".xlsx,.xls,.pdf,.csv,.tsv,.txt,.md,.docx">
+<textarea id="source" rows="5" maxlength="12000" placeholder="엑셀이나 원본 파일을 끌어놓거나 내용을 붙여넣으세요. 파일에서 읽은 내용은 여기서 수정할 수 있습니다."></textarea>
+<div class="bar"><small id="limits">엑셀 · 텍스트 PDF · Word · CSV · TSV · TXT · MD / 파일당 4MB</small><small id="length"></small></div></div>
+<div class="bar actionline"><div class="hint" id="statusHint" role="status"></div><button id="run" class="primary">일반 업무 시작</button></div>
+</div>
+</div>
+<div id="detail" hidden></div>
+</div></main></div>
+<dialog id="popup"><div class="bar dialogtop"><h2 id="dialogTitle"></h2><button id="dismiss" class="bare" aria-label="닫기" data-icon="x"></button></div><div id="panel"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

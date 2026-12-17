@@ -1,0 +1,23 @@
+.cmp33 {color:var(--ink); display:grid; gap:14px; min-width:0; padding:4px; line-height:1.55}
+.cmp33 .cmp-cols,.cmp33 .cmp-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,395px),1fr));gap:14px;align-items:start;min-width:0}
+.cmp33 .cmp-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,186px),1fr))}
+.cmp33 form,.cmp33 section {margin:0; padding:16px; display:grid;gap:14px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.cmp33 h3,.cmp33 p {margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.cmp33 p,.cmp33 small {display:block;color:var(--mut);font-size:.91em}
+.cmp33 label {min-width:0;color:var(--ink);font-weight:600}
+.cmp33 input:not([type=checkbox]),.cmp33 select,.cmp33 textarea {box-sizing:border-box;display:block;margin-top:6px;width:100%;min-width:0;max-width:100%;padding:9px;border:1px solid var(--line2);border-radius:9px;background:var(--surface2);color:var(--ink);font:inherit;font-weight:400}
+.cmp33 textarea {resize:vertical;line-height:1.55}
+.cmp33 input[type=checkbox] {width:16px;height:16px;vertical-align:middle}
+.cmp33 .cmp-bar {display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.cmp33 .btn {justify-self:start}
+.cmp33 [role=status] {min-width:0;display:grid;gap:9px;overflow-wrap:anywhere}
+.cmp33 [role=status]:empty,.cmp33 small:empty{display:none}
+.cmp33 .cmp-scroll {max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:9px}
+.cmp33 .cmp-scroll table {width:100%;min-width:480px;table-layout:fixed;white-space:normal}
+.cmp33 .cmp-scroll :is(th,td) {vertical-align:top;padding:10px;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;text-align:left;height:auto}
+.cmp33 .cmp-scroll th {position:sticky;top:0;background:var(--th,var(--surface2))}
+.cmp33 .cmp-scroll :is(th,td):first-child {width:66px;text-align:center}
+.cmp33 .cmp-fees .cmp-scroll table {table-layout:auto}
+.cmp33 .cmp-fees .cmp-scroll :is(th,td):nth-child(n+3){white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.cmp33 strong,.cmp33 h3{color:var(--brand-ink)}
+.cmp33 .cmp-warn {color:var(--warn);padding:9px;background:var(--warn-soft)}

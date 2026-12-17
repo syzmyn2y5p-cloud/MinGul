@@ -1,0 +1,142 @@
+/* 통합관리 화면 전용. 문서 인쇄에서 업무별 색과 메뉴 장식은 제외한다. */
+@media screen {
+  html[data-theme=dark] {
+    --bg:#101113;--surface:#1a1c1f;--surface2:#23262b;--field:#131518;
+    --line:#3a3f46;--line2:#30343b;--field-line:#707682;--th:#282d34;
+    --hover:#292f37;--stripe:#1d2025;--ink:#f5f7fb;--mut:#c8cdd6;--faint:#abb4c2;
+    --brand:#a8cfff;--brand-h:#c5dfff;--brand-soft:#24374e;--brand-ink:#d2e7ff;
+    --c1:#7abbff;--c2:#55ddba;--c3:#ffb570;--c4:#bda7ff;--c5:#ff95bd;--c6:#c5df7e;
+    --c-grid:#48515c;--c-track:#30353e;--c-axis:#a2aec2;--c-label:#e1e7f0;
+    --overlay:#06090ec4;
+  }
+  html[data-theme=dark] body>aside {
+    --side:#0e1013;--side-ink:#eef1f7;--side-mut:#b5bfcd;--side-on:#282e38;--side-mark:#7abbff;
+    --c1:#7abbff;--c2:#55ddba;--c3:#ffb570;--c4:#bda7ff;--c5:#ff95bd;--c6:#c5df7e;
+    --ink:#f5f7fb;--mut:#c8cdd6;--hover:#22262d;
+    background:var(--side);border-right-color:#2d3036;color-scheme:dark;
+  }
+  html[data-theme=dark] body>aside .brand .logo {background:#153933;color:#6ae7c5;border-radius:11px}
+  /* 본문과 메뉴가 같은 테마를 따른다. 메뉴 색은 빠른 작업과 분리한다. */
+  html[data-theme=light] body>aside {
+    --side:var(--surface);--side-ink:var(--ink);--side-mut:var(--mut);
+    --side-on:var(--brand-soft);--side-mark:var(--c1);
+    color-scheme:light;background:var(--side);border-color:var(--line);
+  }
+  html[data-theme=light] body>aside :is(.brand,.foot,#nav) {border-color:var(--line)}
+  html[data-theme=light] body>aside .brand b {color:var(--side-ink)}
+  html[data-theme=light] body>aside .brand .logo {color:var(--c2);background:#dff4ef;border-radius:11px}
+  html[data-theme=light] body>aside #nav {scrollbar-color:#a6b5c9 transparent}
+  html[data-theme=light] body>aside .menu-filter {color:var(--side-mut);background:var(--surface2);border-color:#b7c4d4}
+  html[data-theme=light] body>aside .menu-filter:focus-within {border-color:var(--side-mark);background:var(--side)}
+  html[data-theme=light] body>aside #menuQuery {color-scheme:light;color:var(--side-ink)}
+  html[data-theme=light] body>aside #nav .sec:disabled {opacity:1}
+  html[data-theme=light] body>aside #nav .sec:is(:hover,:focus-visible) {background:var(--surface2)}
+  html[data-theme=light] body>aside button.nav:not(.on):hover {background:var(--hover);color:var(--side-ink)}
+  html[data-theme=light] body>aside button.nav.on,
+  html[data-theme=light] body>aside #nav button.nav[data-c24].on {color:var(--side-ink)}
+  html[data-theme=light] body>aside #nav button.nav:not([data-c24]) svg.i {color:var(--c1)}
+  html[data-theme=light] body>aside button.nav .cnt {background:var(--brand-soft);color:var(--brand-ink)}
+  html[data-theme] body>aside .brand>div>span {color:var(--side-mut)}
+  html[data-theme] body>aside #nav .sec {font-weight:700;letter-spacing:-.01em}
+  html[data-theme] body>aside #nav .sec svg {color:inherit}
+  html[data-theme=dark] body>aside #nav button.nav:not(.on):hover {color:white;background:#21262d}
+  html[data-theme=dark] body>aside #nav button.nav.on {color:white}
+  html[data-theme] body>aside #navFoot .nav svg {color:var(--c1);opacity:1}
+  html[data-theme] body>aside #navFoot #navLock svg {color:var(--c4)}
+  html[data-theme] body>aside :focus-visible {outline:2px solid var(--c1);outline-offset:-2px}
+  html[data-theme] :is(button,a,input,select,textarea,summary):focus-visible {outline-offset:2px}
+  html[data-theme] .top {background:var(--bg);border-color:var(--line);column-gap:12px}
+  html[data-theme] .top .right {min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+  html[data-theme] .top #pageSub {min-width:0;flex-shrink:5}
+  html[data-theme] .top #deskFind {--point:var(--c1)}
+  html[data-theme] .top #workAssistant {--point:var(--c4)}
+  html[data-theme] .top #lumi-open {--point:var(--c2)}
+  html[data-theme] .top :is(#deskFind,#workAssistant,#lumi-open) {
+    border:1px solid color-mix(in srgb,var(--point) 39%,var(--line));
+    background:color-mix(in srgb,var(--point) 7%,var(--surface));
+    color:var(--ink);font-weight:600;white-space:nowrap;gap:.48rem;min-height:2.56rem;height:auto;
+    padding:.47rem .78rem;line-height:1.3;
+  }
+  html[data-theme] .top :is(#deskFind,#workAssistant,#lumi-open) svg.i {
+    color:var(--point);opacity:1;flex:none;width:1.15rem;height:1.15rem;
+  }
+  html[data-theme] .top :is(#deskFind,#workAssistant,#lumi-open):is(:hover,:focus-visible) {
+    border-color:var(--point);background:color-mix(in srgb,var(--point) 15%,var(--surface));
+  }
+  html[data-theme] .top #workAssistant kbd {margin-left:4px;background:var(--surface);color:var(--mut)}
+  html[data-theme] .top #who .av {background:color-mix(in srgb,var(--c1) 15%,var(--surface));color:var(--c1)}
+  html[data-theme] .top #topLock svg {color:var(--c4)}
+  html[data-theme] button[data-act=team] .i {color:var(--c2)}
+  #lumi-dock {padding:0;margin:auto;width:min(1520px,97vw);max-width:none;height:min(1020px,96dvh);
+    max-height:none;overflow:hidden;border:1px solid var(--line);border-radius:16px;
+    background:var(--surface);color:var(--ink);box-shadow:0 24px 80px #0006}
+  #lumi-dock::backdrop {background:var(--overlay)}
+  #lumi-dock iframe {width:100%;height:100%;display:block;border:0}
+  #lumi-dock[open] {display:block}
+  html[data-theme] .out-buttons .team-take {color:var(--c2);border-color:color-mix(in srgb,var(--c2) 45%,var(--line));white-space:nowrap}
+  #set-profile {--section:var(--c1)} #set-forms {--section:var(--c2)}
+  #set-ui {--section:var(--c3)} #set-lock {--section:var(--c4)}
+  #set-ops {--section:var(--c5)} #set-about {--section:var(--c6)}
+  html[data-theme] .setsec h2 {color:var(--ink)}
+  html[data-theme] .setsec h2 svg.i {color:var(--section);opacity:1}
+  html[data-theme] .setsec input:is([type=checkbox],[type=radio]) {accent-color:var(--section)}
+  html[data-theme] .setsec input:not([type=checkbox]):focus,html[data-theme] .setsec select:focus {
+    border-color:var(--section);outline:2px solid color-mix(in srgb,var(--section) 30%,transparent)
+  }
+  html[data-theme] .setnav button {font-size:.96rem;min-height:2.65rem;color:var(--ink)}
+  html[data-theme] #lock {
+    overflow:auto; background:radial-gradient(ellipse at 25% 0%,color-mix(in srgb,var(--c1) 10%,transparent),transparent 62%),var(--bg);
+    padding:24px 16px;align-items:safe center;
+  }
+  html[data-theme] #lock .box {position:relative;max-width:410px;border-radius:22px;border:1px solid var(--line);
+    padding:clamp(22px,4vw,36px);background:var(--surface);box-shadow:0 20px 70px #070e2021}
+  html[data-theme] #lock .logo {margin:0 auto 18px;background:color-mix(in srgb,var(--c2) 13%,var(--surface));color:var(--c2);border-radius:16px;width:60px;height:60px}
+  html[data-theme] #lock h2 {color:var(--ink);font-size:1.53rem;font-weight:740;margin-bottom:7px}
+  html[data-theme] #lock p {font-size:.96rem;font-weight:600;color:var(--c1);margin-bottom:28px}
+  html[data-theme] #lock .lock-label {display:block;text-align:left;font-size:.93rem;color:var(--ink);font-weight:650;margin-bottom:8px}
+  html[data-theme] #lock #lockPw {display:block;text-align:left;width:100%;height:3.24rem;font-size:1.03rem;line-height:1.5;
+    background:var(--field);border:1px solid var(--field-line);border-radius:10px;padding:.7rem .94rem;margin-bottom:15px;color:var(--ink)}
+  html[data-theme] #lock #lockPw::placeholder {color:var(--faint);font-size:.96rem;letter-spacing:normal}
+  html[data-theme] #lock #lockPw:focus {border-color:var(--c1);outline:3px solid color-mix(in srgb,var(--c1) 21%,transparent);outline-offset:0}
+  html[data-theme] #lock #lockBtn {height:3.15rem;letter-spacing:.01em;border-radius:10px;border:none;
+    color:var(--on-brand);background:var(--c1);font-weight:700;font-size:1.02rem}
+  html[data-theme] #lock #lockBtn:hover {background:var(--brand-h)}
+  html[data-theme] #lock :is(.hint,.msg) {font-size:.91rem;line-height:1.55;overflow-wrap:anywhere}
+  html[data-theme] #lock :is(.hint,.msg):empty {display:none}
+  html[data-theme] #lock .hint {margin-top:14px}
+  @media (max-width:1400px) {
+    html[data-theme] .top #workAssistant kbd {display:none}
+    html[data-theme] .top :is(#deskFind,#workAssistant,#lumi-open) {padding-inline:.63rem}
+  }
+  @media (max-width:1240px) {
+    html[data-theme] .top #pageSub {display:none}
+    html[data-theme] .top .right {gap:6px}
+  }
+  @media (max-width:1060px) {
+    html[data-theme] .top #deskFind {font-size:0;gap:0;padding-inline:10px}
+    html[data-theme] .top #who span+span {display:none}
+    html[data-theme] .top #who {padding:5px}
+  }
+  @media (max-width:740px) {
+    html[data-theme] .top .right {justify-content:flex-start}
+    html[data-theme] .top :is(#workAssistant,#lumi-open) {font-size:.88rem;gap:6px}
+    html[data-theme] .top #pageTitle {font-size:1.15rem}
+    #lumi-dock {width:100vw;height:100dvh;border:0;border-radius:0}
+  }
+  @media (max-width:420px) {
+    html[data-theme] .top #lumi-open {font-size:0;gap:0}
+    html[data-theme] .top #workAssistant {font-size:.86rem;padding-inline:.6rem}
+  }
+}
+
+@media screen {
+  html[data-theme] .out-buttons :is(.file-xlsx,[data-format=xlsx]) {--out-color:var(--c2)}
+  html[data-theme] .out-buttons :is(.file-pdf,[data-format=pdf]) {--out-color:var(--c5)}
+  html[data-theme] body .out-buttons .btn.sub:is(.file-xlsx,.file-pdf,[data-format=xlsx],[data-format=pdf]):enabled {
+    color:var(--out-color);background:color-mix(in srgb,var(--out-color) 8%,var(--surface));
+    border-color:color-mix(in srgb,var(--out-color) 53%,var(--surface))
+  }
+  html[data-theme] body .out-buttons .btn.sub:is(.file-xlsx,.file-pdf,[data-format=xlsx],[data-format=pdf]):enabled:hover {
+    border-color:var(--out-color);background:color-mix(in srgb,var(--out-color) 13%,var(--surface))
+  }
+}
